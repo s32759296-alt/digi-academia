@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/42a9ae40a8b07cb9.png">
 <title>Digi Academia — Affiches, retouche photo &amp; logos</title>
-<meta name="description" content="Digi Academia : 83 créations réelles — affiches, retouche photo et logos. Apprendre, innover, réussir.">
+<meta name="description" content="Digi Academia : 83 créations réelles en trois pages dédiées — 37 affiches, 31 retouches photo, 15 logos, dès 2 000 FCFA. Apprendre, innover, réussir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Design system Digi Academia — règle 60-30-10 */
+  /* Couleurs Digi Academia : blanc net, bleus du logo, orange pour l'action */
   --white:#ffffff; --paper:#fbfcfe; --tint:#eaf4ff; --tint2:#d9ecfe; --line:#e2ebf7;
   --navy:#0a1b4d; --blue:#0066d6; --cyan:#00a9f0; --muted:#52648c;
   --accent:#ff6a00; --accent-deep:#e65100; --accent-soft:#fff1e6;
@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;font-family:var(--sans);color:var(--navy);background:var(--white);overflow-x:hidden;
+body{margin:0;font-family:var(--sans);color:var(--navy);background:var(--white);overflow-x:clip;
   padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 ::selection{background:var(--accent);color:#fff}
 a{color:inherit}
@@ -200,26 +200,6 @@ h1 .word>span{display:inline-block;transform:translateY(112%);animation:wordUp 1
 .check-list .tick{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,var(--blue),var(--cyan));display:grid;place-items:center;margin-top:2px}
 .check-list .tick svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- design system / couleurs ---------- */
-.rule-bar{display:flex;height:86px;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:42px;background:#fff;box-shadow:0 24px 54px rgba(10,27,77,.08)}
-.rule-bar div{display:flex;flex-direction:column;justify-content:center;padding:0 24px;min-width:0}
-.rule-bar .r-white{flex:6;background:#fff}
-.rule-bar .r-blue{flex:3;background:linear-gradient(92deg,var(--navy),var(--blue) 62%,var(--cyan));color:#fff}
-.rule-bar .r-accent{flex:1.15;background:linear-gradient(92deg,var(--accent-deep),var(--accent));color:#fff}
-.rule-bar b{font-family:var(--display);font-size:.95rem;white-space:nowrap}
-.rule-bar small{font-weight:700;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
-.ds-card{border:1px solid var(--line);border-radius:22px;padding:28px;background:#fff;transition:all .4s var(--ease);position:relative;overflow:hidden}
-.ds-card:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(10,27,77,.12)}
-.ds-card .swatch{height:62px;border-radius:14px;border:1px solid var(--line);margin-bottom:20px}
-.ds-card h3{font-family:var(--serif);font-size:1.35rem;margin:0 0 10px}
-.ds-card p{color:var(--muted);line-height:1.65;margin:0 0 18px;font-size:.96rem}
-.codes{display:flex;flex-wrap:wrap;gap:8px}
-.code-chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.82rem;color:var(--navy);display:inline-flex;align-items:center;gap:8px;transition:all .25s}
-.code-chip:hover{border-color:var(--blue);transform:translateY(-2px)}
-.code-chip i{width:15px;height:15px;border-radius:50%;border:1px solid var(--line);display:block}
-.toast{margin-top:16px;font-weight:800;color:var(--blue);min-height:24px}
-
 /* ---------- processus ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
 .step{border-top:2px solid var(--navy);padding:26px 4px 6px;transition:all .4s var(--ease)}
@@ -240,8 +220,6 @@ h1 .word>span{display:inline-block;transform:translateY(112%);animation:wordUp 1
 .final .cta-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .final .btn-ghost:hover{background:#fff;color:var(--navy)}
-footer{padding:34px 0 130px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-weight:600;font-size:.92rem;border-top:1px solid var(--line)}
-footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
 .reveal{opacity:.45;transform:translateY(30px);transition:opacity .9s ease,transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
@@ -382,6 +360,91 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
 
 
 
+
+/* ============================================================
+   PAGES SÉPARÉES (routage par hash, fichier statique unique) :
+   accueil léger, puis une page par collection
+   ============================================================ */
+.page[hidden]{display:none}
+.page.is-active{animation:pageIn .55s var(--ease)}
+@keyframes pageIn{from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:none}}
+[data-page-title]:focus{outline:none}
+#collections,#commander,#services{scroll-margin-top:96px}
+.nav-links a.active{color:var(--navy)}
+.nav-links a:not(.btn).active::after{transform:scaleX(1)}
+.soon-badge{display:inline-block;vertical-align:2px;margin-left:6px;background:var(--tint);color:var(--blue);border:1px solid var(--tint2);border-radius:999px;padding:2px 8px;font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.54rem}
+.menu-btn{display:none;margin-left:auto;width:50px;height:50px;min-height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);place-items:center;flex:none}
+.menu-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.menu-btn .ic-close{display:none}
+header.menu-open .menu-btn .ic-open{display:none}
+header.menu-open .menu-btn .ic-close{display:block}
+@media(max-width:1180px){
+  .nav-links a:not(.btn){padding:12px 9px;font-size:.88rem}
+  .logo-text small{display:none}
+}
+@media(max-width:900px){
+  .menu-btn{display:grid}
+  .nav .btn{margin-left:0}
+  header{position:sticky}
+  .nav-links{position:absolute;top:100%;left:0;right:0;margin:0;padding:14px 18px 20px;background:rgba(255,255,255,.98);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 30px 50px rgba(10,27,77,.14);flex-direction:column;align-items:stretch;gap:4px;display:none}
+  header.menu-open .nav-links{display:flex}
+  header.menu-open .nav-links a:not(.btn){display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:1rem;border-radius:14px;color:var(--navy)}
+  header.menu-open .nav-links a:not(.btn):hover,header.menu-open .nav-links a.active{background:var(--tint)}
+  header.menu-open .nav-links a:not(.btn)::after{display:none}
+  .nav-links a.btn{margin:10px 0 0;justify-content:center;padding:15px}
+}
+/* en-tête de page collection */
+.page-hero{padding:54px 0 6px;position:relative;overflow:hidden}
+.page-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-weight:800;font-size:.88rem;color:var(--muted);margin-bottom:22px}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--cyan)}
+.page-hero h2{font-size:clamp(2.6rem,6vw,4.4rem);margin:16px 0 18px}
+.page-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 17px;font-weight:800;font-size:.88rem;color:var(--navy)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.chip.price{background:var(--accent-soft);border-color:#ffd9bd;color:var(--accent-deep)}
+.page-cover{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3.4;background:var(--tint);box-shadow:0 34px 74px rgba(10,27,77,.16)}
+.page-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-cover .cover-count{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.95);border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:.85rem;color:var(--navy);box-shadow:0 16px 34px rgba(10,27,77,.18)}
+.page .gallery-section{padding-top:56px}
+.back-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+/* continuer la visite : autres pages */
+.other-nav{margin-top:76px;border-top:1px solid var(--line);padding-top:40px}
+.other-nav h3{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin:0 0 22px}
+.other-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.other-card{display:flex;align-items:center;gap:18px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:14px 20px 14px 14px;background:#fff;transition:all .35s var(--ease)}
+.other-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 24px 48px rgba(10,27,77,.12)}
+.other-card img{width:84px;height:84px;object-fit:cover;border-radius:14px;flex:none;background:var(--tint)}
+.other-card small{font-family:var(--display);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:.6rem;color:var(--blue);display:block}
+.other-card strong{font-family:var(--serif);font-size:1.35rem;display:block;margin:4px 0 3px}
+.other-card span{color:var(--muted);font-weight:600;font-size:.9rem;line-height:1.45;display:block}
+.other-card .go{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:1.15rem;transition:all .3s var(--ease)}
+.other-card:hover .go{background:var(--accent);color:#fff;transform:translateX(4px)}
+.soon-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.soon-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border:1.5px dashed var(--tint2);border-radius:999px;padding:12px 20px;font-weight:800;color:var(--muted);background:var(--paper);transition:all .3s var(--ease)}
+.soon-link:hover{border-color:var(--blue);color:var(--blue)}
+/* accueil : comment commander + bientôt */
+.steps.three{grid-template-columns:repeat(3,1fr)}
+.soon-strip{margin-top:52px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--tint);border:1px solid var(--tint2);border-radius:22px;padding:26px 30px}
+.soon-strip p{margin:0;color:var(--muted);font-weight:600;line-height:1.6;flex:1;min-width:min(320px,100%)}
+.soon-strip p b{color:var(--navy)}
+/* page bientôt (vidéos, formations) */
+.soon-page{padding:84px 0 40px;text-align:center}
+.soon-panel{max-width:720px;margin-inline:auto;border:1px solid var(--line);border-radius:30px;padding:clamp(36px,6vw,60px);background:linear-gradient(180deg,#fff,var(--paper));box-shadow:0 30px 70px rgba(10,27,77,.1)}
+.soon-panel img{height:86px;width:auto;margin-bottom:24px}
+.soon-panel h2{margin:18px 0 16px}
+.soon-panel .lead{margin-inline:auto}
+.soon-panel .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+@media(max-width:900px){
+  .page-hero-grid{grid-template-columns:1fr;gap:32px}
+  .page-cover{aspect-ratio:4/3}
+  .other-grid{grid-template-columns:1fr}
+  .steps.three{grid-template-columns:1fr}
+  .page-hero{padding-top:38px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
@@ -391,7 +454,6 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   .collections{grid-template-columns:repeat(2,1fr)}
   .shop-grid{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
-  .ds-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
@@ -416,9 +478,7 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   .p-body h3{font-size:1.08rem}
   .p-body p{display:none}
   .p-quick{opacity:1;transform:none;padding:11px;font-size:.82rem}
-  .steps,.ds-grid{grid-template-columns:1fr}
-  .rule-bar{height:auto;flex-direction:column}
-  .rule-bar div{padding:15px 20px}
+  .steps{grid-template-columns:1fr}
   .hero-meta div{padding-right:16px;margin-right:16px}
   .hero-caption{left:16px;bottom:84px;max-width:calc(100% - 32px)}
   .hero-arrows{right:16px;bottom:16px}
@@ -434,6 +494,25 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   .ai-companion.flip-y .ai-bubble{top:60px}
   .topbar{letter-spacing:.16em}
 }
+
+/* pied de page complet, visible sur toutes les pages */
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper));padding:56px 0 130px;color:var(--muted);font-weight:600}
+.footer-grid{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:40px}
+.footer-brand img{height:72px;width:auto;display:block;margin-bottom:16px}
+.footer-brand p{margin:0 0 10px;line-height:1.65;max-width:38ch}
+.footer-brand .slogan{font-family:var(--display);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.68rem;color:var(--blue)}
+.footer-price{display:inline-block;background:var(--accent-soft);border:1px solid #ffd9bd;color:var(--accent-deep);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem;margin-top:8px}
+.footer-col h3{font-family:var(--display);font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--navy);margin:6px 0 18px}
+.footer-col nav{display:grid;gap:11px}
+.footer-col a{color:var(--muted);text-decoration:none;font-weight:700}
+.footer-col a:hover{color:var(--blue)}
+.footer-contact a.wa{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:13px 22px;font-weight:800;text-decoration:none;transition:background .3s}
+.footer-contact a.wa:hover{background:var(--blue)}
+.footer-contact p{line-height:1.65;margin:0 0 16px}
+.footer-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:.9rem}
+.footer-bottom b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){footer{padding-bottom:150px}.footer-grid{grid-template-columns:1fr;gap:30px}}
 .load-more{display:flex;justify-content:center;margin-top:44px}.gal-count{font-weight:800;color:var(--muted);margin-top:18px}
 </style>
 </head>
@@ -443,35 +522,41 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
 
 <header id="siteHeader">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Digi Academia — retour en haut" data-ai-msg="Retour à l'accueil, on repart !">
+    <a class="logo" href="#/accueil" aria-label="Digi Academia — retour en haut" data-ai-msg="Retour à l'accueil, on repart !">
       <img src="assets/42a9ae40a8b07cb9.png" alt="">
       <span class="logo-text">
         <strong><em>DIGI</em> ACADEMIA</strong>
         <small>Apprendre · Innover · Réussir</small>
       </span>
     </a>
-    <nav class="nav-links" aria-label="Sections du site">
-      <a href="#collections" data-ai-msg="Les collections, comme une boutique haut de gamme !">Collections</a>
-      <a href="#boutique" data-ai-msg="La boutique ! Cliquez une création pour voir sa fiche.">Créations</a>
-      <a href="#retouche" data-ai-msg="L'avant-après, mon moment préféré !">Retouche</a>
-      <a href="#boutique" data-filter-link="logos" data-ai-msg="Les logos ! GK Couture, Ikhlass, Chocolait by Mina…">Logos</a>
-      <a href="#couleurs" data-ai-msg="Le design system : blanc, bleu… et l'orange qui attire.">Couleurs</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu des pages">
+      <svg class="ic-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Pages du site">
+      <a href="#/accueil" data-nav="accueil" data-ai-msg="La page d'accueil, le résumé de tout !">Accueil</a>
+      <a href="#/affiches" data-nav="affiches" data-ai-msg="La page Affiches : les 37 créations, rien que pour vous !">Affiches</a>
+      <a href="#/retouche" data-nav="retouche" data-ai-msg="La page Retouche photo, avec l'avant-après !">Retouche</a>
+      <a href="#/logos" data-nav="logos" data-ai-msg="La page Logos ! GK Couture, Ikhlass, Chocolait by Mina…">Logos</a>
+      <a href="#/videos" data-nav="videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt, promis !">Vidéos<span class="soon-badge">Bientôt</span></a>
+      <a href="#/formations" data-nav="formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
       <a class="btn btn-action magnetic" href="#commander" data-ai-msg="Oui ! C'est le bouton orange, celui qui attire l'œil !">Commander</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+ <div class="page is-active" data-page="accueil" id="page-accueil">
   <!-- HERO ÉDITORIAL PLEIN ÉCRAN -->
   <section class="hero" id="hero" data-ai-section="Bonjour ! Bougez votre curseur, je vous suis partout. Cliquez, je vous encourage !">
     <div class="hero-copy">
       <span class="hero-ghost" aria-hidden="true">DIGI</span>
       <span class="badge"><i></i> 83 créations réelles · Affiches · Retouche · Logos</span>
-      <h1 id="heroTitle">Des <span id="rotWord">affiches</span><br>qui <em>vendent</em><br>pour vous.</h1>
-      <p class="sub"><b>Digi Academia</b> présente ses vraies créations, triées en trois collections : <b>37 affiches</b>, <b>31 retouches photo</b> et <b>15 logos</b>. Parcourez, cliquez une création pour la voir en grand, puis commandez la vôtre — affiches <b>dès 2 000 FCFA</b>.</p>
+      <h1 id="heroTitle" data-page-title tabindex="-1">Des <span id="rotWord">affiches</span><br>qui <em>vendent</em><br>pour vous.</h1>
+      <p class="sub"><b>Digi Academia</b> présente ses vraies créations, triées en trois collections : <b>37 affiches</b>, <b>31 retouches photo</b> et <b>15 logos</b>. Cliquez une collection pour ouvrir sa page avec toutes ses créations, voyez chacune en grand, puis commandez la vôtre — affiches <b>dès 2 000 FCFA</b>.</p>
       <div class="hero-cta">
-        <a class="btn btn-action magnetic" href="#boutique" data-ai-msg="Oui ! Allons voir les créations, suivez-moi !">Voir les créations <span class="arr">→</span></a>
-        <a class="btn btn-ghost magnetic" href="#collections" data-ai-msg="Les collections d'abord, très bon choix !">Découvrir les collections</a>
+        <a class="btn btn-action magnetic" href="#collections" data-ai-msg="Oui ! Choisissez une collection, je vous ouvre sa page !">Voir les collections <span class="arr">→</span></a>
+        <a class="btn btn-ghost magnetic" href="#commander" data-ai-msg="Commander dès 2 000 FCFA, très bon choix !">Commander dès 2 000 FCFA</a>
       </div>
       <div class="hero-meta">
         <div><b>37 affiches</b><span>commerces &amp; événements</span></div>
@@ -524,54 +609,152 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
           <span class="eyebrow">Les collections</span>
           <h2>Trois collections,<br>83 <em>créations réelles</em></h2>
         </div>
-        <p class="lead">Chaque image ci-dessous est une vraie création Digi Academia, triée à sa place. Touchez une collection pour filtrer la galerie.</p>
+        <p class="lead">Chaque image ci-dessous est une vraie création Digi Academia, triée à sa place. Cliquez une collection : sa page s'ouvre avec toutes ses créations.</p>
       </div>
       <div class="collections">
-        <a class="collection reveal" href="#boutique" data-filter-link="affiches" data-ai-msg="37 affiches réelles ! Commerces, restaurants, événements…">
+        <a class="collection reveal" href="#/affiches" data-ai-msg="Ouvrons la page Affiches : les 37 créations vous attendent !">
           <img src="assets/e9e8dafb5b897c65.webp" alt="Affiche réelle Nexature Couture, tenue traditionnelle dorée" loading="lazy">
-          <div class="col-body"><small>37 créations</small><h3>Affiches</h3><p>Commerces, restaurants, événements, campagnes.</p><span class="col-go">Explorer →</span></div>
+          <div class="col-body"><small>37 créations</small><h3>Affiches</h3><p>Commerces, restaurants, événements, campagnes.</p><span class="col-go">Ouvrir la page →</span></div>
         </a>
-        <a class="collection reveal" href="#boutique" data-filter-link="retouche" data-ai-msg="31 retouches photo ! Des portraits transformés en scènes spectaculaires.">
+        <a class="collection reveal" href="#/retouche" data-ai-msg="Ouvrons la page Retouche : 31 portraits transformés !">
           <img src="assets/fd6bff1e1d41a7ee.webp" alt="Retouche photo réelle His Excellency, costume bleu et drapeau du Niger" loading="lazy">
-          <div class="col-body"><small>31 créations</small><h3>Retouche photo</h3><p>Portraits transformés, montages spectaculaires.</p><span class="col-go">Explorer →</span></div>
+          <div class="col-body"><small>31 créations</small><h3>Retouche photo</h3><p>Portraits transformés, montages spectaculaires.</p><span class="col-go">Ouvrir la page →</span></div>
         </a>
-        <a class="collection reveal" href="#boutique" data-filter-link="logos" data-ai-msg="15 logos réels ! Chaque marque a son identité.">
+        <a class="collection reveal" href="#/logos" data-ai-msg="Ouvrons la page Logos : 15 identités de marques !">
           <img src="assets/20cdb0500889b277.webp" alt="Logo réel Ikhlass Collection, doré sur fond noir" loading="lazy">
-          <div class="col-body"><small>15 créations</small><h3>Logos</h3><p>Identités de marques, boutiques et packaging.</p><span class="col-go">Explorer →</span></div>
+          <div class="col-body"><small>15 créations</small><h3>Logos</h3><p>Identités de marques, boutiques et packaging.</p><span class="col-go">Ouvrir la page →</span></div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- BOUTIQUE / CRÉATIONS -->
-  <section class="section" id="boutique" data-ai-section="La boutique ! Cliquez une création, sa fiche s'ouvre en grand.">
+
+  <!-- COMMENT COMMANDER + BIENTÔT -->
+  <section class="section" id="services" data-ai-section="Commander, c'est simple : choisissez, écrivez sur WhatsApp, recevez !">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <span class="eyebrow">La galerie</span>
-          <h2>Toutes les <em>créations</em></h2>
+          <span class="eyebrow">Commander</span>
+          <h2>Simple comme<br>un <em>message WhatsApp</em></h2>
         </div>
-        <p class="lead">Filtrez par collection, puis cliquez une création : elle s'ouvre en grand avec les options pour commander la vôtre.</p>
+        <p class="lead">Affiches, flyers, logos et cartes de visite dès <b>2 000 FCFA</b>. Pour la retouche photo, le tarif se définit ensemble selon votre projet.</p>
       </div>
-
-      <div class="filters reveal" role="tablist" aria-label="Filtrer les créations par collection">
-        <button type="button" class="filter-btn active" data-filter="tout">Tout · 83</button>
-        <button type="button" class="filter-btn" data-filter="affiches">Affiches · 37</button>
-        <button type="button" class="filter-btn" data-filter="retouche">Retouche photo · 31</button>
-        <button type="button" class="filter-btn" data-filter="logos">Logos · 15</button>
+      <div class="steps three">
+        <article class="step reveal"><span class="mark">D'abord</span><h3>Choisissez une collection</h3><p>Affiches, retouche photo ou logos : chaque page présente toutes les créations, cliquez celle qui vous plaît pour ouvrir sa fiche.</p></article>
+        <article class="step reveal"><span class="mark">Ensuite</span><h3>Préparez votre commande</h3><p>Le bouton orange de la fiche prépare votre message, prêt à envoyer sur WhatsApp au +227 85 06 70 62.</p></article>
+        <article class="step reveal"><span class="mark">Enfin</span><h3>Recevez votre création</h3><p>Digi Academia réalise votre visuel aux couleurs de votre marque, prêt pour Facebook, Instagram, TikTok et WhatsApp.</p></article>
       </div>
-
-      <div class="shop-note reveal">
-        <span aria-hidden="true">✦</span>
-        <span><b>Créations réelles.</b> Affiches, flyers, logos et cartes de visite dès <b>2 000 FCFA</b>, comme l'indique l'affiche « Commander ». Pour la retouche photo, le tarif est à définir ensemble selon votre projet — contact WhatsApp <b>+227 85 06 70 62</b>.</span>
+      <div class="soon-strip reveal">
+        <p><b>Bientôt chez Digi Academia :</b> les vidéos publicitaires et les formations auront chacune leur page, comme les collections. En attendant, écrivez sur WhatsApp pour en parler.</p>
+        <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+        <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
       </div>
-
-      <p class="gal-count" id="galCount" aria-live="polite"></p>
-      <div class="shop-grid" id="shopGrid"></div>
-      <div class="load-more"><button type="button" class="btn btn-navy" id="loadMore">Voir plus de créations</button></div>
     </div>
   </section>
 
+  <!-- COMMANDER -->
+  <section class="wrap" id="commander" data-ai-section="On y est ! Cliquez le grand bouton orange pour commander, allez-y !">
+    <div class="final reveal">
+      <div class="logo-plate"><img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia"></div>
+      <h2>Prêt à faire <em>briller</em> votre marque ?</h2>
+      <p>Choisissez une collection, ouvrez la fiche d'une création et préparez votre commande, ou écrivez directement sur WhatsApp au +227 85 06 70 62. Affiches, flyers, logos et cartes de visite dès 2 000 FCFA.</p>
+      <div class="cta-row">
+        <a class="btn btn-action magnetic" href="#collections" data-ai-msg="Allez, on choisit une collection ! Je saute de joie !">Choisir une collection <span class="arr">→</span></a>
+        <a class="btn btn-ghost magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">WhatsApp +227 85 06 70 62</a>
+      </div>
+    </div>
+  </section>
+ </div>
+
+ <div class="page" data-page="affiches" id="page-affiches" hidden>
+  <section class="page-hero" data-ai-section="La page Affiches ! Cliquez une affiche, sa fiche s'ouvre en grand.">
+    <div class="wrap page-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+          <span class="sep" aria-hidden="true">›</span>
+          <span aria-current="page">Affiches</span>
+        </nav>
+        <span class="eyebrow">Collection · 37 créations</span>
+        <h2 data-page-title tabindex="-1">Toutes les <em>affiches</em></h2>
+        <p class="lead">Commerces, restaurants, événements, campagnes : les 37 affiches réelles de Digi Academia sont ici. Cliquez une affiche pour l'ouvrir en grand et commander la vôtre.</p>
+        <div class="page-chips">
+          <span class="chip"><i></i>37 créations réelles</span>
+          <span class="chip price">Affiches dès 2 000 FCFA</span>
+          <span class="chip">WhatsApp +227 85 06 70 62</span>
+        </div>
+        <div class="back-row">
+          <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="page-cover">
+        <img src="assets/e9e8dafb5b897c65.webp" alt="Affiche réelle Nexature Couture, tenue traditionnelle dorée">
+        <span class="cover-count">37 créations</span>
+      </div>
+    </div>
+  </section>
+  <section class="section gallery-section" aria-label="Toutes les créations : Affiches">
+    <div class="wrap">
+      <div class="shop-note">
+        <span aria-hidden="true">✦</span>
+        <span><b>Créations réelles.</b> Affiches, flyers et cartes de visite dès <b>2 000 FCFA</b>, comme l'indique l'affiche « Commander ». Cliquez une affiche, choisissez vos options, et le bouton orange prépare votre commande WhatsApp.</span>
+      </div>
+      <p class="gal-count">37 créations affichées — cliquez une image pour ouvrir sa fiche détaillée.</p>
+      <div class="shop-grid" data-grid="affiches"></div>
+
+      <nav class="other-nav" aria-label="Continuer la visite">
+        <h3>Continuer la visite</h3>
+        <div class="other-grid">
+          <a class="other-card" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">
+            <img src="assets/fd6bff1e1d41a7ee.webp" alt="" loading="lazy">
+            <span><small>31 créations</small><strong>Retouche photo</strong><span>Portraits transformés, montages spectaculaires.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/logos" data-ai-msg="Direction la page Logos !">
+            <img src="assets/20cdb0500889b277.webp" alt="" loading="lazy">
+            <span><small>15 créations</small><strong>Logos</strong><span>Identités de marques, boutiques et packaging.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="soon-links">
+          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+ </div>
+
+ <div class="page" data-page="retouche" id="page-retouche" hidden>
+  <section class="page-hero" data-ai-section="La page Retouche photo ! Glissez l'avant-après, puis cliquez une image.">
+    <div class="wrap page-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+          <span class="sep" aria-hidden="true">›</span>
+          <span aria-current="page">Retouche photo</span>
+        </nav>
+        <span class="eyebrow">Collection · 31 créations</span>
+        <h2 data-page-title tabindex="-1">Toutes les <em>retouches photo</em></h2>
+        <p class="lead">Portraits transformés et montages spectaculaires : les 31 retouches réelles de Digi Academia sont ici, avec l'avant-après à faire glisser. Cliquez une image pour l'ouvrir en grand.</p>
+        <div class="page-chips">
+          <span class="chip"><i></i>31 créations réelles</span>
+          <span class="chip price">Tarif à définir selon votre projet</span>
+          <span class="chip">WhatsApp +227 85 06 70 62</span>
+        </div>
+        <div class="back-row">
+          <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="page-cover">
+        <img src="assets/fd6bff1e1d41a7ee.webp" alt="Retouche photo réelle His Excellency, costume bleu et drapeau du Niger">
+        <span class="cover-count">31 créations</span>
+      </div>
+    </div>
+  </section>
   <!-- RETOUCHE AVANT / APRÈS -->
   <section class="section" id="retouche" data-ai-section="Glissez le curseur orange sur l'image, regardez la différence !">
     <div class="wrap split">
@@ -588,7 +771,7 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
       <div class="split-copy reveal">
         <span class="eyebrow">Retouche photo</span>
         <h2>L'avant-après qui <em>convainc</em> tout seul</h2>
-        <p class="lead">Faites glisser le curseur orange sur ce portrait réel : du noir et blanc aux couleurs. Retrouvez les 31 retouches dans la galerie.</p>
+        <p class="lead">Faites glisser le curseur orange sur ce portrait réel : du noir et blanc aux couleurs. Retrouvez les 31 retouches juste en dessous, sur cette même page.</p>
         <ul class="check-list">
           <li><span class="tick"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><b>Couleurs ravivées</b> — vos produits retrouvent leur éclat d'origine.</span></li>
           <li><span class="tick"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><b>Arrière-plans transformés</b> — fond propre, blanc net, prêt pour la vente.</span></li>
@@ -599,81 +782,184 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
     </div>
   </section>
 
-  <!-- DESIGN SYSTEM -->
-  <section class="section" id="couleurs" data-ai-section="Le design system ! Blanc, bleu… et l'orange qui attire gravement.">
+  <section class="section gallery-section" aria-label="Toutes les créations : Retouche photo">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <span class="eyebrow">Design system</span>
-          <h2>Blanc net, bleu partout,<br><em>orange</em> pour agir</h2>
+      <div class="shop-note">
+        <span aria-hidden="true">✦</span>
+        <span><b>Créations réelles.</b> Pour la retouche photo, le tarif est à définir ensemble selon votre projet — contact WhatsApp <b>+227 85 06 70 62</b>. Cliquez une retouche, choisissez vos options, et le bouton orange prépare votre commande.</span>
+      </div>
+      <p class="gal-count">31 créations affichées — cliquez une image pour ouvrir sa fiche détaillée.</p>
+      <div class="shop-grid" data-grid="retouche"></div>
+
+      <nav class="other-nav" aria-label="Continuer la visite">
+        <h3>Continuer la visite</h3>
+        <div class="other-grid">
+          <a class="other-card" href="#/affiches" data-ai-msg="Direction la page Affiches !">
+            <img src="assets/e9e8dafb5b897c65.webp" alt="" loading="lazy">
+            <span><small>37 créations</small><strong>Affiches</strong><span>Commerces, restaurants, événements, campagnes.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/logos" data-ai-msg="Direction la page Logos !">
+            <img src="assets/20cdb0500889b277.webp" alt="" loading="lazy">
+            <span><small>15 créations</small><strong>Logos</strong><span>Identités de marques, boutiques et packaging.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
         </div>
-        <p class="lead">La règle des couleurs 60-30-10, appliquée partout comme un vrai système : mêmes couleurs, même typographie, mêmes composants, de la vitrine à la fiche produit.</p>
-      </div>
+        <div class="soon-links">
+          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+ </div>
 
-      <div class="rule-bar reveal" aria-label="Proportion des couleurs : soixante pour cent de blanc, trente pour cent de bleu, dix pour cent d'orange">
-        <div class="r-white"><b>Blanc net</b><small>60 % — le fond, propre et lumineux</small></div>
-        <div class="r-blue"><b>Bleus Digi</b><small>30 % — textes, titres, animations</small></div>
-        <div class="r-accent"><b>Orange</b><small>10 % — actions</small></div>
+ <div class="page" data-page="logos" id="page-logos" hidden>
+  <section class="page-hero" data-ai-section="La page Logos ! Cliquez un logo, sa fiche s'ouvre en grand.">
+    <div class="wrap page-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+          <span class="sep" aria-hidden="true">›</span>
+          <span aria-current="page">Logos</span>
+        </nav>
+        <span class="eyebrow">Collection · 15 créations</span>
+        <h2 data-page-title tabindex="-1">Tous les <em>logos</em></h2>
+        <p class="lead">Identités de marques, boutiques et packaging : les 15 logos réels de Digi Academia sont ici. Cliquez un logo pour l'ouvrir en grand et commander le vôtre.</p>
+        <div class="page-chips">
+          <span class="chip"><i></i>15 créations réelles</span>
+          <span class="chip price">Logos dès 2 000 FCFA</span>
+          <span class="chip">WhatsApp +227 85 06 70 62</span>
+        </div>
+        <div class="back-row">
+          <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">Commander sur WhatsApp</a>
+        </div>
       </div>
-
-      <div class="ds-grid">
-        <article class="ds-card reveal">
-          <div class="swatch" style="background:#ffffff"></div>
-          <h3>Le blanc qui respire</h3>
-          <p>Blanc net et propre, dominant partout. Il fait respirer la page, rend le logo éclatant et prépare l'œil à être attiré par le bleu… puis par l'orange.</p>
-          <div class="codes">
-            <button type="button" class="code-chip" data-copy="#FFFFFF"><i style="background:#ffffff"></i>#FFFFFF</button>
-            <button type="button" class="code-chip" data-copy="#EAF4FF"><i style="background:#eaf4ff"></i>#EAF4FF</button>
-          </div>
-        </article>
-        <article class="ds-card reveal">
-          <div class="swatch" style="background:linear-gradient(92deg,#0a1b4d,#0066d6 58%,#00a9f0)"></div>
-          <h3>Les bleus du logo</h3>
-          <p>Bleu nuit pour les titres, bleu Digi et cyan pour les liens, les particules et tout ce qui bouge. Votre identité, présente dans chaque composant.</p>
-          <div class="codes">
-            <button type="button" class="code-chip" data-copy="#0A1B4D"><i style="background:#0a1b4d"></i>#0A1B4D</button>
-            <button type="button" class="code-chip" data-copy="#0066D6"><i style="background:#0066d6"></i>#0066D6</button>
-            <button type="button" class="code-chip" data-copy="#00A9F0"><i style="background:#00a9f0"></i>#00A9F0</button>
-          </div>
-        </article>
-        <article class="ds-card reveal">
-          <div class="swatch" style="background:linear-gradient(92deg,#e65100,#ff6a00 60%,#ff8a2a)"></div>
-          <h3>L'orange, seulement pour l'action</h3>
-          <p>Complémentaire du bleu, rare donc puissant : boutons « Commander », curseur avant-après. Quand l'orange apparaît, l'œil y va tout seul.</p>
-          <div class="codes">
-            <button type="button" class="code-chip" data-copy="#FF6A00"><i style="background:#ff6a00"></i>#FF6A00</button>
-            <button type="button" class="code-chip" data-copy="#E65100"><i style="background:#e65100"></i>#E65100</button>
-          </div>
-        </article>
-      </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-      <div class="steps">
-        <article class="step reveal"><span class="mark">D'abord</span><h3>Vous choisissez</h3><p>Une collection, une création, ses options : la fiche détaille tout avant de commander.</p></article>
-        <article class="step reveal"><span class="mark">Ensuite</span><h3>Vous commandez</h3><p>Le bouton orange prépare votre commande en un toucher, prête à envoyer.</p></article>
-        <article class="step reveal"><span class="mark">Puis</span><h3>Digi Academia crée</h3><p>Affiche, retouche ou logo réalisé aux couleurs de votre marque.</p></article>
-        <article class="step reveal"><span class="mark">Enfin</span><h3>Vous publiez</h3><p>Des visuels prêts pour Facebook, Instagram, TikTok et WhatsApp.</p></article>
+      <div class="page-cover">
+        <img src="assets/20cdb0500889b277.webp" alt="Logo réel Ikhlass Collection, doré sur fond noir">
+        <span class="cover-count">15 créations</span>
       </div>
     </div>
   </section>
+  <section class="section gallery-section" aria-label="Toutes les créations : Logos">
+    <div class="wrap">
+      <div class="shop-note">
+        <span aria-hidden="true">✦</span>
+        <span><b>Créations réelles.</b> Logos, affiches, flyers et cartes de visite dès <b>2 000 FCFA</b>, comme l'indique l'affiche « Commander ». Cliquez un logo, choisissez vos options, et le bouton orange prépare votre commande WhatsApp.</span>
+      </div>
+      <p class="gal-count">15 créations affichées — cliquez une image pour ouvrir sa fiche détaillée.</p>
+      <div class="shop-grid" data-grid="logos"></div>
 
-  <!-- COMMANDER -->
-  <section class="wrap" id="commander" data-ai-section="On y est ! Cliquez le grand bouton orange pour commander, allez-y !">
-    <div class="final reveal">
-      <div class="logo-plate"><img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia"></div>
-      <h2>Prêt à faire <em>briller</em> votre marque ?</h2>
-      <p>Choisissez une création dans la galerie, ouvrez sa fiche et préparez votre commande, ou écrivez directement sur WhatsApp au +227 85 06 70 62. Affiches, flyers, logos et cartes de visite dès 2 000 FCFA.</p>
-      <div class="cta-row">
-        <a class="btn btn-action magnetic" href="#boutique" data-ai-msg="Allez, on choisit une création ! Je saute de joie !">Commander une création <span class="arr">→</span></a>
-        <a class="btn btn-ghost magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">WhatsApp +227 85 06 70 62</a>
+      <nav class="other-nav" aria-label="Continuer la visite">
+        <h3>Continuer la visite</h3>
+        <div class="other-grid">
+          <a class="other-card" href="#/affiches" data-ai-msg="Direction la page Affiches !">
+            <img src="assets/e9e8dafb5b897c65.webp" alt="" loading="lazy">
+            <span><small>37 créations</small><strong>Affiches</strong><span>Commerces, restaurants, événements, campagnes.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">
+            <img src="assets/fd6bff1e1d41a7ee.webp" alt="" loading="lazy">
+            <span><small>31 créations</small><strong>Retouche photo</strong><span>Portraits transformés, montages spectaculaires.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="soon-links">
+          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+ </div>
+
+ <div class="page" data-page="videos" id="page-videos" hidden>
+  <section class="soon-page" data-ai-section="Les vidéos publicitaires arrivent bientôt sur cette page !">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane" style="justify-content:center">
+        <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Vidéos publicitaires</span>
+      </nav>
+      <div class="soon-panel">
+        <img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia">
+        <div><span class="soon-badge" style="font-size:.66rem;padding:5px 14px">Bientôt</span></div>
+        <h2 data-page-title tabindex="-1">Les <em>vidéos publicitaires</em> arrivent</h2>
+        <p class="lead">Cette page est prête : les vidéos publicitaires de Digi Academia y seront présentées dès leur arrivée, comme les affiches, les retouches et les logos. En attendant, écrivez sur WhatsApp au +227 85 06 70 62 pour en parler.</p>
+        <div class="cta-row">
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">En parler sur WhatsApp</a>
+          <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </div>
+      <div class="soon-links" style="justify-content:center;margin-top:34px">
+        <a class="soon-link" href="#/affiches" data-ai-msg="Direction la page Affiches !">Affiches · 37</a>
+        <a class="soon-link" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">Retouche photo · 31</a>
+        <a class="soon-link" href="#/logos" data-ai-msg="Direction la page Logos !">Logos · 15</a>
       </div>
     </div>
   </section>
+ </div>
+
+ <div class="page" data-page="formations" id="page-formations" hidden>
+  <section class="soon-page" data-ai-section="Les formations arrivent bientôt sur cette page !">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane" style="justify-content:center">
+        <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Formations</span>
+      </nav>
+      <div class="soon-panel">
+        <img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia">
+        <div><span class="soon-badge" style="font-size:.66rem;padding:5px 14px">Bientôt</span></div>
+        <h2 data-page-title tabindex="-1">Les <em>formations</em> arrivent</h2>
+        <p class="lead">Cette page est prête : les formations de Digi Academia y seront présentées dès leur arrivée, comme les affiches, les retouches et les logos. En attendant, écrivez sur WhatsApp au +227 85 06 70 62 pour en parler.</p>
+        <div class="cta-row">
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">En parler sur WhatsApp</a>
+          <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </div>
+      <div class="soon-links" style="justify-content:center;margin-top:34px">
+        <a class="soon-link" href="#/affiches" data-ai-msg="Direction la page Affiches !">Affiches · 37</a>
+        <a class="soon-link" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">Retouche photo · 31</a>
+        <a class="soon-link" href="#/logos" data-ai-msg="Direction la page Logos !">Logos · 15</a>
+      </div>
+    </div>
+  </section>
+ </div>
 </main>
 
-<footer class="wrap">
-  <span><b>DIGI ACADEMIA</b> — affiches, retouche photo &amp; logos · WhatsApp +227 85 06 70 62</span>
-  <span>Apprendre · Innover · Réussir</span>
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia">
+      <p class="slogan">Apprendre · Innover · Réussir</p>
+      <p>Affiches, retouche photo et logos : 83 créations réelles, chaque collection sur sa page.</p>
+      <span class="footer-price">Affiches dès 2 000 FCFA</span>
+    </div>
+    <div class="footer-col">
+      <h3>Pages</h3>
+      <nav aria-label="Pages du site">
+        <a href="#/accueil">Accueil</a>
+        <a href="#/affiches">Affiches · 37</a>
+        <a href="#/retouche">Retouche photo · 31</a>
+        <a href="#/logos">Logos · 15</a>
+        <a href="#/videos">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+        <a href="#/formations">Formations<span class="soon-badge">Bientôt</span></a>
+      </nav>
+    </div>
+    <div class="footer-col footer-contact">
+      <h3>Contact</h3>
+      <p>Une affiche, une retouche ou un logo à commander ? Écrivez directement sur WhatsApp.</p>
+      <a class="wa" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">WhatsApp +227 85 06 70 62</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <b>DIGI ACADEMIA</b> — affiches, retouche photo &amp; logos</span>
+    <span>Apprendre · Innover · Réussir</span>
+  </div>
 </footer>
 
 <!-- FICHE DÉTAILLÉE -->
@@ -728,24 +1014,6 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   "use strict";
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function isPaused(){ return false; }
-
-  /* ---------- toast copie couleurs ---------- */
-  var toast = document.getElementById("toast"), toastTimer = null;
-  function showToast(msg){
-    if(!toast) return;
-    toast.textContent = msg;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.textContent = ""; }, 2800);
-  }
-  document.querySelectorAll("[data-copy]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var code = btn.getAttribute("data-copy");
-      var done = function(){ showToast("Code " + code + " copié."); };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(code).then(done, function(){ showToast("Code couleur : " + code); });
-      } else { showToast("Code couleur : " + code); }
-    });
-  });
 
   /* ---------- titre cinétique ---------- */
   var title = document.getElementById("heroTitle");
@@ -847,7 +1115,8 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
      (83 créations réelles triées : affiches, retouche photo, logos)
      ============================================================ */
   var PRODUCTS = [{"id": "c33", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Le Hall des Enfants", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Le Hall des Enfants — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/9b222c9d2c957129.webp", "alt": "assets/9b222c9d2c957129.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c49", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Assis sur une feuille géante", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Assis sur une feuille géante — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/33b1f817411cb68f.webp", "alt": "assets/33b1f817411cb68f.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c43", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "GK Couture", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "GK Couture — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/cfee43c15e69d9d0.webp", "alt": "assets/cfee43c15e69d9d0.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c4", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": true, "name": "Commander vos affiches, flyers et logos", "price": "dès 2 000 FCFA", "priceNote": "tarif indiqué sur l'affiche", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Commander vos affiches, flyers et logos — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/f85f56cf6ef5ade2.webp", "alt": "assets/f85f56cf6ef5ade2.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c1", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Nexature Couture — tenue dorée", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Nexature Couture — tenue dorée — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/e9e8dafb5b897c65.webp", "alt": "assets/e9e8dafb5b897c65.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c82", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Ikhlass Collection", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Ikhlass Collection — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/20cdb0500889b277.webp", "alt": "assets/20cdb0500889b277.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c0", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "His Excellency — costume et drapeau du Niger", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "His Excellency — costume et drapeau du Niger — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/fd6bff1e1d41a7ee.webp", "alt": "assets/fd6bff1e1d41a7ee.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c27", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "BBALL Niger — 10K followers", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "BBALL Niger — 10K followers — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/872fecf1d80e2a95.webp", "alt": "assets/872fecf1d80e2a95.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c15", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "O'Meill Niger — packaging personnalisé", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "O'Meill Niger — packaging personnalisé — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/fd4e0562f6092536.webp", "alt": "assets/fd4e0562f6092536.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c38", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Lion et panthère", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Lion et panthère — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/4ed4c357b3fca1a5.webp", "alt": "assets/4ed4c357b3fca1a5.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c31", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Le Big Food", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Le Big Food — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/0252534461beda5a.webp", "alt": "assets/0252534461beda5a.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c47", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Rada Henné", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Rada Henné — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/60fc6b14e69e30d4.webp", "alt": "assets/60fc6b14e69e30d4.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c2", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Nexature Couture Élégance", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Nexature Couture Élégance — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/6aea276170893909.webp", "alt": "assets/6aea276170893909.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c3", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Garder le sourire, c'est gratuit", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Garder le sourire, c'est gratuit — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/4565c360536f5a59.webp", "alt": "assets/4565c360536f5a59.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c5", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "CSP Étoiles du Savoir — journée culturelle", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "CSP Étoiles du Savoir — journée culturelle — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/bf3f7d363889ae47.webp", "alt": "assets/bf3f7d363889ae47.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c6", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "CSP Étoiles du Savoir — billet VIP", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "CSP Étoiles du Savoir — billet VIP — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/16c67f51a84ae4a4.webp", "alt": "assets/16c67f51a84ae4a4.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c7", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Salon de coiffure Morla", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Salon de coiffure Morla — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/eb5b54c6b6d91695.webp", "alt": "assets/eb5b54c6b6d91695.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c8", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Vendredi créatif", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Vendredi créatif — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/7e99aa41d1ebaa11.webp", "alt": "assets/7e99aa41d1ebaa11.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c9", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Zoulkifle Digit Créative — la foule", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Zoulkifle Digit Créative — la foule — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/a9645c00abf15724.webp", "alt": "assets/a9645c00abf15724.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c10", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Pull orange et lunettes de soleil", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Pull orange et lunettes de soleil — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/51bf346abb45ebcf.webp", "alt": "assets/51bf346abb45ebcf.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c11", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Mirah Kamshi — parfums", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Mirah Kamshi — parfums — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/158563db457b5452.webp", "alt": "assets/158563db457b5452.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c12", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Sweat bleu et casquette", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Sweat bleu et casquette — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/d92c86a4685f11b9.webp", "alt": "assets/d92c86a4685f11b9.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c13", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Aéroport de Tokyo-Narita", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Aéroport de Tokyo-Narita — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/8fb0121d87be33b1.webp", "alt": "assets/8fb0121d87be33b1.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c14", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Bonne fête du travail — 1er mai", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Bonne fête du travail — 1er mai — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/3b213d40dc419310.webp", "alt": "assets/3b213d40dc419310.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c16", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Fast Food Goût Authentique — menu", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Fast Food Goût Authentique — menu — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/22c2f800fd962e1c.webp", "alt": "assets/22c2f800fd962e1c.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c17", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Boubou rayé et bonnet brodé", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Boubou rayé et bonnet brodé — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/7253787df284e5d9.webp", "alt": "assets/7253787df284e5d9.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c18", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Malayka — infusions naturelles", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Malayka — infusions naturelles — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/ae1182dffb4f6880.webp", "alt": "assets/ae1182dffb4f6880.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c19", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "AJDS — une goutte peut changer une vie", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "AJDS — une goutte peut changer une vie — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/b31f24110bf3a734.webp", "alt": "assets/b31f24110bf3a734.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c20", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "AJDS — bon début de semaine", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "AJDS — bon début de semaine — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/0433ea31dc246343.webp", "alt": "assets/0433ea31dc246343.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c21", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Temple des Douceurs — plats africains", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Temple des Douceurs — plats africains — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/f95f3451740d3855.webp", "alt": "assets/f95f3451740d3855.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c22", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Chocolait by Mina", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Chocolait by Mina — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/c69fb47b57062d3d.webp", "alt": "assets/c69fb47b57062d3d.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c23", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Question — et si vous pouviez faire mieux ?", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Question — et si vous pouviez faire mieux ? — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/1d85d8123748c394.webp", "alt": "assets/1d85d8123748c394.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c24", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Tenue traditionnelle bleue à la foire", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Tenue traditionnelle bleue à la foire — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/1e1ebc83569d6d02.webp", "alt": "assets/1e1ebc83569d6d02.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c25", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "BIN Énergie — Bonne Année 2027", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "BIN Énergie — Bonne Année 2027 — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/7e025d3928af2e18.webp", "alt": "assets/7e025d3928af2e18.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c26", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Zoulkifle Entrepreneur", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Zoulkifle Entrepreneur — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/3f4909704471c709.webp", "alt": "assets/3f4909704471c709.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c28", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Derrière l'écran", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Derrière l'écran — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/40a61a414d2c6254.webp", "alt": "assets/40a61a414d2c6254.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c29", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Mila-House — couture et décoration", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Mila-House — couture et décoration — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/cff3caace4197599.webp", "alt": "assets/cff3caace4197599.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c30", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Fast Food Goût Authentique — menu clair", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Fast Food Goût Authentique — menu clair — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/14c9a53260cf2689.webp", "alt": "assets/14c9a53260cf2689.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c32", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Digi Academia", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Digi Academia — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/2059e757a3082d42.webp", "alt": "assets/2059e757a3082d42.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c34", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "La Casa de Papel — panneau géant", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "La Casa de Papel — panneau géant — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/12caf0158aca6034.webp", "alt": "assets/12caf0158aca6034.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c35", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Carnet de ventes et achats quotidiens", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Carnet de ventes et achats quotidiens — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/2da416e1ac214093.webp", "alt": "assets/2da416e1ac214093.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c36", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Le Rêveur devient réalité", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Le Rêveur devient réalité — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/0555cfcc495cbaec.webp", "alt": "assets/0555cfcc495cbaec.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c37", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Pousse de Reine — sachet", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Pousse de Reine — sachet — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/89f00f5a1a3240a0.webp", "alt": "assets/89f00f5a1a3240a0.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c39", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Rada Henné — la beauté au naturel", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Rada Henné — la beauté au naturel — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/d7ed2cd760d5b5f3.webp", "alt": "assets/d7ed2cd760d5b5f3.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c40", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Grenier Sahélien", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Grenier Sahélien — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/4052f3004bd91036.webp", "alt": "assets/4052f3004bd91036.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c41", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "H.M Collection", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "H.M Collection — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/e7af004b3938db75.webp", "alt": "assets/e7af004b3938db75.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c42", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Hadjara henné", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Hadjara henné — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/c607028441d8622a.webp", "alt": "assets/c607028441d8622a.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c44", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Chemise blanche brodée au repas", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Chemise blanche brodée au repas — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/c3b9f0956b2a4a73.webp", "alt": "assets/c3b9f0956b2a4a73.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c45", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Portrait noir et blanc", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Portrait noir et blanc — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/79b8c62bcf2b0899.webp", "alt": "assets/79b8c62bcf2b0899.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c46", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Dogaro Da Kaï Dan Sadaou", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Dogaro Da Kaï Dan Sadaou — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/040140b0030b10d0.webp", "alt": "assets/040140b0030b10d0.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c48", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Senteur de Amrah — parfums et encens", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Senteur de Amrah — parfums et encens — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/a46524f6cf568abf.webp", "alt": "assets/a46524f6cf568abf.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c50", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Boulette GM Beauty", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Boulette GM Beauty — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/998a1c5e64c9ca81.webp", "alt": "assets/998a1c5e64c9ca81.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c51", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Portrait blanc brodé au bureau", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Portrait blanc brodé au bureau — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/6065685ade50c464.webp", "alt": "assets/6065685ade50c464.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c52", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Sois confiant — sans limites", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Sois confiant — sans limites — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/4a70e2731d30e2fd.webp", "alt": "assets/4a70e2731d30e2fd.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c53", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Bon weekend", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Bon weekend — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/d3ae4ff26b4e442a.webp", "alt": "assets/d3ae4ff26b4e442a.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c54", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Portrait encadré Zoulkifle", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Portrait encadré Zoulkifle — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/8bfea4c0fbbafb17.webp", "alt": "assets/8bfea4c0fbbafb17.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c55", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "UTLS — Bonne Année 2027", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "UTLS — Bonne Année 2027 — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/8f02c8d2ff155abb.webp", "alt": "assets/8f02c8d2ff155abb.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c56", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Grenier Sahélien — version ronde", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Grenier Sahélien — version ronde — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/cd850b945d3218e7.webp", "alt": "assets/cd850b945d3218e7.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c57", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Collage de portraits en hidjab", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Collage de portraits en hidjab — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/0405edb3cdfaf0ec.webp", "alt": "assets/0405edb3cdfaf0ec.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c58", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Fast Food Goût Authentique — bâche", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Fast Food Goût Authentique — bâche — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/e8524de85f4ca420.webp", "alt": "assets/e8524de85f4ca420.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c59", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "AEMN — bonne chance aux candidats au BAC", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "AEMN — bonne chance aux candidats au BAC — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/ce7a1fef6bd8957e.webp", "alt": "assets/ce7a1fef6bd8957e.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c60", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Croissants volants et café", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Croissants volants et café — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/753b7a2056cea6f3.webp", "alt": "assets/753b7a2056cea6f3.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c61", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "L'IA au service de vos idées", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "L'IA au service de vos idées — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/b330a23c705172c0.webp", "alt": "assets/b330a23c705172c0.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c62", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Nexacom 360", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Nexacom 360 — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/830daffc102ee1e9.webp", "alt": "assets/830daffc102ee1e9.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c63", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Nexacom — domaines d'intervention", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Nexacom — domaines d'intervention — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/a69c4b31430137f2.webp", "alt": "assets/a69c4b31430137f2.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c64", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "La vapeur — tout pour un thé parfait", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "La vapeur — tout pour un thé parfait — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/4874330d05b5a3cf.webp", "alt": "assets/4874330d05b5a3cf.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c65", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Tontine Draps", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Tontine Draps — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/fec7a0b86f46ef66.webp", "alt": "assets/fec7a0b86f46ef66.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c66", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Karité Beurre", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Karité Beurre — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/265c1eaaf6024a15.webp", "alt": "assets/265c1eaaf6024a15.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c67", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Rose Kamtchi — parfums de luxe", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Rose Kamtchi — parfums de luxe — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/2716a75b96443b70.webp", "alt": "assets/2716a75b96443b70.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c68", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Portrait noir et blanc face au miroir", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Portrait noir et blanc face au miroir — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/c71f5f9a4e257cdd.webp", "alt": "assets/c71f5f9a4e257cdd.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c69", "cat": "logos", "catLabel": "Logos", "badge": "Logos", "hot": false, "name": "Diva's Perfume", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Logo réel réalisé par Digi Academia.", "desc": "Diva's Perfume — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/a315c2f5981376af.webp", "alt": "assets/a315c2f5981376af.webp", "opts": ["Logo principal", "Version réseaux sociaux", "Packaging / enseigne"], "inclus": ["Nom et symbole pensés pour votre activité", "Version propre sur fond clair ou foncé", "Fichier prêt pour réseaux et impression"]}, {"id": "c70", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Visuel produit — huiles de beauté", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Visuel produit — huiles de beauté — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/81b8f8c60c8e4564.webp", "alt": "assets/81b8f8c60c8e4564.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c71", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Pousse de Reine — collage", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Pousse de Reine — collage — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/47358908ae1fcd41.webp", "alt": "assets/47358908ae1fcd41.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c72", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Senteur de Amrah — variante", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Senteur de Amrah — variante — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/3c0c900d86fbea0d.webp", "alt": "assets/3c0c900d86fbea0d.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c73", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Assis sur un téléphone-rivière", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Assis sur un téléphone-rivière — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/b996a7dcb4c89aa1.webp", "alt": "assets/b996a7dcb4c89aa1.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c74", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Digi Academia — sweat et micro", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Digi Academia — sweat et micro — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/6a1fd20cf8087591.webp", "alt": "assets/6a1fd20cf8087591.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c75", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Chemise blanche en studio", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Chemise blanche en studio — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/d1328e8a454ba1ec.webp", "alt": "assets/d1328e8a454ba1ec.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c76", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "BBALL Niger — 10K followers, variante", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "BBALL Niger — 10K followers, variante — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/441b082444cf158e.webp", "alt": "assets/441b082444cf158e.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c77", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "Transformez vos idées en applications", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "Transformez vos idées en applications — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/e77dd852b3052424.webp", "alt": "assets/e77dd852b3052424.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c78", "cat": "affiches", "catLabel": "Affiches", "badge": "Affiches", "hot": false, "name": "AJDS — la prochaine vie à sauver", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Affiche réelle réalisée par Digi Academia.", "desc": "AJDS — la prochaine vie à sauver — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/42d0928afb81f101.webp", "alt": "assets/42d0928afb81f101.webp", "opts": ["Facebook / Instagram", "Story verticale", "WhatsApp / impression"], "inclus": ["Design aux couleurs de votre marque", "Texte clair, lisible en un coup d'œil", "Fichier prêt à publier, haute qualité"]}, {"id": "c79", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "La Casa de Papel — affiche portrait", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "La Casa de Papel — affiche portrait — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/bfcf9d64ce24b7f2.webp", "alt": "assets/bfcf9d64ce24b7f2.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c80", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "La Casa de Papel — combinaison rouge", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "La Casa de Papel — combinaison rouge — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/f53c9964823efc2c.webp", "alt": "assets/f53c9964823efc2c.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}, {"id": "c81", "cat": "retouche", "catLabel": "Retouche photo", "badge": "Retouche photo", "hot": false, "name": "Collage chemise rouge", "price": "Tarif à définir", "priceNote": "à confirmer avant commande", "short": "Retouche photo réelle réalisée par Digi Academia.", "desc": "Collage chemise rouge — création réelle de Digi Academia, présentée telle qu'elle a été livrée. Cliquez pour la voir en grand, puis préparez votre commande du même type.", "img": "assets/76d8498cda879cb1.webp", "alt": "assets/76d8498cda879cb1.webp", "opts": ["Portrait", "Photo produit", "Collage / montage"], "inclus": ["Couleurs et lumière soignées", "Arrière-plan transformé ou nettoyé", "Visage et sujet jamais dénaturés"]}];
-  var shopGrid = document.getElementById("shopGrid");
+  var grids = {};
+  document.querySelectorAll("[data-grid]").forEach(function(g){ grids[g.getAttribute("data-grid")] = g; });
   function productCard(p){
     var el = document.createElement("article");
     el.className = "product reveal";
@@ -876,36 +1145,10 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
     });
     return el;
   }
-  PRODUCTS.forEach(function(p){ shopGrid.appendChild(productCard(p)); });
+  /* chaque création va sur la page de sa collection, toutes affichées */
+  PRODUCTS.forEach(function(p){ if(grids[p.cat]) grids[p.cat].appendChild(productCard(p)); });
 
-  /* filtres galerie + voir plus */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var currentFilter = "tout", shownLimit = 24;
-  var loadMoreBtn = document.getElementById("loadMore");
-  var galCount = document.getElementById("galCount");
-  function applyFilter(f){
-    currentFilter = f;
-    filterBtns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-filter") === f); });
-    var matching = 0, shown = 0;
-    document.querySelectorAll(".product").forEach(function(card){
-      var match = f === "tout" || card.getAttribute("data-cat") === f;
-      if(match) matching++;
-      var show = match && shown < shownLimit;
-      if(show) shown++;
-      card.classList.toggle("hide", !show);
-      if(show){ card.classList.add("in"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
-    });
-    galCount.textContent = shown + " création" + (shown>1?"s":"") + " affichée" + (shown>1?"s":"") + " sur " + matching;
-    loadMoreBtn.style.display = shown < matching ? "" : "none";
-  }
-  filterBtns.forEach(function(b){
-    b.addEventListener("click", function(){ shownLimit = 24; applyFilter(b.getAttribute("data-filter")); });
-  });
-  document.querySelectorAll("[data-filter-link]").forEach(function(link){
-    link.addEventListener("click", function(){ shownLimit = 24; applyFilter(link.getAttribute("data-filter-link")); });
-  });
-  loadMoreBtn.addEventListener("click", function(){ shownLimit += 24; applyFilter(currentFilter); });
-  applyFilter("tout");
+  /* navigation entre pages : voir le routeur en fin de script */
 
   /* fiche détaillée */
   var modalBack = document.getElementById("modalBack");
@@ -1111,11 +1354,9 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   function hoverMsg(el){
     var href = el.getAttribute ? el.getAttribute("href") : null;
     if(el.classList && el.classList.contains("btn-action")) return "Oui, c'est là ! <b>Cliquez pour commander !</b>";
-    if(href === "#boutique") return "Cliquez pour <b>voir les créations</b> !";
-    if(href === "#collections") return "Cliquez, <b>découvrez les collections</b> !";
+    if(href === "#collections") return "Cliquez, <b>choisissez une collection</b> !";
     if(href === "#commander") return "Allez, on <b>commande</b> ? Cliquez !";
-    if(href === "#couleurs") return "Cliquez, regardez les <b>couleurs</b> !";
-    if(href === "#retouche") return "Cliquez, regardez l'<b>avant-après</b> !";
+    if(href && href.indexOf("#/") === 0) return "Cliquez, <b>ouvrez la page</b> !";
     var m = el.getAttribute ? el.getAttribute("data-ai-msg") : null;
     return m || "Cliquez ici, <b>allez-y</b> !";
   }
@@ -1448,7 +1689,7 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
     var siblings = Array.prototype.filter.call(el.parentNode.children, function(c){
       return c.classList && c.classList.contains("reveal");
     });
-    el.style.transitionDelay = (siblings.indexOf(el) * 0.09) + "s";
+    el.style.transitionDelay = (Math.min(siblings.indexOf(el), 6) * 0.07) + "s";
   });
   if("IntersectionObserver" in window && !RM){
     var io = new IntersectionObserver(function(entries){
@@ -1460,6 +1701,106 @@ footer b{color:var(--navy);font-family:var(--display);letter-spacing:.06em}
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }
+  /* ============================================================
+     ROUTEUR DE PAGES — accueil léger, une page par collection,
+     emplacements prêts pour Vidéos et Formations.
+     Routage par hash (#/affiches…) : fonctionne en fichier
+     statique unique, comme sur Vercel.
+     ============================================================ */
+  var PAGE_TITLES = {
+    accueil: "Digi Academia — Affiches, retouche photo & logos",
+    affiches: "Affiches (37) — Digi Academia",
+    retouche: "Retouche photo (31) — Digi Academia",
+    logos: "Logos (15) — Digi Academia",
+    videos: "Vidéos publicitaires — bientôt chez Digi Academia",
+    formations: "Formations — bientôt chez Digi Academia"
+  };
+  var pageEls = document.querySelectorAll(".page[data-page]");
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var headerEl = document.getElementById("siteHeader");
+  var menuBtn = document.getElementById("menuBtn");
+  var currentPage = "accueil";
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function closeMenu(){
+    headerEl.classList.remove("menu-open");
+    if(menuBtn){
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Ouvrir le menu des pages");
+    }
+  }
+  if(menuBtn){
+    menuBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = headerEl.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Fermer le menu des pages" : "Ouvrir le menu des pages");
+    });
+    document.addEventListener("click", function(e){
+      if(headerEl.classList.contains("menu-open") && !headerEl.contains(e.target)) closeMenu();
+    });
+  }
+  function showPage(name, anchor, moveFocus){
+    if(!PAGE_TITLES[name]) name = "accueil";
+    currentPage = name;
+    pageEls.forEach(function(pg){
+      var on = pg.getAttribute("data-page") === name;
+      pg.hidden = !on;
+      pg.classList.toggle("is-active", on);
+    });
+    navLinks.forEach(function(a){
+      var on = a.getAttribute("data-nav") === name;
+      a.classList.toggle("active", on);
+      if(on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.title = PAGE_TITLES[name];
+    closeMenu();
+    closeFiche();
+    requestAnimationFrame(function(){
+      if(anchor){
+        var target = document.getElementById(anchor);
+        if(target){ target.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "start"}); }
+        else window.scrollTo(0, 0);
+      } else {
+        window.scrollTo(0, 0);
+      }
+      if(name === "retouche") syncBA();
+      if(name === "accueil") initParticles();
+      if(moveFocus){
+        var titleEl = document.querySelector('[data-page="' + name + '"] [data-page-title]');
+        if(titleEl) titleEl.focus({preventScroll: true});
+      }
+    });
+  }
+  function routeFromHash(moveFocus){
+    var hash = window.location.hash || "";
+    if(hash.indexOf("#/") === 0){
+      showPage(hash.slice(2).split("/")[0] || "accueil", null, moveFocus);
+      return;
+    }
+    /* anciennes adresses de la page unique, redirigées en douceur */
+    var legacy = {
+      "#collections": ["accueil", "collections"],
+      "#services": ["accueil", "services"],
+      "#commander": ["accueil", "commander"],
+      "#boutique": ["accueil", "collections"],
+      "#couleurs": ["accueil", null],
+      "#retouche": ["retouche", null],
+      "#top": ["accueil", null],
+      "#": ["accueil", null],
+      "": ["accueil", null]
+    };
+    var dest = legacy[hash] || ["accueil", null];
+    showPage(dest[0], dest[1], moveFocus);
+  }
+  window.addEventListener("hashchange", function(){ routeFromHash(true); });
+  /* clic sur un lien déjà actif (même hash) : on ré-applique la route */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(a && a.getAttribute("href") === window.location.hash){
+      routeFromHash(false);
+    }
+  });
+  routeFromHash(false);
 })();
 </script>
 </body>
