@@ -200,6 +200,55 @@ footer{background:var(--night);color:#C4D5F2;padding:72px 0 32px}
 .wa-float:hover{transform:translateY(-3px)}
 .center{text-align:center}
 .mt{margin-top:44px}
+
+/* Maquette vivante : collections, images réelles, tête IA, animations */
+.hero-art{will-change:transform}
+.hero-card{animation:floaty 6s ease-in-out infinite}
+.hero-card.c2{animation-delay:-3s}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-14px}}
+.hero-badge{animation:floaty 7s ease-in-out infinite}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:.7s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.reveal{transition-delay:calc(var(--d,0)*90ms)}
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:22px}
+.col-card{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/3.7;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;box-shadow:0 18px 44px rgba(16,43,104,.16)}
+.col-card img{width:100%;height:100%;object-fit:cover;transition:.8s cubic-bezier(.2,.7,.2,1)}
+.col-card:hover img{transform:scale(1.1) rotate(.6deg)}
+.col-card .col-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,23,47,0) 38%,rgba(16,23,47,.88));display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff}
+.col-card h3{font-size:1.28rem;margin-bottom:5px}
+.col-card .col-go{font-weight:700;color:#9fdcff;font-size:.92rem}
+.col-card:hover .col-go{color:#fff}
+.pillar{padding:0;overflow:hidden;transition:.35s}
+.pillar:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.pillar .pim{aspect-ratio:16/9.5;overflow:hidden}
+.pillar .pim img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.pillar:hover .pim img{transform:scale(1.08)}
+.pillar .pbd{padding:26px 28px 30px}
+.svc .svc-media{display:flex;flex-direction:column;gap:16px}
+.svc .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc .examples .work .im{aspect-ratio:1}
+.svc .examples .work .bd{display:none}
+.svc .ex-label{font-weight:700;color:var(--royal);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.scard .im{font-size:0}
+#aiHead{position:fixed;left:0;top:0;z-index:80;width:74px;height:74px;pointer-events:none;transform:translate(-200px,-200px)}
+#aiHead .ai-face{width:74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 16px 40px rgba(7,86,200,.45);pointer-events:auto;cursor:pointer;animation:floaty 4.5s ease-in-out infinite;background:var(--deep)}
+#aiHead .ai-face img{width:100%;height:100%;object-fit:cover;transform:scale(1.6);object-position:62% 30%}
+#aiHead .ai-bubble{position:absolute;left:82px;top:2px;width:max-content;max-width:230px;background:#fff;color:var(--night);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:11px 14px;font-size:.88rem;font-weight:600;line-height:1.45;box-shadow:var(--shadow);opacity:0;transform:translateY(6px) scale(.96);transition:.4s;pointer-events:none}
+#aiHead.talk .ai-bubble{opacity:1;transform:none}
+#aiHead .ai-close{position:absolute;right:-4px;top:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--night);color:#fff;font-size:.75rem;cursor:pointer;pointer-events:auto;z-index:2}
+@media(max-width:900px){
+ #aiHead{width:58px;height:58px}
+ #aiHead .ai-face{width:58px;height:58px}
+ #aiHead .ai-bubble{left:64px;max-width:180px;font-size:.8rem}
+ .svc .examples{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+ .marquee-track{animation:none}
+}
+
 @media(max-width:1180px){nav.menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px 6%;gap:13px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);align-items:flex-start}nav.menu.open{display:flex}.burger{display:block}.nav-cta{display:none}}
 @media(max-width:900px){
  .hero-grid,.svc,.contact-grid,.founder{grid-template-columns:1fr}
@@ -207,6 +256,51 @@ footer{background:var(--night);color:#C4D5F2;padding:72px 0 32px}
  .foot{grid-template-columns:1fr 1fr}.modal-box{grid-template-columns:1fr}
  section{padding:62px 0}.svc ul{grid-template-columns:1fr}
  .logo small{display:none}
+}
+
+/* Présentation fondateur, témoignages/contact/footer animés (doux) */
+.founder-home{background:radial-gradient(820px 460px at 88% -10%,rgba(8,174,234,.22),transparent 60%),radial-gradient(640px 420px at -8% 110%,rgba(7,86,200,.16),transparent 60%),linear-gradient(180deg,#FBFDFF,#fff)}
+.fh-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.fh-photo{position:relative;justify-self:center;text-align:center}
+.fh-photo .ring{width:min(340px,78vw);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(from 210deg,var(--deep),var(--royal),var(--cyan),var(--deep));box-shadow:0 30px 70px rgba(7,86,200,.35);animation:ringspin 26s linear infinite}
+.fh-photo .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid #fff;animation:ringspin 26s linear infinite reverse}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.fh-photo .fh-name{margin-top:24px}
+.fh-photo .fh-name b{font-family:Sora;font-size:1.45rem;color:var(--deep);display:block}
+.fh-photo .fh-name span{color:var(--royal);font-weight:700}
+.fh-txt h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:14px 0 18px}
+.fh-txt h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fh-txt p{color:#2A3550;font-size:1.08rem;margin-bottom:26px;max-width:600px}
+.fh-btns{display:flex;gap:14px;flex-wrap:wrap}
+.tcard{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;overflow:hidden}
+.tcard::after{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover{transform:translateY(-9px);box-shadow:var(--shadow)}
+.tcard:hover::after{transform:scaleX(1)}
+.tcard::before{transition:transform .5s,color .5s}
+.tcard:hover::before{transform:translateY(-4px) scale(1.12);color:var(--royal)}
+form.devis{transition:box-shadow .45s,transform .45s}
+form.devis:hover{box-shadow:0 30px 70px rgba(16,43,104,.2)}
+form.devis input,form.devis select,form.devis textarea{transition:border-color .3s,box-shadow .3s,background .3s}
+form.devis input:focus,form.devis select:focus,form.devis textarea:focus{box-shadow:0 0 0 4px rgba(8,174,234,.18)}
+.info-card{position:relative;overflow:hidden;background:radial-gradient(420px 260px at 100% 0,rgba(8,174,234,.4),transparent 60%),linear-gradient(150deg,var(--night),var(--deep))}
+.info-card .btn-wa{transition:transform .3s,box-shadow .3s}
+.info-card .btn-wa:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(37,211,102,.4)}
+footer{position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--deep),var(--royal),var(--cyan),var(--royal),var(--deep));background-size:220% 100%;animation:footline 9s linear infinite}
+@keyframes footline{to{background-position:220% 0}}
+.foot a{transition:color .3s,transform .3s}
+.foot a:hover{transform:translateX(5px)}
+.founder .photo{position:relative;overflow:hidden;background:radial-gradient(420px 300px at 50% -10%,rgba(8,174,234,.55),transparent 62%),linear-gradient(155deg,var(--night),var(--deep) 58%,var(--royal))}
+.founder .photo img{width:210px;height:210px;box-shadow:0 22px 50px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.founder .photo:hover img{transform:scale(1.05)}
+.founder .photo b{font-size:1.45rem}
+.article ul{margin:0 0 20px 22px;color:#2A3550}
+.article li{margin-bottom:9px}
+.article .byline{color:var(--royal);font-weight:700;margin-bottom:26px}
+@media(max-width:960px){.fh-grid{grid-template-columns:1fr;gap:38px}}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+ .reveal{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -222,7 +316,8 @@ footer{background:var(--night);color:#C4D5F2;padding:72px 0 32px}
 </div></header>
 <main id="app"></main>
 <footer id="footer"></footer>
-<a class="wa-float" id="waFloat" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+<div id="aiHead" aria-hidden="false"><button type="button" class="ai-close" id="aiClose">✕</button><div class="ai-face" id="aiFace" role="button" tabindex="0"><img src="assets/formation-intelligence-artificielle.webp" alt="Digi Academia"></div><div class="ai-bubble" id="aiBubble"></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
 <script>
 var DATA = {"products": [{"id": "c33", "cat": "affiches", "name": "Le Hall des Enfants", "img": "assets/9b222c9d2c957129.webp"}, {"id": "c49", "cat": "retouche", "name": "Assis sur une feuille géante", "img": "assets/33b1f817411cb68f.webp"}, {"id": "c43", "cat": "logos", "name": "GK Couture", "img": "assets/cfee43c15e69d9d0.webp"}, {"id": "c4", "cat": "affiches", "name": "Commander vos affiches, flyers et logos", "img": "assets/f85f56cf6ef5ade2.webp"}, {"id": "c1", "cat": "affiches", "name": "Nexature Couture — tenue dorée", "img": "assets/e9e8dafb5b897c65.webp"}, {"id": "c82", "cat": "logos", "name": "Ikhlass Collection", "img": "assets/20cdb0500889b277.webp"}, {"id": "c0", "cat": "retouche", "name": "His Excellency — costume et drapeau du Niger", "img": "assets/fd6bff1e1d41a7ee.webp"}, {"id": "c27", "cat": "affiches", "name": "BBALL Niger — 10K followers", "img": "assets/872fecf1d80e2a95.webp"}, {"id": "c15", "cat": "logos", "name": "O'Meill Niger — packaging personnalisé", "img": "assets/fd4e0562f6092536.webp"}, {"id": "c38", "cat": "retouche", "name": "Lion et panthère", "img": "assets/4ed4c357b3fca1a5.webp"}, {"id": "c31", "cat": "affiches", "name": "Le Big Food", "img": "assets/0252534461beda5a.webp"}, {"id": "c47", "cat": "logos", "name": "Rada Henné", "img": "assets/60fc6b14e69e30d4.webp"}, {"id": "c2", "cat": "affiches", "name": "Nexature Couture Élégance", "img": "assets/6aea276170893909.webp"}, {"id": "c3", "cat": "retouche", "name": "Garder le sourire, c'est gratuit", "img": "assets/4565c360536f5a59.webp"}, {"id": "c5", "cat": "affiches", "name": "CSP Étoiles du Savoir — journée culturelle", "img": "assets/bf3f7d363889ae47.webp"}, {"id": "c6", "cat": "affiches", "name": "CSP Étoiles du Savoir — billet VIP", "img": "assets/16c67f51a84ae4a4.webp"}, {"id": "c7", "cat": "retouche", "name": "Salon de coiffure Morla", "img": "assets/eb5b54c6b6d91695.webp"}, {"id": "c8", "cat": "retouche", "name": "Vendredi créatif", "img": "assets/7e99aa41d1ebaa11.webp"}, {"id": "c9", "cat": "retouche", "name": "Zoulkifle Digit Créative — la foule", "img": "assets/a9645c00abf15724.webp"}, {"id": "c10", "cat": "retouche", "name": "Pull orange et lunettes de soleil", "img": "assets/51bf346abb45ebcf.webp"}, {"id": "c11", "cat": "affiches", "name": "Mirah Kamshi — parfums", "img": "assets/158563db457b5452.webp"}, {"id": "c12", "cat": "retouche", "name": "Sweat bleu et casquette", "img": "assets/d92c86a4685f11b9.webp"}, {"id": "c13", "cat": "retouche", "name": "Aéroport de Tokyo-Narita", "img": "assets/8fb0121d87be33b1.webp"}, {"id": "c14", "cat": "retouche", "name": "Bonne fête du travail — 1er mai", "img": "assets/3b213d40dc419310.webp"}, {"id": "c16", "cat": "affiches", "name": "Fast Food Goût Authentique — menu", "img": "assets/22c2f800fd962e1c.webp"}, {"id": "c17", "cat": "retouche", "name": "Boubou rayé et bonnet brodé", "img": "assets/7253787df284e5d9.webp"}, {"id": "c18", "cat": "affiches", "name": "Malayka — infusions naturelles", "img": "assets/ae1182dffb4f6880.webp"}, {"id": "c19", "cat": "affiches", "name": "AJDS — une goutte peut changer une vie", "img": "assets/b31f24110bf3a734.webp"}, {"id": "c20", "cat": "affiches", "name": "AJDS — bon début de semaine", "img": "assets/0433ea31dc246343.webp"}, {"id": "c21", "cat": "affiches", "name": "Temple des Douceurs — plats africains", "img": "assets/f95f3451740d3855.webp"}, {"id": "c22", "cat": "logos", "name": "Chocolait by Mina", "img": "assets/c69fb47b57062d3d.webp"}, {"id": "c23", "cat": "retouche", "name": "Question — et si vous pouviez faire mieux ?", "img": "assets/1d85d8123748c394.webp"}, {"id": "c24", "cat": "retouche", "name": "Tenue traditionnelle bleue à la foire", "img": "assets/1e1ebc83569d6d02.webp"}, {"id": "c25", "cat": "affiches", "name": "BIN Énergie — Bonne Année 2027", "img": "assets/7e025d3928af2e18.webp"}, {"id": "c26", "cat": "retouche", "name": "Zoulkifle Entrepreneur", "img": "assets/3f4909704471c709.webp"}, {"id": "c28", "cat": "affiches", "name": "Derrière l'écran", "img": "assets/40a61a414d2c6254.webp"}, {"id": "c29", "cat": "logos", "name": "Mila-House — couture et décoration", "img": "assets/cff3caace4197599.webp"}, {"id": "c30", "cat": "affiches", "name": "Fast Food Goût Authentique — menu clair", "img": "assets/14c9a53260cf2689.webp"}, {"id": "c32", "cat": "logos", "name": "Digi Academia", "img": "assets/2059e757a3082d42.webp"}, {"id": "c34", "cat": "retouche", "name": "La Casa de Papel — panneau géant", "img": "assets/12caf0158aca6034.webp"}, {"id": "c35", "cat": "affiches", "name": "Carnet de ventes et achats quotidiens", "img": "assets/2da416e1ac214093.webp"}, {"id": "c36", "cat": "affiches", "name": "Le Rêveur devient réalité", "img": "assets/0555cfcc495cbaec.webp"}, {"id": "c37", "cat": "affiches", "name": "Pousse de Reine — sachet", "img": "assets/89f00f5a1a3240a0.webp"}, {"id": "c39", "cat": "affiches", "name": "Rada Henné — la beauté au naturel", "img": "assets/d7ed2cd760d5b5f3.webp"}, {"id": "c40", "cat": "logos", "name": "Grenier Sahélien", "img": "assets/4052f3004bd91036.webp"}, {"id": "c41", "cat": "logos", "name": "H.M Collection", "img": "assets/e7af004b3938db75.webp"}, {"id": "c42", "cat": "affiches", "name": "Hadjara henné", "img": "assets/c607028441d8622a.webp"}, {"id": "c44", "cat": "retouche", "name": "Chemise blanche brodée au repas", "img": "assets/c3b9f0956b2a4a73.webp"}, {"id": "c45", "cat": "retouche", "name": "Portrait noir et blanc", "img": "assets/79b8c62bcf2b0899.webp"}, {"id": "c46", "cat": "logos", "name": "Dogaro Da Kaï Dan Sadaou", "img": "assets/040140b0030b10d0.webp"}, {"id": "c48", "cat": "affiches", "name": "Senteur de Amrah — parfums et encens", "img": "assets/a46524f6cf568abf.webp"}, {"id": "c50", "cat": "logos", "name": "Boulette GM Beauty", "img": "assets/998a1c5e64c9ca81.webp"}, {"id": "c51", "cat": "retouche", "name": "Portrait blanc brodé au bureau", "img": "assets/6065685ade50c464.webp"}, {"id": "c52", "cat": "retouche", "name": "Sois confiant — sans limites", "img": "assets/4a70e2731d30e2fd.webp"}, {"id": "c53", "cat": "retouche", "name": "Bon weekend", "img": "assets/d3ae4ff26b4e442a.webp"}, {"id": "c54", "cat": "retouche", "name": "Portrait encadré Zoulkifle", "img": "assets/8bfea4c0fbbafb17.webp"}, {"id": "c55", "cat": "affiches", "name": "UTLS — Bonne Année 2027", "img": "assets/8f02c8d2ff155abb.webp"}, {"id": "c56", "cat": "logos", "name": "Grenier Sahélien — version ronde", "img": "assets/cd850b945d3218e7.webp"}, {"id": "c57", "cat": "retouche", "name": "Collage de portraits en hidjab", "img": "assets/0405edb3cdfaf0ec.webp"}, {"id": "c58", "cat": "affiches", "name": "Fast Food Goût Authentique — bâche", "img": "assets/e8524de85f4ca420.webp"}, {"id": "c59", "cat": "affiches", "name": "AEMN — bonne chance aux candidats au BAC", "img": "assets/ce7a1fef6bd8957e.webp"}, {"id": "c60", "cat": "retouche", "name": "Croissants volants et café", "img": "assets/753b7a2056cea6f3.webp"}, {"id": "c61", "cat": "affiches", "name": "L'IA au service de vos idées", "img": "assets/b330a23c705172c0.webp"}, {"id": "c62", "cat": "logos", "name": "Nexacom 360", "img": "assets/830daffc102ee1e9.webp"}, {"id": "c63", "cat": "affiches", "name": "Nexacom — domaines d'intervention", "img": "assets/a69c4b31430137f2.webp"}, {"id": "c64", "cat": "logos", "name": "La vapeur — tout pour un thé parfait", "img": "assets/4874330d05b5a3cf.webp"}, {"id": "c65", "cat": "affiches", "name": "Tontine Draps", "img": "assets/fec7a0b86f46ef66.webp"}, {"id": "c66", "cat": "affiches", "name": "Karité Beurre", "img": "assets/265c1eaaf6024a15.webp"}, {"id": "c67", "cat": "affiches", "name": "Rose Kamtchi — parfums de luxe", "img": "assets/2716a75b96443b70.webp"}, {"id": "c68", "cat": "retouche", "name": "Portrait noir et blanc face au miroir", "img": "assets/c71f5f9a4e257cdd.webp"}, {"id": "c69", "cat": "logos", "name": "Diva's Perfume", "img": "assets/a315c2f5981376af.webp"}, {"id": "c70", "cat": "affiches", "name": "Visuel produit — huiles de beauté", "img": "assets/81b8f8c60c8e4564.webp"}, {"id": "c71", "cat": "affiches", "name": "Pousse de Reine — collage", "img": "assets/47358908ae1fcd41.webp"}, {"id": "c72", "cat": "affiches", "name": "Senteur de Amrah — variante", "img": "assets/3c0c900d86fbea0d.webp"}, {"id": "c73", "cat": "retouche", "name": "Assis sur un téléphone-rivière", "img": "assets/b996a7dcb4c89aa1.webp"}, {"id": "c74", "cat": "retouche", "name": "Digi Academia — sweat et micro", "img": "assets/6a1fd20cf8087591.webp"}, {"id": "c75", "cat": "retouche", "name": "Chemise blanche en studio", "img": "assets/d1328e8a454ba1ec.webp"}, {"id": "c76", "cat": "affiches", "name": "BBALL Niger — 10K followers, variante", "img": "assets/441b082444cf158e.webp"}, {"id": "c77", "cat": "affiches", "name": "Transformez vos idées en applications", "img": "assets/e77dd852b3052424.webp"}, {"id": "c78", "cat": "affiches", "name": "AJDS — la prochaine vie à sauver", "img": "assets/42d0928afb81f101.webp"}, {"id": "c79", "cat": "retouche", "name": "La Casa de Papel — affiche portrait", "img": "assets/bfcf9d64ce24b7f2.webp"}, {"id": "c80", "cat": "retouche", "name": "La Casa de Papel — combinaison rouge", "img": "assets/f53c9964823efc2c.webp"}, {"id": "c81", "cat": "retouche", "name": "Collage chemise rouge", "img": "assets/76d8498cda879cb1.webp"}], "videos": [{"titre": "AJDS — Chaque goutte compte", "fichier": "videos/ajds-chaque-goutte-compte.mp4", "poster": "videos/ajds-chaque-goutte-compte.webp", "duree": 68, "format": "horizontal"}, {"titre": "AJDS — Présentation et objectifs", "fichier": "videos/ajds-presentation-objectifs.mp4", "poster": "videos/ajds-presentation-objectifs.webp", "duree": 90, "format": "horizontal"}, {"titre": "Le grand rendez-vous basket — Blue Zone, Niamey", "fichier": "videos/grand-rendez-vous-basket-blue-zone-niamey.mp4", "poster": "videos/grand-rendez-vous-basket-blue-zone-niamey.webp", "duree": 50, "format": "vertical"}, {"titre": "Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)", "fichier": "videos/don-de-sang-ihesp-ajds-cnts.mp4", "poster": "videos/don-de-sang-ihesp-ajds-cnts.webp", "duree": 90, "format": "horizontal"}, {"titre": "HM Event — La Grande Foire", "fichier": "videos/hm-event-grande-foire.mp4", "poster": "videos/hm-event-grande-foire.webp", "duree": 56, "format": "horizontal"}, {"titre": "Complexe Farwey — Henné, tisanes et infusions", "fichier": "videos/complexe-farwey-henne-tisanes.mp4", "poster": "videos/complexe-farwey-henne-tisanes.webp", "duree": 52, "format": "horizontal"}, {"titre": "Diva's Perfume — Parfums à Niamey / Koubia", "fichier": "videos/divas-perfume-niamey-koubia.mp4", "poster": "videos/divas-perfume-niamey-koubia.webp", "duree": 58, "format": "horizontal"}, {"titre": "Le sport rapproche les communautés — Refondation du Niger", "fichier": "videos/sport-communautes-refondation-niger.mp4", "poster": "videos/sport-communautes-refondation-niger.webp", "duree": 187, "format": "horizontal"}, {"titre": "GK Couture — Nana Firdaouss", "fichier": "videos/gk-couture-nana-firdaouss.mp4", "poster": "videos/gk-couture-nana-firdaouss.webp", "duree": 60, "format": "horizontal"}, {"titre": "Mansour Graphic — Communication et image", "fichier": "videos/mansour-graphic-communication.mp4", "poster": "videos/mansour-graphic-communication.webp", "duree": 60, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Votre marché en ligne", "fichier": "videos/marche-227-marche-en-ligne.mp4", "poster": "videos/marche-227-marche-en-ligne.webp", "duree": 84, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Rejoignez la plateforme", "fichier": "videos/marche-227-rejoignez-plateforme.mp4", "poster": "videos/marche-227-rejoignez-plateforme.webp", "duree": 55, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Promouvoir et mettre en relation", "fichier": "videos/marche-227-promouvoir-mise-en-relation.mp4", "poster": "videos/marche-227-promouvoir-mise-en-relation.webp", "duree": 129, "format": "horizontal"}, {"titre": "Mirah Kamshi — Parfums, encens et cosmétiques", "fichier": "videos/mirah-kamshi-parfums-cosmetiques.mp4", "poster": "videos/mirah-kamshi-parfums-cosmetiques.webp", "duree": 54, "format": "horizontal"}, {"titre": "Mounio Global Business — Renouvelez votre garde-robe", "fichier": "videos/mounio-global-business-mode.mp4", "poster": "videos/mounio-global-business-mode.webp", "duree": 62, "format": "horizontal"}, {"titre": "Niamey Fashion Factory 227 — Chaussures et tissus", "fichier": "videos/niamey-fashion-factory-227.mp4", "poster": "videos/niamey-fashion-factory-227.webp", "duree": 37, "format": "horizontal"}, {"titre": "Panda Trade Express — Voitures neuves, marques chinoises", "fichier": "videos/panda-trade-express-voitures.mp4", "poster": "videos/panda-trade-express-voitures.webp", "duree": 83, "format": "horizontal"}, {"titre": "Coupe de l'Unité — 2e édition", "fichier": "videos/coupe-de-lunite-2e-edition.mp4", "poster": "videos/coupe-de-lunite-2e-edition.webp", "duree": 98, "format": "horizontal"}, {"titre": "AYAH — Le lait de souchet du Niger", "fichier": "videos/ayah-lait-de-souchet.mp4", "poster": "videos/ayah-lait-de-souchet.webp", "duree": 68, "format": "horizontal"}]};
@@ -248,34 +343,37 @@ fr:{
  badgeT:"Créations authentiques",badgeS:"Design • Vidéo • Digital • IA",altMain:"Affiche AJDS réalisée par Digi Academia",altCard:"Création Digi Academia"},
  marquee:["DESIGN GRAPHIQUE","IDENTITÉ VISUELLE","VIDÉOS PUBLICITAIRES","CRÉATION DIGITALE","INTELLIGENCE ARTIFICIELLE","FORMATIONS"],
  pillars:{eyebrow:"Nos piliers",title:"Quatre expertises, <em>une même exigence</em>",sub:"Digi Academia accompagne les entreprises, entrepreneurs, commerçants, associations et particuliers dans la valorisation de leur image.",
- items:[["🎨","Design graphique","Affiches, flyers et visuels qui attirent l'œil et font vendre."],["✦","Identité visuelle","Logos et identités de marque mémorables, cohérentes partout."],["🎬","Production audiovisuelle","Vidéos publicitaires et événementielles qui racontent votre activité."],["🤖","Création digitale et IA","Sites web, retouche photo et créations assistées par intelligence artificielle."]]},
+ items:[["Design graphique","Affiches, flyers et visuels qui attirent l'œil et font vendre."],["Identité visuelle","Logos et identités de marque mémorables, cohérentes partout."],["Production audiovisuelle","Vidéos publicitaires et événementielles qui racontent votre activité."],["Création digitale et IA","Sites web, retouche photo et créations assistées par intelligence artificielle."]]},
  homeSvc:{eyebrow:"Nos services",title:"Ce que nous créons <em>pour vous</em>",sub:"Des services concrets, pensés pour votre image et votre croissance.",more:"Découvrir tous les services"},
  homeWork:{eyebrow:"Nos réalisations",title:"Des créations visuelles qui valorisent votre marque et donnent envie d'acheter.",sub:"Chaque création présentée ici est une réalisation authentique de Digi Academia.",more:"Voir tout le portfolio"},
  homeForm:{eyebrow:"Formations",title:"Apprenez, <em>progressez, réussissez</em>",sub:"Des formations pratiques, en ligne et en présentiel à Niamey (Yantala), avec attestation à la fin.",more:"Découvrir les formations"},
+ founderHome:{"alt": "Portrait de Mahamadou Salifou Zoulkifli, fondateur et directeur de Digi Academia", "btnAbout": "Découvrir Digi Academia", "btnWa": "Discuter sur WhatsApp", "eyebrow": "Le fondateur", "role": "Fondateur et directeur de Digi Academia — Coach en intelligence artificielle", "text": "Basé à Yantala, à Niamey, je mets la créativité et l'intelligence artificielle au service de vos projets. Digi Academia réalise vos affiches, logos, vidéos publicitaires et événementielles, sites web, et vous accompagne aussi en assistance informatique et en formation, de l'idée à la réalisation, avec un échange direct et un travail soigné.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Témoignages",title:"Ce que disent <em>nos apprenants</em>",more:"Lire tous les témoignages"},
+ collections:{eyebrow:"Nos collections",title:"Explorez nos <em>collections</em>",sub:"Affiches, logos, communication, vidéos et retouche : cliquez une collection pour découvrir les créations.",go:"Découvrir"},
+ ai:{close:"Fermer l'assistant",msgs:["Bienvenue chez Digi Academia ! Cliquez une collection pour découvrir nos créations.","Un projet d'affiche, de logo ou de vidéo ? Parlons-en sur WhatsApp !","Nos formations sont en ligne et en présentiel à Niamey, Yantala.","Regardez nos vidéos publicitaires dans le portfolio !","Apprendre, innover, réussir : c'est notre signature."]},
  why:{eyebrow:"Pourquoi nous",title:"Pourquoi choisir <em>Digi Academia</em> ?",
- items:[["🎯","Un interlocuteur unique","Vous échangez directement avec le fondateur, du premier message à la livraison."],["💡","Créativité et IA","Le savoir-faire graphique allié aux outils d'intelligence artificielle les plus récents."],["📍","Proximité à Niamey","Une agence locale qui comprend votre marché, vos clients et votre culture."],["🤝","Confiance et suivi","Écoute, conseils honnêtes et accompagnement après la livraison."]]},
+ items:[["Un interlocuteur unique","Vous échangez directement avec le fondateur, du premier message à la livraison."],["Créativité et IA","Le savoir-faire graphique allié aux outils d'intelligence artificielle les plus récents."],["Proximité à Niamey","Une agence locale qui comprend votre marché, vos clients et votre culture."],["Confiance et suivi","Écoute, conseils honnêtes et accompagnement après la livraison."]]},
  process:{eyebrow:"Notre processus",title:"Simple, clair, <em>efficace</em>",
  items:[["Échange","Vous nous écrivez sur WhatsApp et nous discutons de votre besoin."],["Proposition","Nous vous proposons une solution adaptée et ses conditions."],["Création","Nous réalisons votre projet avec soin et vous présentons le résultat."],["Livraison","Vous recevez vos fichiers prêts à utiliser, avec notre suivi."]]},
  cta:{title:"Votre prochaine idée mérite une réalisation exceptionnelle.",sub:"Écrivez-nous sur WhatsApp : nous répondons personnellement à chaque demande.",btn:"Parlons de votre projet"},
- servicesPage:{eyebrow:"Nos services",title:"Des services pensés pour <em>votre image</em>",sub:"Chaque service est réalisé avec exigence. Les tarifs sont communiqués après contact, selon votre projet.",benefits:"Vos bénéfices",example:"Exemple de réalisation",ask:"Demander ce service sur WhatsApp"},
+ servicesPage:{eyebrow:"Nos services",title:"Des services pensés pour <em>votre image</em>",sub:"Chaque service est réalisé avec exigence. Les tarifs sont communiqués après contact, selon votre projet.",benefits:"Vos bénéfices",example:"Exemple de réalisation",examples:"Exemples de réalisations",ask:"Demander ce service sur WhatsApp"},
  services:[
-  {icon:"🖼️",img:"ajds",t:"Création d'affiches publicitaires",d:"Des affiches qui arrêtent le regard, sur les réseaux sociaux comme en impression : commerces, événements, campagnes, promotions.",b:["Message clair et lisible en un coup d'œil","Couleurs et style aux couleurs de votre marque","Formats réseaux sociaux, story et impression"],wa:"Bonjour Digi Academia, je souhaite une affiche publicitaire."},
-  {icon:"✦",img:"logo",t:"Logos et identité visuelle",d:"Un logo professionnel et une identité cohérente qui rendent votre marque reconnaissable et crédible partout.",b:["Logo original, pensé pour votre activité","Déclinaisons pour réseaux sociaux et documents","Image professionnelle qui inspire confiance"],wa:"Bonjour Digi Academia, je souhaite un logo et une identité visuelle."},
-  {icon:"🎬",img:"video",t:"Vidéos publicitaires",d:"Des vidéos courtes et percutantes pour présenter vos produits et services sur WhatsApp, Facebook, TikTok et Instagram.",b:["Mise en valeur de vos produits","Rythme adapté aux réseaux sociaux","Format vertical ou horizontal selon vos canaux"],wa:"Bonjour Digi Academia, je souhaite une vidéo publicitaire."},
-  {icon:"🎥",img:"event",t:"Vidéos événementielles et promotionnelles",d:"Présentez vos événements, vos activités et vos réussites en vidéo : foires, cérémonies, actions associatives, promotions.",b:["Images et messages qui marquent les esprits","Idéal pour associations et entreprises","Partage facile sur tous vos canaux"],wa:"Bonjour Digi Academia, je souhaite une vidéo événementielle ou promotionnelle."},
-  {icon:"🌐",img:null,t:"Création de sites web",d:"Un site vitrine moderne et rapide qui présente votre activité, vos réalisations et facilite le contact avec vos clients.",b:["Design premium adapté au mobile","Présentation claire de vos services","Contact direct par WhatsApp intégré"],wa:"Bonjour Digi Academia, je souhaite créer un site web."},
-  {icon:"🛠️",img:null,t:"Maintenance informatique et dépannage",d:"Diagnostic et réparation de vos problèmes informatiques : lenteurs, erreurs, logiciels, périphériques.",b:["Diagnostic clair avant intervention","Conseils pour éviter les pannes","Accompagnement jusqu'à la résolution"],wa:"Bonjour Digi Academia, j'ai besoin d'une maintenance ou d'un dépannage informatique."},
-  {icon:"💻",img:null,t:"Installation de systèmes d'exploitation",d:"Installation propre de votre système d'exploitation, avec les pilotes et les logiciels essentiels pour bien démarrer.",b:["Installation propre et sécurisée","Pilotes et logiciels de base inclus","Machine prête à travailler"],wa:"Bonjour Digi Academia, je souhaite installer un système d'exploitation."},
-  {icon:"🔑",img:null,t:"Activation de Windows et Office",d:"Activation de Windows et de Microsoft Office pour travailler sereinement, sans messages d'erreur ni limitations.",b:["Activation rapide","Windows et Office fonctionnels","Assistance en cas de souci"],wa:"Bonjour Digi Academia, je souhaite activer Windows ou Office."}],
+  {img:"ajds",t:"Création d'affiches publicitaires",d:"Des affiches qui arrêtent le regard, sur les réseaux sociaux comme en impression : commerces, événements, campagnes, promotions.",b:["Message clair et lisible en un coup d'œil","Couleurs et style aux couleurs de votre marque","Formats réseaux sociaux, story et impression"],wa:"Bonjour Digi Academia, je souhaite une affiche publicitaire."},
+  {img:"logo",t:"Logos et identité visuelle",d:"Un logo professionnel et une identité cohérente qui rendent votre marque reconnaissable et crédible partout.",b:["Logo original, pensé pour votre activité","Déclinaisons pour réseaux sociaux et documents","Image professionnelle qui inspire confiance"],wa:"Bonjour Digi Academia, je souhaite un logo et une identité visuelle."},
+  {img:"video",t:"Vidéos publicitaires",d:"Des vidéos courtes et percutantes pour présenter vos produits et services sur WhatsApp, Facebook, TikTok et Instagram.",b:["Mise en valeur de vos produits","Rythme adapté aux réseaux sociaux","Format vertical ou horizontal selon vos canaux"],wa:"Bonjour Digi Academia, je souhaite une vidéo publicitaire."},
+  {img:"event",t:"Vidéos événementielles et promotionnelles",d:"Présentez vos événements, vos activités et vos réussites en vidéo : foires, cérémonies, actions associatives, promotions.",b:["Images et messages qui marquent les esprits","Idéal pour associations et entreprises","Partage facile sur tous vos canaux"],wa:"Bonjour Digi Academia, je souhaite une vidéo événementielle ou promotionnelle."},
+  {img:null,t:"Création de sites web",d:"Un site vitrine moderne et rapide qui présente votre activité, vos réalisations et facilite le contact avec vos clients.",b:["Design premium adapté au mobile","Présentation claire de vos services","Contact direct par WhatsApp intégré"],wa:"Bonjour Digi Academia, je souhaite créer un site web."},
+  {img:null,t:"Maintenance informatique et dépannage",d:"Diagnostic et réparation de vos problèmes informatiques : lenteurs, erreurs, logiciels, périphériques.",b:["Diagnostic clair avant intervention","Conseils pour éviter les pannes","Accompagnement jusqu'à la résolution"],wa:"Bonjour Digi Academia, j'ai besoin d'une maintenance ou d'un dépannage informatique."},
+  {img:null,t:"Installation de systèmes d'exploitation",d:"Installation propre de votre système d'exploitation, avec les pilotes et les logiciels essentiels pour bien démarrer.",b:["Installation propre et sécurisée","Pilotes et logiciels de base inclus","Machine prête à travailler"],wa:"Bonjour Digi Academia, je souhaite installer un système d'exploitation."},
+  {img:null,t:"Activation de Windows et Office",d:"Activation de Windows et de Microsoft Office pour travailler sereinement, sans messages d'erreur ni limitations.",b:["Activation rapide","Windows et Office fonctionnels","Assistance en cas de souci"],wa:"Bonjour Digi Academia, je souhaite activer Windows ou Office."}],
  formationsPage:{eyebrow:"Formations",title:"Apprenez à créer <em>comme un pro</em>",sub:"Toutes nos formations se déroulent en ligne et en présentiel à Niamey (Yantala). Une attestation de formation est remise à la fin. Inscription directe par WhatsApp.",online:"En ligne et en présentiel — Niamey, Yantala",cert:"Attestation remise à la fin",enroll:"S'inscrire sur WhatsApp",note:"Les prix et la durée sont précisés après contact : la durée dépend du domaine et de l'organisation de chaque session."},
  formations:[
-  {icon:"💻",t:"Informatique",d:"Les bases solides de l'ordinateur : utilisation, fichiers, internet et bonnes pratiques au quotidien.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Informatique."},
-  {icon:"📣",t:"Marketing digital",d:"Vendez et communiquez efficacement sur WhatsApp et les réseaux sociaux, avec des méthodes adaptées à notre contexte.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Marketing digital."},
-  {icon:"🗂️",t:"Bureautique",d:"Word, Excel et PowerPoint pour produire des documents professionnels, des tableaux et des présentations soignées.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Bureautique."},
-  {icon:"🤖",t:"Intelligence artificielle",d:"Utilisez l'IA au quotidien pour créer, écrire, concevoir et gagner du temps dans votre travail et vos affaires.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Intelligence artificielle."},
-  {icon:"🎞️",t:"Montage vidéo",d:"Montez des vidéos propres et dynamiques pour les réseaux sociaux, vos produits et vos événements.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Montage vidéo."},
-  {icon:"🖼️",t:"Création d'affiches",d:"Concevez des affiches publicitaires professionnelles pour votre commerce ou votre activité, même en partant de zéro.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Création d'affiches."}],
+  {t:"Informatique",d:"Les bases solides de l'ordinateur : utilisation, fichiers, internet et bonnes pratiques au quotidien.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Informatique."},
+  {t:"Marketing digital",d:"Vendez et communiquez efficacement sur WhatsApp et les réseaux sociaux, avec des méthodes adaptées à notre contexte.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Marketing digital."},
+  {t:"Bureautique",d:"Word, Excel et PowerPoint pour produire des documents professionnels, des tableaux et des présentations soignées.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Bureautique."},
+  {t:"Intelligence artificielle",d:"Utilisez l'IA au quotidien pour créer, écrire, concevoir et gagner du temps dans votre travail et vos affaires.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Intelligence artificielle."},
+  {t:"Montage vidéo",d:"Montez des vidéos propres et dynamiques pour les réseaux sociaux, vos produits et vos événements.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Montage vidéo."},
+  {t:"Création d'affiches",d:"Concevez des affiches publicitaires professionnelles pour votre commerce ou votre activité, même en partant de zéro.",wa:"Bonjour Digi Academia, je souhaite m'inscrire à la formation Création d'affiches."}],
  portfolio:{eyebrow:"Portfolio",title:"Nos <em>réalisations</em>",sub:"Des créations authentiques, présentées telles qu'elles ont été livrées. Cliquez pour découvrir chaque projet en détail.",
  filters:{all:"Tout",affiches:"Affiches et flyers",logos:"Logos et identité visuelle",communication:"Communication digitale",videos:"Vidéos publicitaires",retouche:"Retouche photo et créations IA"},
  empty:"Exemples disponibles sur demande.",emptyBtn:"Demander des exemples sur WhatsApp",
@@ -292,14 +390,14 @@ fr:{
  p3:"Nous formons aussi celles et ceux qui veulent apprendre ces métiers : en ligne et en présentiel, avec une pédagogie simple, pratique et accessible à tous les niveaux.",
  valuesTitle:"Ce qui nous guide",
  values:[["Apprendre","Se former en continu pour offrir le meilleur à nos clients et à nos apprenants."],["Innover","Utiliser les outils les plus récents, dont l'intelligence artificielle, au service de la créativité."],["Réussir","Transformer chaque projet et chaque formation en résultat concret et durable."]]},
- blog:{eyebrow:"Blog",title:"Technologie, IA <em>et motivation</em>",sub:"Des articles pour apprendre, innover et réussir, à lire tranquillement.",read:"Lire l'article",back:"Retour au blog"},
+ blog:{eyebrow:"Blog",title:"Technologie, IA <em>et motivation</em>",sub:"Des articles pour apprendre, innover et réussir, à lire tranquillement.",by:"Par Digi Academia",read:"Lire l'article",back:"Retour au blog"},
  faq:{eyebrow:"FAQ",title:"Questions <em>fréquentes</em>",sub:"Les réponses aux questions que l'on nous pose le plus souvent.",
  items:[["Où se trouve Digi Academia ?","Digi Academia est basée à Niamey, dans le quartier Yantala, au Niger. Nous travaillons aussi à distance avec des clients partout."],
  ["Les formations sont-elles en ligne ou en présentiel ?","Les deux : chaque formation est proposée en ligne et en présentiel à Niamey (Yantala), selon votre disponibilité."],
  ["Reçoit-on une attestation ?","Oui, une attestation de formation est remise à la fin de chaque formation."],
  ["Comment s'inscrire ou commander ?","Directement par WhatsApp au +227 85 06 70 62 : écrivez-nous, nous discutons de votre besoin et nous vous guidons."],
  ["Quels sont les prix et les durées ?","Les prix sont communiqués après contact, selon le projet ou la formation. La durée d'une formation dépend du domaine et est précisée quand la session est organisée."],
- ["Dans quelles langues le site est-il disponible ?","Le site est disponible en français, en anglais et en haoussa, grâce au sélecteur FR | EN | HA en haut de la page."]]},
+ ["Dans quelles langues le site est-il disponible ?","Le site est disponible en français, en anglais et en haoussa, grâce au sélecteur FR | EN | HA en haut de la page."],["Quels services propose Digi Academia ?", "Digi Academia, agence créative basée à Yantala, à Niamey, propose la création d'affiches et de logos, les vidéos publicitaires et événementielles, la création de sites web, la maintenance et le dépannage informatique, l'installation de systèmes, l'activation de Windows et d'Office, ainsi que des formations en informatique, marketing digital, bureautique, intelligence artificielle, montage vidéo et création d'affiches."],["Comment commander une affiche ?", "Contactez Digi Academia sur WhatsApp au +227 85 06 70 62 et expliquez votre besoin : le texte à faire figurer, les photos ou le logo à utiliser, les couleurs souhaitées, le format et la date à laquelle vous en avez besoin. Après cet échange, les modalités et le prix vous seront précisés avant le début du travail."],["Pouvez-vous créer ou refaire un logo ?", "Oui. Que vous lanciez une activité ou que vous souhaitiez moderniser votre image, envoyez sur WhatsApp le nom de votre activité, ce que vous faites et les couleurs que vous aimez. Digi Academia vous proposera une création adaptée à votre identité, et le prix vous sera communiqué après l'échange sur votre besoin."],["Réalisez-vous des vidéos publicitaires et événementielles ?", "Oui, Digi Academia réalise des vidéos pour promouvoir vos produits et services, ainsi que des vidéos pour vos événements. Décrivez votre projet sur WhatsApp : le message à faire passer, les images ou vidéos dont vous disposez et l'usage prévu. Le prix et le délai vous seront précisés après cet échange."],["Pouvez-vous créer un site web pour mon activité ?", "Oui, Digi Academia crée des sites web pour présenter votre activité, vos services et vos réalisations. Expliquez sur WhatsApp ce que vous voulez montrer et les rubriques souhaitées. Après l'étude de votre besoin, le prix et le délai de réalisation vous seront communiqués avant de commencer."],["Proposez-vous la maintenance, l'installation de système et l'activation de Windows ou d'Office ?", "Oui. Digi Academia assure la maintenance et le dépannage informatique, l'installation de systèmes d'exploitation, ainsi que l'activation de Windows et d'Office. Décrivez le problème ou le besoin sur WhatsApp au +227 85 06 70 62 ; les modalités, le prix et le délai vous seront précisés après cet échange."],["Comment fonctionne le devis, et quels sont les délais ?", "Aucun prix n'est affiché sur le site, car chaque projet est différent. Envoyez votre demande sur WhatsApp en décrivant précisément ce que vous souhaitez : après l'échange, Digi Academia vous communiquera le prix et le délai de réalisation avant tout engagement, afin que vous décidiez en toute connaissance de cause."],["Travaillez-vous avec des clients situés hors de Niamey ?", "Oui, la plupart des créations — affiches, logos, vidéos et sites web — peuvent se faire à distance : l'échange se fait sur WhatsApp et le résultat vous est envoyé en ligne. Les formations sont également proposées en ligne, en plus du présentiel à Yantala. Pour l'assistance informatique, les possibilités dépendent du problème : précisez votre situation lors de l'échange."],["Je suis débutant, puis-je suivre une formation ? Quel matériel faut-il ?", "Oui, les débutants sont acceptés : les formations sont pensées pour partir de votre niveau et progresser pas à pas, en ligne ou en présentiel à Yantala, à Niamey. Un téléphone suffit pour commencer plusieurs formations ; pour certaines, un ordinateur est utile si vous en avez un. Le matériel recommandé et la durée vous seront précisés lors de l'échange WhatsApp, avant l'inscription."],["Comment se fait le paiement ?", "Les modalités de paiement vous seront précisées lors de l'échange sur WhatsApp au +227 85 06 70 62, en même temps que le prix de votre projet ou de votre formation, avant la confirmation de votre commande ou de votre inscription."]]},
  contact:{eyebrow:"Contact",title:"Parlons de <em>votre projet</em>",sub:"Remplissez ce formulaire : il prépare votre message et ouvre WhatsApp. Vous n'aurez plus qu'à l'envoyer.",
  name:"Votre nom",namePh:"Ex. : Aïcha Moussa",type:"Type de demande",typeService:"Un service",typeFormation:"Une formation",typeOther:"Autre demande",
  subject:"Précisez votre besoin",subjectPh:"Ex. : affiche publicitaire, formation IA…",msg:"Votre message",msgPh:"Décrivez votre projet ou votre question…",
@@ -333,34 +431,37 @@ en:{
  badgeT:"Authentic creations",badgeS:"Design • Video • Digital • AI",altMain:"AJDS poster created by Digi Academia",altCard:"Digi Academia creation"},
  marquee:["GRAPHIC DESIGN","VISUAL IDENTITY","ADVERTISING VIDEOS","DIGITAL CREATION","ARTIFICIAL INTELLIGENCE","TRAINING"],
  pillars:{eyebrow:"Our pillars",title:"Four areas of expertise, <em>one standard of excellence</em>",sub:"Digi Academia helps businesses, entrepreneurs, traders, associations and individuals enhance their image.",
- items:[["🎨","Graphic design","Posters, flyers and visuals that catch the eye and help you sell."],["✦","Visual identity","Memorable logos and brand identities, consistent everywhere."],["🎬","Audiovisual production","Advertising and event videos that tell the story of your business."],["🤖","Digital creation and AI","Websites, photo retouching and creations assisted by artificial intelligence."]]},
+ items:[["Graphic design","Posters, flyers and visuals that catch the eye and help you sell."],["Visual identity","Memorable logos and brand identities, consistent everywhere."],["Audiovisual production","Advertising and event videos that tell the story of your business."],["Digital creation and AI","Websites, photo retouching and creations assisted by artificial intelligence."]]},
  homeSvc:{eyebrow:"Our services",title:"What we create <em>for you</em>",sub:"Practical services designed for your image and your growth.",more:"Discover all services"},
  homeWork:{eyebrow:"Our work",title:"Visual creations that enhance your brand and make people want to buy.",sub:"Every creation shown here is authentic work by Digi Academia.",more:"See the full portfolio"},
  homeForm:{eyebrow:"Training",title:"Learn, <em>grow, succeed</em>",sub:"Practical training, online and in person in Niamey (Yantala), with a certificate at the end.",more:"Discover the training courses"},
+ founderHome:{"alt": "Portrait of Mahamadou Salifou Zoulkifli, founder and director of Digi Academia", "btnAbout": "Discover Digi Academia", "btnWa": "Chat on WhatsApp", "eyebrow": "The founder", "role": "Founder and director of Digi Academia — Artificial intelligence coach", "text": "Based in Yantala, Niamey, I put creativity and artificial intelligence at the service of your projects. Digi Academia creates your posters, logos, advertising and event videos and websites, and also supports you with IT assistance and training, from the first idea to the finished result, through direct communication and careful work.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Testimonials",title:"What our <em>learners say</em>",more:"Read all testimonials"},
+ collections:{eyebrow:"Our collections",title:"Explore our <em>collections</em>",sub:"Posters, logos, communication, videos and retouching: click a collection to discover the creations.",go:"Discover"},
+ ai:{close:"Close the assistant",msgs:["Welcome to Digi Academia! Click a collection to discover our creations.","A poster, logo or video project? Let's talk on WhatsApp!","Our training is online and in person in Niamey, Yantala.","Watch our advertising videos in the portfolio!","Learn, innovate, succeed: that is our signature."]},
  why:{eyebrow:"Why us",title:"Why choose <em>Digi Academia</em>?",
- items:[["🎯","One single contact","You speak directly with the founder, from the first message to delivery."],["💡","Creativity and AI","Graphic know-how combined with the latest artificial intelligence tools."],["📍","Close to you in Niamey","A local agency that understands your market, your customers and your culture."],["🤝","Trust and follow-up","Listening, honest advice and support after delivery."]]},
+ items:[["One single contact","You speak directly with the founder, from the first message to delivery."],["Creativity and AI","Graphic know-how combined with the latest artificial intelligence tools."],["Close to you in Niamey","A local agency that understands your market, your customers and your culture."],["Trust and follow-up","Listening, honest advice and support after delivery."]]},
  process:{eyebrow:"Our process",title:"Simple, clear, <em>effective</em>",
  items:[["Discussion","You write to us on WhatsApp and we discuss your needs."],["Proposal","We suggest a solution tailored to you, with its terms."],["Creation","We produce your project with care and show you the result."],["Delivery","You receive your files ready to use, with our follow-up."]]},
  cta:{title:"Your next idea deserves an exceptional creation.",sub:"Write to us on WhatsApp: we personally reply to every request.",btn:"Let's talk about your project"},
- servicesPage:{eyebrow:"Our services",title:"Services designed for <em>your image</em>",sub:"Every service is delivered with high standards. Prices are shared after contact, depending on your project.",benefits:"Your benefits",example:"Example of our work",ask:"Request this service on WhatsApp"},
+ servicesPage:{eyebrow:"Our services",title:"Services designed for <em>your image</em>",sub:"Every service is delivered with high standards. Prices are shared after contact, depending on your project.",benefits:"Your benefits",example:"Example of our work",examples:"Examples of our work",ask:"Request this service on WhatsApp"},
  services:[
-  {icon:"🖼️",img:"ajds",t:"Advertising poster design",d:"Posters that stop people in their tracks, on social media and in print: shops, events, campaigns, promotions.",b:["Clear message, readable at a glance","Colours and style matched to your brand","Social media, story and print formats"],wa:"Hello Digi Academia, I would like an advertising poster."},
-  {icon:"✦",img:"logo",t:"Logos and visual identity",d:"A professional logo and a consistent identity that make your brand recognisable and credible everywhere.",b:["Original logo designed for your business","Versions for social media and documents","A professional image that inspires trust"],wa:"Hello Digi Academia, I would like a logo and visual identity."},
-  {icon:"🎬",img:"video",t:"Advertising videos",d:"Short, punchy videos to present your products and services on WhatsApp, Facebook, TikTok and Instagram.",b:["Your products shown at their best","Pace adapted to social media","Vertical or horizontal format for your channels"],wa:"Hello Digi Academia, I would like an advertising video."},
-  {icon:"🎥",img:"event",t:"Event and promotional videos",d:"Present your events, activities and achievements on video: fairs, ceremonies, association actions, promotions.",b:["Images and messages people remember","Ideal for associations and businesses","Easy to share on all your channels"],wa:"Hello Digi Academia, I would like an event or promotional video."},
-  {icon:"🌐",img:null,t:"Website creation",d:"A modern, fast showcase website that presents your business and your work and makes it easy for customers to contact you.",b:["Premium design adapted to mobile","Clear presentation of your services","Direct WhatsApp contact built in"],wa:"Hello Digi Academia, I would like to create a website."},
-  {icon:"🛠️",img:null,t:"Computer maintenance and troubleshooting",d:"Diagnosis and repair of your computer problems: slowness, errors, software, peripherals.",b:["Clear diagnosis before any work","Advice to avoid breakdowns","Support until the problem is solved"],wa:"Hello Digi Academia, I need computer maintenance or troubleshooting."},
-  {icon:"💻",img:null,t:"Operating system installation",d:"Clean installation of your operating system, with drivers and the essential software to get started well.",b:["Clean, secure installation","Drivers and basic software included","A computer ready for work"],wa:"Hello Digi Academia, I would like to install an operating system."},
-  {icon:"🔑",img:null,t:"Windows and Office activation",d:"Activation of Windows and Microsoft Office so you can work with peace of mind, without error messages or limitations.",b:["Fast activation","Windows and Office fully working","Help if anything goes wrong"],wa:"Hello Digi Academia, I would like to activate Windows or Office."}],
+  {img:"ajds",t:"Advertising poster design",d:"Posters that stop people in their tracks, on social media and in print: shops, events, campaigns, promotions.",b:["Clear message, readable at a glance","Colours and style matched to your brand","Social media, story and print formats"],wa:"Hello Digi Academia, I would like an advertising poster."},
+  {img:"logo",t:"Logos and visual identity",d:"A professional logo and a consistent identity that make your brand recognisable and credible everywhere.",b:["Original logo designed for your business","Versions for social media and documents","A professional image that inspires trust"],wa:"Hello Digi Academia, I would like a logo and visual identity."},
+  {img:"video",t:"Advertising videos",d:"Short, punchy videos to present your products and services on WhatsApp, Facebook, TikTok and Instagram.",b:["Your products shown at their best","Pace adapted to social media","Vertical or horizontal format for your channels"],wa:"Hello Digi Academia, I would like an advertising video."},
+  {img:"event",t:"Event and promotional videos",d:"Present your events, activities and achievements on video: fairs, ceremonies, association actions, promotions.",b:["Images and messages people remember","Ideal for associations and businesses","Easy to share on all your channels"],wa:"Hello Digi Academia, I would like an event or promotional video."},
+  {img:null,t:"Website creation",d:"A modern, fast showcase website that presents your business and your work and makes it easy for customers to contact you.",b:["Premium design adapted to mobile","Clear presentation of your services","Direct WhatsApp contact built in"],wa:"Hello Digi Academia, I would like to create a website."},
+  {img:null,t:"Computer maintenance and troubleshooting",d:"Diagnosis and repair of your computer problems: slowness, errors, software, peripherals.",b:["Clear diagnosis before any work","Advice to avoid breakdowns","Support until the problem is solved"],wa:"Hello Digi Academia, I need computer maintenance or troubleshooting."},
+  {img:null,t:"Operating system installation",d:"Clean installation of your operating system, with drivers and the essential software to get started well.",b:["Clean, secure installation","Drivers and basic software included","A computer ready for work"],wa:"Hello Digi Academia, I would like to install an operating system."},
+  {img:null,t:"Windows and Office activation",d:"Activation of Windows and Microsoft Office so you can work with peace of mind, without error messages or limitations.",b:["Fast activation","Windows and Office fully working","Help if anything goes wrong"],wa:"Hello Digi Academia, I would like to activate Windows or Office."}],
  formationsPage:{eyebrow:"Training",title:"Learn to create <em>like a pro</em>",sub:"All our courses run online and in person in Niamey (Yantala). A training certificate is awarded at the end. Enrol directly via WhatsApp.",online:"Online and in person — Niamey, Yantala",cert:"Certificate awarded at the end",enroll:"Enrol on WhatsApp",note:"Prices and duration are shared after contact: duration depends on the subject and on how each session is organised."},
  formations:[
-  {icon:"💻",t:"Computing",d:"Solid computer basics: using the machine, files, the internet and good everyday practices.",wa:"Hello Digi Academia, I would like to enrol in the Computing course."},
-  {icon:"📣",t:"Digital marketing",d:"Sell and communicate effectively on WhatsApp and social media, with methods adapted to our context.",wa:"Hello Digi Academia, I would like to enrol in the Digital Marketing course."},
-  {icon:"🗂️",t:"Office tools",d:"Word, Excel and PowerPoint to produce professional documents, spreadsheets and polished presentations.",wa:"Hello Digi Academia, I would like to enrol in the Office Tools course."},
-  {icon:"🤖",t:"Artificial intelligence",d:"Use AI every day to create, write, design and save time in your work and your business.",wa:"Hello Digi Academia, I would like to enrol in the Artificial Intelligence course."},
-  {icon:"🎞️",t:"Video editing",d:"Edit clean, dynamic videos for social media, your products and your events.",wa:"Hello Digi Academia, I would like to enrol in the Video Editing course."},
-  {icon:"🖼️",t:"Poster design",d:"Design professional advertising posters for your shop or business, even starting from zero.",wa:"Hello Digi Academia, I would like to enrol in the Poster Design course."}],
+  {t:"Computing",d:"Solid computer basics: using the machine, files, the internet and good everyday practices.",wa:"Hello Digi Academia, I would like to enrol in the Computing course."},
+  {t:"Digital marketing",d:"Sell and communicate effectively on WhatsApp and social media, with methods adapted to our context.",wa:"Hello Digi Academia, I would like to enrol in the Digital Marketing course."},
+  {t:"Office tools",d:"Word, Excel and PowerPoint to produce professional documents, spreadsheets and polished presentations.",wa:"Hello Digi Academia, I would like to enrol in the Office Tools course."},
+  {t:"Artificial intelligence",d:"Use AI every day to create, write, design and save time in your work and your business.",wa:"Hello Digi Academia, I would like to enrol in the Artificial Intelligence course."},
+  {t:"Video editing",d:"Edit clean, dynamic videos for social media, your products and your events.",wa:"Hello Digi Academia, I would like to enrol in the Video Editing course."},
+  {t:"Poster design",d:"Design professional advertising posters for your shop or business, even starting from zero.",wa:"Hello Digi Academia, I would like to enrol in the Poster Design course."}],
  portfolio:{eyebrow:"Portfolio",title:"Our <em>work</em>",sub:"Authentic creations, shown as they were delivered. Click to discover each project in detail.",
  filters:{all:"All",affiches:"Posters and flyers",logos:"Logos and visual identity",communication:"Digital communication",videos:"Advertising videos",retouche:"Photo retouching and AI creations"},
  empty:"Examples available on request.",emptyBtn:"Ask for examples on WhatsApp",
@@ -377,14 +478,14 @@ en:{
  p3:"We also train those who want to learn these skills: online and in person, with simple, practical teaching accessible at every level.",
  valuesTitle:"What guides us",
  values:[["Learn","Keep training continuously to offer the best to our clients and learners."],["Innovate","Use the latest tools, including artificial intelligence, in the service of creativity."],["Succeed","Turn every project and every course into a concrete, lasting result."]]},
- blog:{eyebrow:"Blog",title:"Technology, AI <em>and motivation</em>",sub:"Articles to learn, innovate and succeed, to read at your own pace.",read:"Read the article",back:"Back to the blog"},
+ blog:{eyebrow:"Blog",title:"Technology, AI <em>and motivation</em>",sub:"Articles to learn, innovate and succeed, to read at your own pace.",by:"By Digi Academia",read:"Read the article",back:"Back to the blog"},
  faq:{eyebrow:"FAQ",title:"Frequently asked <em>questions</em>",sub:"Answers to the questions we are asked most often.",
  items:[["Where is Digi Academia located?","Digi Academia is based in Niamey, in the Yantala district, Niger. We also work remotely with clients everywhere."],
  ["Are the courses online or in person?","Both: every course is offered online and in person in Niamey (Yantala), depending on your availability."],
  ["Do we receive a certificate?","Yes, a training certificate is awarded at the end of every course."],
  ["How do I enrol or place an order?","Directly via WhatsApp at +227 85 06 70 62: write to us, we discuss your needs and guide you."],
  ["What are the prices and durations?","Prices are shared after contact, depending on the project or course. Course duration depends on the subject and is specified when the session is organised."],
- ["In which languages is the website available?","The website is available in French, English and Hausa, using the FR | EN | HA selector at the top of the page."]]},
+ ["In which languages is the website available?","The website is available in French, English and Hausa, using the FR | EN | HA selector at the top of the page."],["What services does Digi Academia offer?", "Digi Academia, a creative agency based in Yantala, Niamey, offers poster and logo design, advertising and event videos, website creation, computer maintenance and troubleshooting, operating system installation, Windows and Office activation, and training in computing, digital marketing, office software, artificial intelligence, video editing and poster design."],["How do I order a poster?", "Contact Digi Academia on WhatsApp at +227 85 06 70 62 and explain what you need: the text to include, the photos or logo to use, your preferred colours, the format and the date by which you need it. After this discussion, the terms and the price will be confirmed before work begins."],["Can you create or redesign a logo?", "Yes. Whether you are launching a business or want to modernise your image, send the name of your business, what you do and the colours you like via WhatsApp. Digi Academia will create a logo suited to your identity, and the price will be given after discussing your needs."],["Do you make advertising and event videos?", "Yes, Digi Academia makes videos to promote your products and services, as well as videos for your events. Describe your project on WhatsApp: the message you want to convey, the images or videos you already have and how the video will be used. The price and timeframe will be confirmed after this discussion."],["Can you create a website for my business?", "Yes, Digi Academia creates websites to present your business, your services and your work. Explain on WhatsApp what you want to show and the sections you would like. Once your needs have been reviewed, the price and production timeframe will be communicated before starting."],["Do you offer maintenance, system installation and Windows or Office activation?", "Yes. Digi Academia provides computer maintenance and troubleshooting, operating system installation, and Windows and Office activation. Describe the problem or your need on WhatsApp at +227 85 06 70 62; the terms, price and timeframe will be confirmed after this discussion."],["How does the quote work, and what are the timeframes?", "No prices are displayed on the website, because every project is different. Send your request on WhatsApp describing exactly what you want: after the discussion, Digi Academia will tell you the price and the production timeframe before any commitment, so you can decide with full information."],["Do you work with clients outside Niamey?", "Yes, most creations — posters, logos, videos and websites — can be done remotely: everything is discussed on WhatsApp and the result is sent to you online. Training is also available online, in addition to in-person sessions in Yantala. For IT assistance, what is possible depends on the problem, so explain your situation during the discussion."],["I am a beginner — can I join a training course? What equipment do I need?", "Yes, beginners are welcome: the courses are designed to start from your level and help you progress step by step, online or in person in Yantala, Niamey. A phone is enough to start several courses; for some of them, a computer is useful if you have one. The recommended equipment and the course duration will be confirmed during the WhatsApp discussion, before you enrol."],["How does payment work?", "The payment terms will be explained during the WhatsApp discussion at +227 85 06 70 62, together with the price of your project or training course, before your order or enrolment is confirmed."]]},
  contact:{eyebrow:"Contact",title:"Let's talk about <em>your project</em>",sub:"Fill in this form: it prepares your message and opens WhatsApp. All you have to do is send it.",
  name:"Your name",namePh:"E.g.: Aïcha Moussa",type:"Type of request",typeService:"A service",typeFormation:"A training course",typeOther:"Other request",
  subject:"Tell us what you need",subjectPh:"E.g.: advertising poster, AI training…",msg:"Your message",msgPh:"Describe your project or your question…",
@@ -418,34 +519,37 @@ ha:{
  badgeT:"Ƙirƙira na gaskiya",badgeS:"Zane • Bidiyo • Dijital • AI",altMain:"Fostar AJDS da Digi Academia ta ƙirƙira",altCard:"Ƙirƙirar Digi Academia"},
  marquee:["ZANE-ZANE","ALAMAR KASUWANCI","BIDIYON TALLATAWA","ƘIRƘIRAR DIJITAL","BASIRAR WUCIN GADI","HORASWA"],
  pillars:{eyebrow:"Ginshiƙanmu",title:"Fannoni huɗu, <em>ƙwazo ɗaya</em>",sub:"Digi Academia na taimaka wa kamfanoni, 'yan kasuwa, masu shago, ƙungiyoyi da mutane wajen ƙara wa surarsu daraja.",
- items:[["🎨","Zane-zane","Fostoci, takardun tallatawa da hotuna masu jawo ido da taimakawa wajen sayarwa."],["✦","Alamar kasuwanci","Tambari da alamar kasuwanci masu sauƙin tunawa, masu daidaito a ko'ina."],["🎬","Samar da bidiyo","Bidiyon tallatawa da na biki waɗanda ke ba da labarin kasuwancinka."],["🤖","Ƙirƙirar dijital da AI","Shafukan yanar gizo, gyaran hoto da ƙirƙira tare da taimakon basirar wucin gadi."]]},
+ items:[["Zane-zane","Fostoci, takardun tallatawa da hotuna masu jawo ido da taimakawa wajen sayarwa."],["Alamar kasuwanci","Tambari da alamar kasuwanci masu sauƙin tunawa, masu daidaito a ko'ina."],["Samar da bidiyo","Bidiyon tallatawa da na biki waɗanda ke ba da labarin kasuwancinka."],["Ƙirƙirar dijital da AI","Shafukan yanar gizo, gyaran hoto da ƙirƙira tare da taimakon basirar wucin gadi."]]},
  homeSvc:{eyebrow:"Ayyukanmu",title:"Abin da muke ƙirƙira <em>don kai</em>",sub:"Ayyuka na zahiri, an tsara su don surarka da ci gabanka.",more:"Gano duk ayyuka"},
  homeWork:{eyebrow:"Ayyukanmu",title:"Ƙirƙirar hoto da ke ƙara wa alamar kasuwancinka daraja kuma ya sa mutane su so su saya.",sub:"Kowace ƙirƙira da aka nuna a nan aiki ne na gaskiya na Digi Academia.",more:"Duba duk ayyuka"},
  homeForm:{eyebrow:"Horaswa",title:"Ka koya, <em>ka ci gaba, ka yi nasara</em>",sub:"Horaswa ta aiki, ta yanar gizo da kuma a zahiri a Niamey (Yantala), tare da takardar shaida a ƙarshe.",more:"Gano horaswa"},
+ founderHome:{"alt": "Hoton Mahamadou Salifou Zoulkifli, wanda ya kafa kuma darakta na Digi Academia", "btnAbout": "Sanin Digi Academia", "btnWa": "Yi magana a WhatsApp", "eyebrow": "Wanda ya kafa", "role": "Wanda ya kafa kuma darakta na Digi Academia — Kocin hankali na wucin gadi (AI)", "text": "Ina Yantala, a Niamey, ina amfani da ƙirƙira da hankali na wucin gadi don taimaka wa ƴan kasuwa, masu sana'a da sauran masu ayyuka. Digi Academia na yin fastoci, tambura, bidiyo na talla da na biki, da shafukan yanar gizo, kuma tana taimakawa wajen gyaran kwamfuta da horo, tun daga tunani na farko har zuwa kammala aiki, ta hanyar tattaunawa kai tsaye da aiki mai kyau.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Shaida",title:"Abin da <em>ɗalibanmu ke cewa</em>",more:"Karanta duk shaidu"},
+ collections:{eyebrow:"Tarinmu",title:"Bincika <em>tarinmu</em>",sub:"Fostoci, tambari, sadarwa, bidiyo da gyaran hoto: danna tarin don ganin ƙirƙira.",go:"Gano"},
+ ai:{close:"Rufe mataimaki",msgs:["Barka da zuwa Digi Academia! Danna tarin don ganin ƙirƙirarmu.","Aikin fosta, tambari ko bidiyo? Mu tattauna a WhatsApp!","Horaswarmu ta yanar gizo ce da kuma a zahiri a Niamey, Yantala.","Kalli bidiyon tallatawarmu a cikin ayyukanmu!","Koyi, ƙirƙiri, yi nasara: wannan ce alamar mu."]},
  why:{eyebrow:"Me ya sa mu",title:"Me ya sa za ka zaɓi <em>Digi Academia</em>?",
- items:[["🎯","Mutum ɗaya kawai","Kana magana kai tsaye da wanda ya kafa hukumar, daga saƙo na farko zuwa miƙawa."],["💡","Ƙirƙira da AI","Ƙwarewar zane tare da sabbin kayan aikin basirar wucin gadi."],["📍","Kusa da kai a Niamey","Hukuma ta gida da ta fahimci kasuwarka, abokan cinikinka da al'adarka."],["🤝","Aminci da bibiya","Sauraro, shawara ta gaskiya da tallafi bayan miƙawa."]]},
+ items:[["Mutum ɗaya kawai","Kana magana kai tsaye da wanda ya kafa hukumar, daga saƙo na farko zuwa miƙawa."],["Ƙirƙira da AI","Ƙwarewar zane tare da sabbin kayan aikin basirar wucin gadi."],["Kusa da kai a Niamey","Hukuma ta gida da ta fahimci kasuwarka, abokan cinikinka da al'adarka."],["Aminci da bibiya","Sauraro, shawara ta gaskiya da tallafi bayan miƙawa."]]},
  process:{eyebrow:"Tsarinmu",title:"Mai sauƙi, a bayyane, <em>mai amfani</em>",
  items:[["Tattaunawa","Kana rubuta mana a WhatsApp, muna tattauna buƙatarka."],["Shawara","Muna ba ka shawarar mafita da ta dace da kai, tare da sharuɗɗanta."],["Ƙirƙira","Muna yin aikinka da kulawa, muna nuna maka sakamakon."],["Miƙawa","Kana karɓar fayilolinka a shirye don amfani, tare da bibiyarmu."]]},
  cta:{title:"Tunaninka na gaba ya cancanci ƙirƙira ta musamman.",sub:"Rubuta mana a WhatsApp: muna amsa kowace buƙata da kanmu.",btn:"Mu tattauna aikinka"},
- servicesPage:{eyebrow:"Ayyukanmu",title:"Ayyuka da aka tsara don <em>surarka</em>",sub:"Ana yin kowane aiki da ƙwazo. Ana faɗin farashi bayan tuntuɓa, gwargwadon aikinka.",benefits:"Amfaninka",example:"Misalin aiki",ask:"Nemi wannan aiki a WhatsApp"},
+ servicesPage:{eyebrow:"Ayyukanmu",title:"Ayyuka da aka tsara don <em>surarka</em>",sub:"Ana yin kowane aiki da ƙwazo. Ana faɗin farashi bayan tuntuɓa, gwargwadon aikinka.",benefits:"Amfaninka",example:"Misalin aiki",examples:"Misalan ayyuka",ask:"Nemi wannan aiki a WhatsApp"},
  services:[
-  {icon:"🖼️",img:"ajds",t:"Ƙirƙirar fostar tallatawa",d:"Fostoci masu tsayar da ido, a shafukan sada zumunta da kuma a bugawa: shaguna, bukukuwa, yaƙin tallatawa, rangwame.",b:["Saƙo a bayyane, ana karantawa a kallo ɗaya","Launuka da salo sun dace da alamar kasuwancinka","Tsarin shafukan sada zumunta, story da bugawa"],wa:"Assalamu alaikum Digi Academia, ina son fostar tallatawa."},
-  {icon:"✦",img:"logo",t:"Tambari da alamar kasuwanci",d:"Tambari na ƙwararru da alama mai daidaito waɗanda ke sa alamar kasuwancinka ta zama sananniya kuma abin amincewa a ko'ina.",b:["Tambari na asali, an tsara shi don kasuwancinka","Nau'o'i don shafukan sada zumunta da takardu","Sura ta ƙwararru mai haifar da amincewa"],wa:"Assalamu alaikum Digi Academia, ina son tambari da alamar kasuwanci."},
-  {icon:"🎬",img:"video",t:"Bidiyon tallatawa",d:"Bidiyo gajeru masu ƙarfi don gabatar da kayayyakinka da ayyukanka a WhatsApp, Facebook, TikTok da Instagram.",b:["Ana nuna kayayyakinka a mafi kyawun siffa","Gudun da ya dace da shafukan sada zumunta","Tsarin tsaye ko kwance gwargwadon hanyoyinka"],wa:"Assalamu alaikum Digi Academia, ina son bidiyon tallatawa."},
-  {icon:"🎥",img:"event",t:"Bidiyon biki da na tallatawa",d:"Gabatar da bukukuwanka, ayyukanka da nasarorinka a bidiyo: baje koli, bukukuwa, ayyukan ƙungiya, rangwame.",b:["Hotuna da saƙonnin da mutane ke tunawa","Ya dace da ƙungiyoyi da kamfanoni","Sauƙin rabawa a duk hanyoyinka"],wa:"Assalamu alaikum Digi Academia, ina son bidiyon biki ko na tallatawa."},
-  {icon:"🌐",img:null,t:"Ƙirƙirar shafin yanar gizo",d:"Shafin gabatarwa na zamani mai sauri da ke gabatar da kasuwancinka da ayyukanka kuma ya sauƙaƙa wa abokan ciniki tuntuɓarka.",b:["Zane mai daraja da ya dace da waya","Gabatarwa a bayyane ta ayyukanka","Tuntuɓar WhatsApp kai tsaye a ciki"],wa:"Assalamu alaikum Digi Academia, ina son ƙirƙirar shafin yanar gizo."},
-  {icon:"🛠️",img:null,t:"Gyaran kwamfuta da magance matsala",d:"Bincike da gyaran matsalolin kwamfutarka: jinkiri, kurakurai, manhaja, na'urori.",b:["Bincike a bayyane kafin aiki","Shawara don guje wa lalacewa","Tallafi har sai an magance matsalar"],wa:"Assalamu alaikum Digi Academia, ina buƙatar gyaran kwamfuta."},
-  {icon:"💻",img:null,t:"Sa tsarin aiki",d:"Sa tsarin aikinka cikin tsabta, tare da direbobi da manhajar da ake buƙata don fara aiki da kyau.",b:["Sa wa cikin tsabta da tsaro","Direbobi da manhaja ta asali a ciki","Kwamfuta a shirye don aiki"],wa:"Assalamu alaikum Digi Academia, ina son sa tsarin aiki."},
-  {icon:"🔑",img:null,t:"Kunna Windows da Office",d:"Kunna Windows da Microsoft Office don ka yi aiki cikin kwanciyar hankali, ba tare da saƙonnin kuskure ko iyaka ba.",b:["Kunna wa da sauri","Windows da Office na aiki gaba ɗaya","Taimako idan wata matsala ta faru"],wa:"Assalamu alaikum Digi Academia, ina son kunna Windows ko Office."}],
+  {img:"ajds",t:"Ƙirƙirar fostar tallatawa",d:"Fostoci masu tsayar da ido, a shafukan sada zumunta da kuma a bugawa: shaguna, bukukuwa, yaƙin tallatawa, rangwame.",b:["Saƙo a bayyane, ana karantawa a kallo ɗaya","Launuka da salo sun dace da alamar kasuwancinka","Tsarin shafukan sada zumunta, story da bugawa"],wa:"Assalamu alaikum Digi Academia, ina son fostar tallatawa."},
+  {img:"logo",t:"Tambari da alamar kasuwanci",d:"Tambari na ƙwararru da alama mai daidaito waɗanda ke sa alamar kasuwancinka ta zama sananniya kuma abin amincewa a ko'ina.",b:["Tambari na asali, an tsara shi don kasuwancinka","Nau'o'i don shafukan sada zumunta da takardu","Sura ta ƙwararru mai haifar da amincewa"],wa:"Assalamu alaikum Digi Academia, ina son tambari da alamar kasuwanci."},
+  {img:"video",t:"Bidiyon tallatawa",d:"Bidiyo gajeru masu ƙarfi don gabatar da kayayyakinka da ayyukanka a WhatsApp, Facebook, TikTok da Instagram.",b:["Ana nuna kayayyakinka a mafi kyawun siffa","Gudun da ya dace da shafukan sada zumunta","Tsarin tsaye ko kwance gwargwadon hanyoyinka"],wa:"Assalamu alaikum Digi Academia, ina son bidiyon tallatawa."},
+  {img:"event",t:"Bidiyon biki da na tallatawa",d:"Gabatar da bukukuwanka, ayyukanka da nasarorinka a bidiyo: baje koli, bukukuwa, ayyukan ƙungiya, rangwame.",b:["Hotuna da saƙonnin da mutane ke tunawa","Ya dace da ƙungiyoyi da kamfanoni","Sauƙin rabawa a duk hanyoyinka"],wa:"Assalamu alaikum Digi Academia, ina son bidiyon biki ko na tallatawa."},
+  {img:null,t:"Ƙirƙirar shafin yanar gizo",d:"Shafin gabatarwa na zamani mai sauri da ke gabatar da kasuwancinka da ayyukanka kuma ya sauƙaƙa wa abokan ciniki tuntuɓarka.",b:["Zane mai daraja da ya dace da waya","Gabatarwa a bayyane ta ayyukanka","Tuntuɓar WhatsApp kai tsaye a ciki"],wa:"Assalamu alaikum Digi Academia, ina son ƙirƙirar shafin yanar gizo."},
+  {img:null,t:"Gyaran kwamfuta da magance matsala",d:"Bincike da gyaran matsalolin kwamfutarka: jinkiri, kurakurai, manhaja, na'urori.",b:["Bincike a bayyane kafin aiki","Shawara don guje wa lalacewa","Tallafi har sai an magance matsalar"],wa:"Assalamu alaikum Digi Academia, ina buƙatar gyaran kwamfuta."},
+  {img:null,t:"Sa tsarin aiki",d:"Sa tsarin aikinka cikin tsabta, tare da direbobi da manhajar da ake buƙata don fara aiki da kyau.",b:["Sa wa cikin tsabta da tsaro","Direbobi da manhaja ta asali a ciki","Kwamfuta a shirye don aiki"],wa:"Assalamu alaikum Digi Academia, ina son sa tsarin aiki."},
+  {img:null,t:"Kunna Windows da Office",d:"Kunna Windows da Microsoft Office don ka yi aiki cikin kwanciyar hankali, ba tare da saƙonnin kuskure ko iyaka ba.",b:["Kunna wa da sauri","Windows da Office na aiki gaba ɗaya","Taimako idan wata matsala ta faru"],wa:"Assalamu alaikum Digi Academia, ina son kunna Windows ko Office."}],
  formationsPage:{eyebrow:"Horaswa",title:"Ka koyi ƙirƙira <em>kamar ƙwararre</em>",sub:"Duk horaswarmu na gudana ta yanar gizo da kuma a zahiri a Niamey (Yantala). Ana ba da takardar shaida ta horaswa a ƙarshe. Rajista kai tsaye ta WhatsApp.",online:"Ta yanar gizo da a zahiri — Niamey, Yantala",cert:"Ana ba da takardar shaida a ƙarshe",enroll:"Yi rajista a WhatsApp",note:"Ana faɗin farashi da tsawon lokaci bayan tuntuɓa: tsawon lokaci ya dogara da fannin da yadda aka shirya kowane zama."},
  formations:[
-  {icon:"💻",t:"Kwamfuta",d:"Tushen kwamfuta mai ƙarfi: amfani da na'ura, fayiloli, yanar gizo da kyawawan halaye na yau da kullum.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Kwamfuta."},
-  {icon:"📣",t:"Tallan dijital",d:"Ka sayar kuma ka yi sadarwa yadda ya kamata a WhatsApp da shafukan sada zumunta, da hanyoyin da suka dace da yanayinmu.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Tallan dijital."},
-  {icon:"🗂️",t:"Aikin ofis",d:"Word, Excel da PowerPoint don samar da takardu na ƙwararru, jadawali da gabatarwa masu kyau.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Aikin ofis."},
-  {icon:"🤖",t:"Basirar wucin gadi",d:"Yi amfani da AI kullum don ƙirƙira, rubutu, zane da adana lokaci a aikinka da kasuwancinka.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Basirar wucin gadi."},
-  {icon:"🎞️",t:"Gyaran bidiyo",d:"Ka gyara bidiyo masu tsabta da kuzari don shafukan sada zumunta, kayayyakinka da bukukuwanka.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Gyaran bidiyo."},
-  {icon:"🖼️",t:"Ƙirƙirar fosta",d:"Ka tsara fostocin tallatawa na ƙwararru don shagonka ko kasuwancinka, ko da ka fara daga sifili.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Ƙirƙirar fosta."}],
+  {t:"Kwamfuta",d:"Tushen kwamfuta mai ƙarfi: amfani da na'ura, fayiloli, yanar gizo da kyawawan halaye na yau da kullum.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Kwamfuta."},
+  {t:"Tallan dijital",d:"Ka sayar kuma ka yi sadarwa yadda ya kamata a WhatsApp da shafukan sada zumunta, da hanyoyin da suka dace da yanayinmu.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Tallan dijital."},
+  {t:"Aikin ofis",d:"Word, Excel da PowerPoint don samar da takardu na ƙwararru, jadawali da gabatarwa masu kyau.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Aikin ofis."},
+  {t:"Basirar wucin gadi",d:"Yi amfani da AI kullum don ƙirƙira, rubutu, zane da adana lokaci a aikinka da kasuwancinka.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Basirar wucin gadi."},
+  {t:"Gyaran bidiyo",d:"Ka gyara bidiyo masu tsabta da kuzari don shafukan sada zumunta, kayayyakinka da bukukuwanka.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Gyaran bidiyo."},
+  {t:"Ƙirƙirar fosta",d:"Ka tsara fostocin tallatawa na ƙwararru don shagonka ko kasuwancinka, ko da ka fara daga sifili.",wa:"Assalamu alaikum Digi Academia, ina son yin rajista a horaswar Ƙirƙirar fosta."}],
  portfolio:{eyebrow:"Ayyukanmu",title:"<em>Ayyukanmu</em>",sub:"Ƙirƙira na gaskiya, an nuna su kamar yadda aka miƙa su. Danna don gano kowane aiki dalla-dalla.",
  filters:{all:"Duka",affiches:"Fostoci da takardun tallatawa",logos:"Tambari da alamar kasuwanci",communication:"Sadarwar dijital",videos:"Bidiyon tallatawa",retouche:"Gyaran hoto da ƙirƙirar AI"},
  empty:"Misalai na samuwa idan an nema.",emptyBtn:"Nemi misalai a WhatsApp",
@@ -462,14 +566,14 @@ ha:{
  p3:"Muna kuma horar da waɗanda ke son koyon waɗannan sana'o'i: ta yanar gizo da kuma a zahiri, da koyarwa mai sauƙi, ta aiki, da ta dace da kowane mataki.",
  valuesTitle:"Abin da ke jagorantar mu",
  values:[["Koyi","Ci gaba da horaswa don ba da mafi kyau ga abokan cinikinmu da ɗalibanmu."],["Ƙirƙiri","Amfani da sabbin kayan aiki, ciki har da basirar wucin gadi, don hidimar ƙirƙira."],["Yi nasara","Mai da kowane aiki da kowace horaswa zuwa sakamako na zahiri mai ɗorewa."]]},
- blog:{eyebrow:"Blog",title:"Fasaha, AI <em>da ƙarfafawa</em>",sub:"Labarai don koyo, ƙirƙira da yin nasara, a karanta a hankali.",read:"Karanta labarin",back:"Koma zuwa blog"},
+ blog:{eyebrow:"Blog",title:"Fasaha, AI <em>da ƙarfafawa</em>",sub:"Labarai don koyo, ƙirƙira da yin nasara, a karanta a hankali.",by:"Daga Digi Academia",read:"Karanta labarin",back:"Koma zuwa blog"},
  faq:{eyebrow:"Tambayoyi",title:"Tambayoyin da <em>ake yawan yi</em>",sub:"Amsoshin tambayoyin da ake yawan yi mana.",
  items:[["Ina Digi Academia take?","Digi Academia na a Niamey, a unguwar Yantala, a Nijar. Muna kuma aiki daga nesa tare da abokan ciniki a ko'ina."],
  ["Horaswa ta yanar gizo ce ko a zahiri?","Duk biyun: ana ba da kowace horaswa ta yanar gizo da kuma a zahiri a Niamey (Yantala), gwargwadon lokacinka."],
  ["Ana karɓar takardar shaida?","I, ana ba da takardar shaida ta horaswa a ƙarshen kowace horaswa."],
  ["Ta yaya ake rajista ko yin oda?","Kai tsaye ta WhatsApp a +227 85 06 70 62: rubuta mana, muna tattauna buƙatarka, muna jagorantarka."],
  ["Mene ne farashi da tsawon lokaci?","Ana faɗin farashi bayan tuntuɓa, gwargwadon aikin ko horaswar. Tsawon horaswa ya dogara da fannin, ana faɗinsa idan an shirya zaman."],
- ["A wane harshe shafin yake?","Shafin na samuwa a Faransanci, Turanci da Hausa, ta hanyar zaɓin FR | EN | HA a saman shafin."]]},
+ ["A wane harshe shafin yake?","Shafin na samuwa a Faransanci, Turanci da Hausa, ta hanyar zaɓin FR | EN | HA a saman shafin."],["Waɗanne ayyuka Digi Academia ke bayarwa?", "Digi Academia, hukumar ƙirƙira da ke Yantala, a Niamey, tana yin fastoci da tambura, bidiyo na talla da na biki, shafukan yanar gizo, gyaran kwamfuta da magance matsalolinta, shigar da tsarin aiki, kunna Windows da Office, da kuma horo a fannin kwamfuta, tallan dijital, aikin ofis, hankali na wucin gadi, gyaran bidiyo da yin fastoci."],["Ta yaya zan yi odar fosta?", "Ka tuntuɓi Digi Academia a WhatsApp a lamba +227 85 06 70 62, ka bayyana abin da kake buƙata: rubutun da za a sa, hotunan ko tambarin da za a yi amfani da su, launukan da kake so, girman fosta da ranar da kake buƙatarsa. Bayan wannan tattaunawa, za a tabbatar maka da sharudda da farashi kafin a fara aiki."],["Kuna iya yin tambari (logo) ko sabunta shi?", "Eh. Ko kana fara sabon aiki ne ko kana son sabunta kamannin aikinka, ka aika sunan aikinka, abin da kake yi da launukan da kake so ta WhatsApp. Digi Academia za ta yi maka tambari da ya dace da aikinka, kuma za a gaya maka farashi bayan tattaunawa kan buƙatarka."],["Kuna yin bidiyo na talla da na biki?", "Eh, Digi Academia tana yin bidiyo don tallata kayanka da ayyukanka, da kuma bidiyo na bukukuwanka. Ka bayyana aikinka a WhatsApp: saƙon da kake son isarwa, hotunan ko bidiyoyin da kake da su, da yadda za a yi amfani da bidiyon. Za a tabbatar maka da farashi da lokacin kammalawa bayan tattaunawar."],["Kuna iya yin shafin yanar gizo don aikina?", "Eh, Digi Academia tana yin shafukan yanar gizo don gabatar da aikinka, ayyukanka da abubuwan da ka ƙirƙira. Ka bayyana a WhatsApp abin da kake son nunawa da sassan da kake so. Bayan an duba buƙatarka, za a gaya maka farashi da lokacin aiki kafin a fara."],["Kuna gyaran kwamfuta, shigar da tsarin aiki, da kunna Windows ko Office?", "Eh. Digi Academia tana gyaran kwamfuta da magance matsalolinta, tana shigar da tsarin aiki, kuma tana kunna Windows da Office. Ka bayyana matsalar ko buƙatarka a WhatsApp a lamba +227 85 06 70 62; za a tabbatar maka da sharudda, farashi da lokaci bayan tattaunawar."],["Ta yaya ake samun farashi, kuma yaushe za a gama aiki?", "Ba a nuna farashi a shafin yanar gizo, saboda kowane aiki ya bambanta. Ka aika buƙatarka a WhatsApp, ka bayyana a sarari abin da kake so: bayan tattaunawa, Digi Academia za ta gaya maka farashi da lokacin kammalawa kafin ka ɗauki alkawari, domin ka yanke shawara cikin sani."],["Kuna aiki da mutane da ke wajen Niamey?", "Eh, ana iya yin yawancin ayyuka daga nesa — fastoci, tambura, bidiyo da shafukan yanar gizo: ana tattaunawa a WhatsApp, sannan a aika maka sakamakon ta intanet. Horo ma ana bayar da shi ta intanet, baya ga na fuska da fuska a Yantala. Game da gyaran kwamfuta, abin da zai yiwu ya dogara da matsalar: ka bayyana halin da kake ciki yayin tattaunawar."],["Ni mai farawa ne, zan iya shiga horo? Wane kayan aiki ake buƙata?", "Eh, ana karɓar masu farawa: an tsara horon ne domin a fara daga matsayinka, ka ci gaba a hankali, ta intanet ko fuska da fuska a Yantala, a Niamey. Waya ta isa don fara horo da dama; ga wasu horon, kwamfuta na da amfani idan kana da ita. Za a tabbatar maka da kayan aikin da ake ba da shawara da tsawon horon a tattaunawar WhatsApp, kafin rajista."],["Ta yaya ake biya?", "Za a bayyana maka hanyoyin biya a tattaunawar WhatsApp a lamba +227 85 06 70 62, tare da farashin aikinka ko horonka, kafin a tabbatar da odarka ko rajistarka."]]},
  contact:{eyebrow:"Tuntuɓe mu",title:"Mu tattauna <em>aikinka</em>",sub:"Cika wannan fom: zai shirya saƙonka ya buɗe WhatsApp. Sai ka aika shi kawai.",
  name:"Sunanka",namePh:"Misali: Aïcha Moussa",type:"Nau'in buƙata",typeService:"Aiki",typeFormation:"Horaswa",typeOther:"Wata buƙata",
  subject:"Faɗi buƙatarka",subjectPh:"Misali: fostar tallatawa, horaswar AI…",msg:"Saƙonka",msgPh:"Bayyana aikinka ko tambayarka…",
@@ -497,7 +601,7 @@ var TESTIMONIALS = [
  fr:"Assalama alaikum. Masha Allah, merci beaucoup pour le temps accordé et les questions-réponses. Nous sommes vraiment satisfaites, merci infiniment…",
  en:"Assalamu alaikum. Masha Allah, thank you very much for the time you gave us and for the questions and answers. We are truly satisfied, thank you so much…",
  ha:"Assalamu alaikum. Masha Allah, na gode ƙwarai saboda lokacin da ka ba mu da tambayoyi da amsoshi. Mun gamsu da gaske, na gode ƙwarai…"},
-{name:"Youssouf (Safia Nanou Business)",f:false,
+{name:"Youssouf",f:false,
  fr:"J'ai l'habitude de participer à ces genres de formations bien avant pour pouvoir m'adapter à l'évolution numérique, à des tarifs plus élevés que le vôtre. Malgré ces différentes formations suivies, je n'ai pas eu de satisfaction conformément à mes attentes. […] Contrairement à vous qui avez fait une très belle organisation. La formation d'aujourd'hui m'a permis de faire mon propre procès avant même le démarrage, ce qui a encore facilité beaucoup plus l'assimilation du contenu, en plus de la qualité du formateur et de sa méthodologie pour ramener les gens au même niveau. Enfin, merci beaucoup pour cette formation enrichissante qui dépasse largement son coût. Qu'Allah SWT vous récompense, et nous qui avions suivi, que ça soit un savoir bénéfique pour nous. Amine, Soumma amine.",
  en:"I am used to taking part in this kind of training, long before, to adapt to digital change, at prices higher than yours. Despite those different courses, I was never satisfied in line with my expectations. […] Unlike you, who organised things very well. Today's training allowed me to judge myself even before it started, which made it much easier to absorb the content, on top of the quality of the trainer and his method for bringing everyone to the same level. Finally, thank you very much for this enriching training, which is worth far more than its cost. May Allah SWT reward you, and may it be beneficial knowledge for us who took part. Ameen, thumma ameen.",
  ha:"Na saba halartar irin waɗannan horaswa tun da daɗewa don in dace da ci gaban dijital, a farashi mafi tsada fiye da naka. Duk da waɗannan horaswa daban-daban da na halarta, ban sami gamsuwa gwargwadon tsammanina ba. […] Ba kamar kai ba, wanda ka yi tsari mai kyau ƙwarai. Horaswar yau ta ba ni damar yin wa kaina hisabi tun kafin a fara, wanda ya ƙara sauƙaƙa fahimtar abin da aka koyar, ban da ingancin mai horarwa da hanyarsa ta kawo mutane zuwa mataki ɗaya. A ƙarshe, na gode ƙwarai saboda wannan horaswa mai amfani wadda ta fi kuɗinta daraja nesa ba kusa ba. Allah SWT ya saka maka da alheri, kuma mu da muka halarta, Allah ya sa ya zama ilimi mai amfani gare mu. Amin, summa amin."},
@@ -514,7 +618,7 @@ var TESTIMONIALS = [
    et remplissez title/excerpt/body dans les trois langues. body = liste de blocs
    {h:"titre de section"} ou {p:"paragraphe"}. */
 var ARTICLES = [
-{slug:"apprendre-innover-reussir",
+{slug:"apprendre-innover-reussir",img:"assets/formation-intelligence-artificielle.webp",
  fr:{title:"Apprendre, innover, réussir",excerpt:"La devise de Digi Academia en trois temps : pourquoi apprendre d'abord, innover ensuite, et réussir durablement.",cat:"Motivation",
  body:[{p:"Trois mots guident Digi Academia depuis le premier jour : apprendre, innover, réussir. Ce n'est pas seulement une signature sur un logo, c'est une méthode de travail, pour nous comme pour nos clients et nos apprenants."},
  {h:"Apprendre"}, {p:"Tout commence par l'apprentissage. Le monde du digital avance vite : nouveaux outils, intelligence artificielle, nouvelles façons de communiquer. Celui qui apprend en continu ne subit pas le changement, il s'en sert. C'est pour cela que nous formons, et que nous continuons nous-mêmes à nous former chaque jour."},
@@ -532,7 +636,647 @@ var ARTICLES = [
  {h:"Koyi"}, {p:"Komai na farawa da koyo. Duniyar dijital na tafiya da sauri: sabbin kayan aiki, basirar wucin gadi, sabbin hanyoyin sadarwa. Wanda ke ci gaba da koyo ba ya shan wahalar canji, yana amfani da shi. Shi ya sa muke horarwa, kuma muke ci gaba da horar da kanmu kullum."},
  {h:"Ƙirƙiri"}, {p:"Koyo kaɗai bai isa ba: dole ne a aiwatar. Ƙirƙira ita ce mai da abin da ka sani zuwa ƙirƙira na zahiri — fosta mai jawo ido, bidiyo mai taimakawa wajen sayarwa, shafin yanar gizo mai haifar da amincewa. Basirar wucin gadi kayan aiki ne mai ƙarfi, amma ƙirƙirar ɗan adam ce ke ba ta ma'ana."},
  {h:"Yi nasara"}, {p:"Nasara, a ƙarshe, ba sa'a ba ce: sakamako ce ta koyo da ƙirƙira da ake maimaitawa da haƙuri. Kowane aiki da aka miƙa, kowane ɗalibi da aka horar, kowane abokin ciniki da ya gamsu, mataki ne. Burinmu mai sauƙi ne: sa Digi Academia ta zama abin koyi a ƙirƙirar zane, bidiyo da dijital a Nijar."},
- {p:"Koyi, ƙirƙiri, yi nasara: lokacinka ne ka fara, muna nan don tallafa maka."}]}}
+ {p:"Koyi, ƙirƙiri, yi nasara: lokacinka ne ka fara, muna nan don tallafa maka."}]}},
+{
+  slug:"debuter-intelligence-artificielle",
+  img:"assets/formation-intelligence-artificielle.webp",
+  fr:{
+   title:"Débuter avec l'intelligence artificielle",
+   excerpt:"Comprendre ce qu'est vraiment l'intelligence artificielle, ce qu'elle peut faire pour vous au quotidien, et comment l'utiliser avec prudence depuis un simple smartphone.",
+   cat:"Intelligence artificielle",
+   body:[
+    {
+     p:"On parle beaucoup de l'intelligence artificielle, souvent appelée IA, mais on explique rarement simplement ce que c'est. Bonne nouvelle : pas besoin d'être ingénieur ni de posséder un ordinateur puissant pour commencer. Un smartphone et une connexion internet suffisent pour découvrir ces outils et en tirer un vrai bénéfice, que vous soyez étudiant, commerçant ou artisan."
+    },
+    {
+     h:"Ce qu'est vraiment l'intelligence artificielle"
+    },
+    {
+     p:"L'intelligence artificielle désigne des programmes capables d'accomplir des tâches qui demandent habituellement de la réflexion humaine : comprendre un texte, répondre à une question, résumer un document, créer une image ou aider à rédiger un message. Ces programmes ont appris à partir d'énormes quantités de textes et d'images. Ils ne pensent pas comme un humain et n'ont ni conscience ni intentions : ils prévoient la réponse la plus probable à partir de ce qu'on leur demande. Comprendre cela évite deux erreurs opposées : en avoir peur sans raison, ou lui faire une confiance aveugle."
+    },
+    {
+     h:"Ce qu'elle peut faire pour vous au quotidien"
+    },
+    {
+     p:"Au Niger, comme ailleurs, les usages concrets sont nombreux. Un petit commerce peut préparer le texte d'une affiche ou d'un message WhatsApp bien rédigé. Un étudiant peut demander l'explication d'une leçon difficile, avec des exemples simples, puis s'entraîner avec des questions. Un artisan peut trouver des idées pour présenter ses produits, écrire une description claire ou préparer les réponses aux questions fréquentes de ses clients. L'IA fait gagner du temps sur les tâches d'écriture, d'organisation et d'idées, à condition de rester le maître du résultat final."
+    },
+    {
+     h:"Bien formuler sa demande : l'art du prompt"
+    },
+    {
+     p:"La qualité de la réponse dépend beaucoup de la qualité de la demande, qu'on appelle le prompt. Une demande vague donne une réponse vague. Précisez toujours trois choses : qui vous êtes ou pour qui vous écrivez, ce que vous voulez exactement, et sous quelle forme. Par exemple, au lieu de « écris un message », demandez : « Je vends des tissus à Niamey, écris un message WhatsApp court et chaleureux pour annoncer l'arrivée de nouveaux modèles, en français simple. » Si la réponse ne convient pas, ne recommencez pas tout : demandez une correction précise, comme « plus court » ou « avec un ton plus professionnel »."
+    },
+    {
+     li:[
+      "Choisissez un assistant IA accessible depuis votre smartphone et créez votre compte avec une adresse que vous contrôlez.",
+      "Commencez par une tâche simple et utile : corriger un message, résumer un texte ou trouver des idées.",
+      "Formulez votre demande avec le contexte, l'objectif et le format souhaité.",
+      "Relisez, corrigez et adaptez toujours la réponse avant de l'utiliser ou de la partager.",
+      "Notez les demandes qui donnent de bons résultats pour les réutiliser et les améliorer."
+     ]
+    },
+    {
+     h:"Vérifier avant de croire et de partager"
+    },
+    {
+     p:"L'IA peut se tromper avec assurance : inventer une date, un nom ou une information qui semble vraie mais ne l'est pas. C'est pourquoi il faut toujours vérifier les faits importants auprès d'une source fiable avant de publier ou de décider. Ne lui confiez pas non plus vos informations sensibles : codes secrets, mots de passe, documents personnels ou informations confidentielles sur vos clients n'ont rien à faire dans une conversation avec un outil en ligne. Utilisée avec ce bon sens, l'IA reste un assistant, pas un remplaçant de votre jugement."
+    },
+    {
+     h:"Progresser pas à pas, sans se décourager"
+    },
+    {
+     p:"Comme toute compétence, l'IA s'apprend en pratiquant régulièrement sur de vraies tâches : un message à rédiger, une leçon à comprendre, une affiche à préparer. Commencez petit, observez ce qui fonctionne, et élargissez progressivement vos usages. Les personnes qui en profitent le plus ne sont pas celles qui connaissent tous les outils, mais celles qui savent poser de bonnes questions et vérifier les réponses."
+    },
+    {
+     p:"Vous voulez apprendre à utiliser l'intelligence artificielle de façon concrète, pour vos études, votre commerce ou votre travail ? Digi Academia vous accompagne à Niamey, en présentiel à Yantala ou en ligne. Écrivez-nous sur WhatsApp pour en discuter simplement. — Digi Academia"
+    }
+   ]
+  },
+  en:{
+   title:"Getting started with artificial intelligence",
+   excerpt:"Understand what artificial intelligence really is, what it can do for you every day, and how to use it carefully from a simple smartphone.",
+   cat:"Artificial intelligence",
+   body:[
+    {
+     p:"Artificial intelligence, often called AI, is talked about a lot, but it is rarely explained simply. The good news: you do not need to be an engineer or own a powerful computer to get started. A smartphone and an internet connection are enough to discover these tools and truly benefit from them, whether you are a student, a trader or a craftsperson."
+    },
+    {
+     h:"What artificial intelligence really is"
+    },
+    {
+     p:"Artificial intelligence refers to programs that can perform tasks which usually require human thinking: understanding a text, answering a question, summarising a document, creating an image or helping to write a message. These programs learned from huge amounts of text and images. They do not think like a human and have neither consciousness nor intentions: they predict the most likely answer based on what you ask. Understanding this avoids two opposite mistakes: fearing it for no reason, or trusting it blindly."
+    },
+    {
+     h:"What it can do for you every day"
+    },
+    {
+     p:"In Niger, as elsewhere, the practical uses are many. A small business can prepare the text of a poster or a well-written WhatsApp message. A student can ask for an explanation of a difficult lesson, with simple examples, then practise with questions. A craftsperson can find ideas to present products, write a clear description or prepare answers to customers' frequent questions. AI saves time on writing, organising and idea-finding tasks, as long as you remain in charge of the final result."
+    },
+    {
+     h:"Asking well: the art of the prompt"
+    },
+    {
+     p:"The quality of the answer depends a lot on the quality of the request, called the prompt. A vague request gives a vague answer. Always specify three things: who you are or who you are writing for, what exactly you want, and in what form. For example, instead of \"write a message\", ask: \"I sell fabrics in Niamey, write a short and warm WhatsApp message announcing the arrival of new designs, in simple French.\" If the answer does not suit you, do not start over: ask for a precise correction, such as \"shorter\" or \"with a more professional tone\"."
+    },
+    {
+     li:[
+      "Choose an AI assistant you can reach from your smartphone and create your account with an address you control.",
+      "Start with a simple, useful task: correcting a message, summarising a text or finding ideas.",
+      "Write your request with the context, the goal and the format you want.",
+      "Always read, correct and adapt the answer before using or sharing it.",
+      "Keep note of the requests that give good results so you can reuse and improve them."
+     ]
+    },
+    {
+     h:"Check before you believe and share"
+    },
+    {
+     p:"AI can be confidently wrong: inventing a date, a name or a piece of information that looks true but is not. That is why you should always check important facts with a reliable source before publishing or deciding. Do not entrust it with your sensitive information either: secret codes, passwords, personal documents or confidential information about your customers have no place in a conversation with an online tool. Used with this common sense, AI remains an assistant, not a replacement for your judgement."
+    },
+    {
+     h:"Progress step by step, without giving up"
+    },
+    {
+     p:"Like any skill, AI is learned by practising regularly on real tasks: a message to write, a lesson to understand, a poster to prepare. Start small, notice what works, and gradually broaden your uses. The people who benefit most are not those who know every tool, but those who know how to ask good questions and check the answers."
+    },
+    {
+     p:"Would you like to learn how to use artificial intelligence in a practical way, for your studies, your business or your work? Digi Academia supports you in Niamey, in person in Yantala or online. Message us on WhatsApp to talk about it simply. — Digi Academia"
+    }
+   ]
+  },
+  ha:{
+   title:"Fara amfani da basirar wucin gadi",
+   excerpt:"Ka fahimci abin da basirar wucin gadi take da gaske, abin da za ta iya yi maka kullum, da yadda za ka yi amfani da ita cikin taka-tsantsan daga wayar hannu kawai.",
+   cat:"Basirar wucin gadi",
+   body:[
+    {
+     p:"Ana yawan magana game da basirar wucin gadi, wadda ake kira AI, amma ba a cika bayyana ta a sauƙaƙe ba. Labari mai daɗi: ba sai ka zama injiniya ba, ba sai kana da kwamfuta mai ƙarfi ba, kafin ka fara. Wayar hannu da haɗin intanet sun isa ka gano waɗannan kayan aiki ka kuma amfana da su da gaske, ko kai ɗalibi ne, ɗan kasuwa ko mai sana'a."
+    },
+    {
+     h:"Abin da basirar wucin gadi take da gaske"
+    },
+    {
+     p:"Basirar wucin gadi manhajoji ne da za su iya yin ayyukan da yawanci ke buƙatar tunanin ɗan adam: fahimtar rubutu, amsa tambaya, taƙaita takarda, ƙirƙirar hoto ko taimakawa wajen rubuta saƙo. Waɗannan manhajoji sun koyi ne daga rubuce-rubuce da hotuna masu yawa ƙwarai. Ba sa tunani kamar ɗan adam, ba su da hankali ko niyya: suna hasashen amsar da ta fi yiwuwa ne bisa abin da ka tambaye su. Fahimtar haka na hana kuskure biyu: tsoronsu ba tare da dalili ba, ko amincewa da su makance."
+    },
+    {
+     h:"Abin da za ta iya yi maka kullum"
+    },
+    {
+     p:"A Nijar, kamar a ko'ina, amfaninta na zahiri yana da yawa. Ƙaramin shago zai iya shirya rubutun fosta ko saƙon WhatsApp da aka rubuta da kyau. Ɗalibi zai iya neman bayanin darasi mai wahala, da misalai masu sauƙi, sannan ya yi atisaye da tambayoyi. Mai sana'a zai iya samun dabaru don gabatar da kayansa, rubuta bayani bayyananne ko shirya amsoshin tambayoyin da abokan ciniki ke yawan yi. AI na adana lokaci a ayyukan rubutu, tsari da neman dabaru, muddin kai ne mai iko da sakamakon ƙarshe."
+    },
+    {
+     h:"Yadda ake yin tambaya mai kyau: fasahar prompt"
+    },
+    {
+     p:"Ingancin amsa ya dogara sosai da ingancin buƙata, wadda ake kira prompt. Buƙata marar bayani na ba da amsa marar bayani. Kullum ka bayyana abubuwa uku: kai wane ne ko wa kake rubutawa, abin da kake so daidai, da irin siffar da kake so. Misali, maimakon « rubuta saƙo », ka ce: « Ina sayar da yaduka a Yamai, rubuta gajeren saƙon WhatsApp mai daɗin ji don sanar da isowar sabbin samfura, cikin Faransanci mai sauƙi. » Idan amsar ba ta dace ba, kada ka sake farawa gaba ɗaya: ka nemi gyara bayyananne, kamar « ya fi guntu » ko « da salo mai ƙwarewa »."
+    },
+    {
+     li:[
+      "Zaɓi mataimakin AI da za ka iya kaiwa daga wayarka, ka buɗe asusunka da adireshin da kake iko da shi.",
+      "Fara da aiki mai sauƙi mai amfani: gyara saƙo, taƙaita rubutu ko neman dabaru.",
+      "Rubuta buƙatarka tare da yanayi, buri da siffar da kake so.",
+      "Kullum ka karanta, ka gyara, ka daidaita amsar kafin ka yi amfani da ita ko ka raba ta.",
+      "Ka rubuta buƙatun da ke ba da sakamako mai kyau don ka sake amfani da su ka inganta su."
+     ]
+    },
+    {
+     h:"Ka bincika kafin ka yarda ka raba"
+    },
+    {
+     p:"AI na iya yin kuskure cikin kwarin gwiwa: ƙirƙirar kwanan wata, suna ko bayani da ke kama da gaskiya amma ba haka ba ne. Shi ya sa kullum dole ne ka bincika muhimman bayanai a wajen tushe abin amincewa kafin ka wallafa ko ka yanke shawara. Kada kuma ka ba ta bayanan sirrinka: lambobin sirri, kalmomin sirri, takardun kanka ko bayanan sirri game da abokan cinikinka ba su da wuri a tattaunawa da kayan aiki na intanet. Idan aka yi amfani da ita da wannan hankali, AI mataimakiya ce, ba mai maye gurbin hukuncinka ba."
+    },
+    {
+     h:"Ka ci gaba mataki-mataki, ba tare da karaya ba"
+    },
+    {
+     p:"Kamar kowace ƙwarewa, ana koyon AI ne ta atisaye akai-akai a ayyuka na gaske: saƙon da za a rubuta, darasin da za a fahimta, fostar da za a shirya. Fara da ƙarami, ka lura da abin da ke aiki, sannan ka faɗaɗa amfaninka a hankali. Mutanen da suka fi amfana ba waɗanda suka san dukkan kayan aiki ba ne, amma waɗanda suka san yadda ake yin tambayoyi masu kyau da bincika amsoshi."
+    },
+    {
+     p:"Kana son koyon amfani da basirar wucin gadi a aikace, don karatunka, kasuwancinka ko aikinka? Digi Academia na tallafa maka a Yamai, a zahiri a Yantala ko ta intanet. Ka aiko mana saƙo a WhatsApp don mu tattauna a sauƙaƙe. — Digi Academia"
+    }
+   ]
+  }
+ },
+ {
+  slug:"bases-informatique",
+  img:"assets/formation-informatique.webp",
+  fr:{
+   title:"Les bases de l'informatique pour bien démarrer",
+   excerpt:"Ordinateur ou smartphone : comprendre les éléments essentiels, ranger ses fichiers, naviguer sur internet et se protéger, pour devenir autonome pas à pas.",
+   cat:"Informatique",
+   body:[
+    {
+     p:"Beaucoup de personnes utilisent un smartphone chaque jour sans oser toucher à un ordinateur, par peur de « casser quelque chose ». En réalité, l'informatique de base repose sur quelques idées simples, les mêmes sur téléphone et sur ordinateur. Une fois ces bases comprises, on devient autonome pour écrire un document, envoyer un fichier, chercher une information ou gérer son petit commerce."
+    },
+    {
+     h:"Connaître les éléments de base"
+    },
+    {
+     p:"Un ordinateur, comme un smartphone, combine le matériel, c'est-à-dire les pièces physiques comme l'écran, le clavier et la souris, et les logiciels, c'est-à-dire les programmes et applications qui font le travail. Le système d'exploitation est le programme principal qui fait fonctionner l'ensemble et permet d'ouvrir les autres applications. Retenez surtout ceci : presque tout se fait par des fenêtres que l'on ouvre, déplace et ferme, et il est très difficile d'abîmer un appareil simplement en cliquant. Osez explorer, en lisant ce qui s'affiche avant de valider."
+    },
+    {
+     h:"Fichiers et dossiers : ranger pour retrouver"
+    },
+    {
+     p:"Tout ce que vous créez ou recevez est un fichier : une photo, un document, une vidéo, un enregistrement vocal. Les dossiers servent à ranger ces fichiers, comme des classeurs. La bonne habitude est simple : donner des noms clairs à ses fichiers, par exemple « facture-client-moussa » plutôt qu'un nom automatique incompréhensible, et créer quelques dossiers par thème, comme Documents, Photos du commerce ou Cours. Avant de fermer un travail important, enregistrez-le, et gardez une copie de vos fichiers essentiels ailleurs, par exemple sur une clé USB ou dans un espace en ligne, au cas où l'appareil serait perdu ou en panne."
+    },
+    {
+     h:"Internet et navigateur, sans se perdre"
+    },
+    {
+     p:"Le navigateur est l'application qui permet de visiter les sites internet. Une adresse de site se tape dans la barre d'adresse, en haut, tandis que le moteur de recherche sert à trouver des pages quand on ne connaît pas l'adresse exacte. Pour bien chercher, tapez des mots précis plutôt qu'une longue phrase, et comparez plusieurs sources avant de croire une information importante. Attention aussi à la consommation de données : les vidéos en haute qualité épuisent vite un forfait ; privilégiez le Wi-Fi pour les gros téléchargements et les mises à jour quand c'est possible."
+    },
+    {
+     li:[
+      "Créez vos dossiers par thème et déplacez-y vos fichiers importants.",
+      "Renommez vos fichiers avec des noms clairs que vous retrouverez facilement.",
+      "Entraînez-vous à ouvrir, enregistrer puis retrouver un document sans aide.",
+      "Faites une copie de sauvegarde de vos fichiers essentiels sur un autre support.",
+      "Apprenez les raccourcis utiles : copier, coller, enregistrer et rechercher un mot dans une page."
+     ]
+    },
+    {
+     h:"Sécurité : mots de passe et arnaques"
+    },
+    {
+     p:"La sécurité commence par des mots de passe différents pour chaque compte important, difficiles à deviner et jamais partagés, même avec une personne qui se présente comme un agent d'une entreprise. Aucune banque, aucun opérateur et aucune administration sérieux ne vous demandera votre code secret par téléphone ou par message. Méfiez-vous des messages qui promettent un gain facile ou qui pressent d'agir vite : prenez le temps de vérifier, par exemple en appelant directement le numéro officiel que vous connaissez déjà. Verrouillez aussi votre téléphone et votre ordinateur, surtout s'ils contiennent des informations sur votre commerce ou vos clients."
+    },
+    {
+     h:"S'entraîner un peu, mais souvent"
+    },
+    {
+     p:"On n'apprend pas l'informatique en un jour, mais en pratiquant régulièrement de petites tâches réelles : écrire une lettre, préparer un tableau de suivi de vos ventes, envoyer un document par e-mail, classer vos photos. Chaque tâche réussie donne confiance pour la suivante. Notez les étapes qui vous posent problème et demandez de l'aide sur ces points précis plutôt que de tout recommencer à zéro."
+    },
+    {
+     p:"Vous voulez acquérir ces bases solidement, à votre rythme, en présentiel à Yantala ou en ligne ? Digi Academia propose des formations en informatique adaptées aux débutants. Écrivez-nous sur WhatsApp pour en discuter simplement. — Digi Academia"
+    }
+   ]
+  },
+  en:{
+   title:"Computer basics to get off to a good start",
+   excerpt:"Computer or smartphone: understand the essentials, organise your files, browse the internet and protect yourself, so you become independent step by step.",
+   cat:"Computing",
+   body:[
+    {
+     p:"Many people use a smartphone every day yet do not dare touch a computer, for fear of \"breaking something\". In reality, basic computing rests on a few simple ideas, the same on a phone and on a computer. Once these basics are understood, you become independent enough to write a document, send a file, look for information or manage your small business."
+    },
+    {
+     h:"Know the basic components"
+    },
+    {
+     p:"A computer, like a smartphone, combines hardware, meaning the physical parts such as the screen, keyboard and mouse, and software, meaning the programs and apps that do the work. The operating system is the main program that runs everything and lets you open the other applications. Remember above all this: almost everything happens through windows that you open, move and close, and it is very hard to damage a device simply by clicking. Dare to explore, reading what appears before you confirm."
+    },
+    {
+     h:"Files and folders: organise to find things again"
+    },
+    {
+     p:"Everything you create or receive is a file: a photo, a document, a video, a voice recording. Folders are used to organise these files, like binders. The good habit is simple: give your files clear names, for example \"invoice-client-moussa\" rather than an incomprehensible automatic name, and create a few folders by theme, such as Documents, Business photos or Lessons. Before closing important work, save it, and keep a copy of your essential files elsewhere, for example on a USB drive or in online storage, in case the device is lost or breaks down."
+    },
+    {
+     h:"The internet and the browser, without getting lost"
+    },
+    {
+     p:"The browser is the application that lets you visit websites. A website address is typed in the address bar at the top, while the search engine is used to find pages when you do not know the exact address. To search well, type precise words rather than a long sentence, and compare several sources before believing important information. Watch your data consumption too: high-quality videos quickly exhaust a data plan; prefer Wi-Fi for large downloads and updates when possible."
+    },
+    {
+     li:[
+      "Create your folders by theme and move your important files into them.",
+      "Rename your files with clear names you will easily find again.",
+      "Practise opening, saving and then finding a document without help.",
+      "Make a backup copy of your essential files on another medium.",
+      "Learn the useful shortcuts: copy, paste, save and search for a word in a page."
+     ]
+    },
+    {
+     h:"Security: passwords and scams"
+    },
+    {
+     p:"Security starts with different passwords for each important account, hard to guess and never shared, even with someone claiming to be an agent of a company. No serious bank, operator or administration will ask for your secret code by phone or message. Beware of messages promising easy gains or pressuring you to act fast: take time to check, for example by calling directly the official number you already know. Also lock your phone and computer, especially if they contain information about your business or your customers."
+    },
+    {
+     h:"Practise a little, but often"
+    },
+    {
+     p:"You do not learn computing in one day, but by regularly practising small real tasks: writing a letter, preparing a table to track your sales, sending a document by email, sorting your photos. Each successful task gives confidence for the next. Note the steps that cause you trouble and ask for help on those precise points rather than starting everything from scratch."
+    },
+    {
+     p:"Would you like to build these basics solidly, at your own pace, in person in Yantala or online? Digi Academia offers computing training suited to beginners. Message us on WhatsApp to talk about it simply. — Digi Academia"
+    }
+   ]
+  },
+  ha:{
+   title:"Tushen ilimin kwamfuta don farawa da kyau",
+   excerpt:"Kwamfuta ko wayar hannu: ka fahimci muhimman abubuwa, ka tsara fayilolinka, ka yi yawo a intanet ka kare kanka, don ka dogara da kanka mataki-mataki.",
+   cat:"Ilimin kwamfuta",
+   body:[
+    {
+     p:"Mutane da yawa na amfani da wayar hannu kullum amma ba sa ƙarfin taɓa kwamfuta, saboda tsoron « lalata wani abu ». A gaskiya, tushen ilimin kwamfuta ya ta'allaka ne da ƴan dabaru masu sauƙi, iri ɗaya a waya da kwamfuta. Da zarar ka fahimci waɗannan tushe, za ka dogara da kanka wajen rubuta takarda, aika fayil, neman bayani ko gudanar da ƙaramin kasuwancinka."
+    },
+    {
+     h:"Ka san muhimman sassa"
+    },
+    {
+     p:"Kwamfuta, kamar wayar hannu, ta haɗa kayan aiki na zahiri, wato sassa kamar allo, madannai da linzami, da manhajoji, wato shirye-shirye da aikace-aikacen da ke yin aiki. Tsarin aiki shi ne babban shirin da ke tafiyar da komai kuma ke ba ka damar buɗe sauran manhajoji. Ka fi tunawa da wannan: kusan komai ana yin sa ne ta tagogi da ake buɗewa, a motsa, a rufe, kuma yana da wuya ƙwarai a lalata na'ura ta dannawa kawai. Ka ƙarfin bincika, kana karanta abin da ya bayyana kafin ka tabbatar."
+    },
+    {
+     h:"Fayiloli da folda: tsari don sake samu"
+    },
+    {
+     p:"Duk abin da ka ƙirƙira ko ka karɓa fayil ne: hoto, takarda, bidiyo, rikodin murya. Folda suna aiki ne wajen tsara waɗannan fayiloli, kamar jakunkunan ajiya. Kyakkyawar ɗabi'a mai sauƙi ce: ka ba fayilolinka sunaye bayyanannu, misali « rasitin-abokin-ciniki-musa » maimakon suna na atomatik marar fahimta, kuma ka ƙirƙiri ƴan folda bisa jigo, kamar Takardu, Hotunan kasuwanci ko Darussa. Kafin ka rufe muhimmin aiki, ka ajiye shi, kuma ka ajiye kwafin muhimman fayilolinka a wani wuri, misali a maɓallin USB ko a ajiya ta intanet, idan na'urar ta ɓace ko ta lalace."
+    },
+    {
+     h:"Intanet da mai bincike, ba tare da ɓacewa ba"
+    },
+    {
+     p:"Mai bincike shi ne manhajar da ke ba ka damar ziyartar shafukan intanet. Ana rubuta adireshin shafi a sandar adireshi a sama, yayin da injin bincike ke aiki wajen neman shafuka idan ba ka san ainihin adireshi ba. Don bincike mai kyau, ka rubuta kalmomi daidai maimakon doguwar jimla, kuma ka kwatanta tushe da yawa kafin ka yarda da muhimmin bayani. Ka kula da cin datarka ma: bidiyo masu inganci suna ƙare kunshin data da sauri; ka fi son Wi-Fi don manyan saukewa da sabuntawa idan zai yiwu."
+    },
+    {
+     li:[
+      "Ka ƙirƙiri foldolinka bisa jigo ka matsar da muhimman fayilolinka zuwa cikinsu.",
+      "Ka sake sunan fayilolinka da sunaye bayyanannu da za ka sake samu cikin sauƙi.",
+      "Ka yi atisayen buɗewa, ajiyewa sannan sake nemo takarda ba tare da taimako ba.",
+      "Ka yi kwafin ajiya na muhimman fayilolinka a wani wuri daban.",
+      "Ka koyi gajerun hanyoyi masu amfani: kwafa, liƙa, ajiya da neman kalma a shafi."
+     ]
+    },
+    {
+     h:"Tsaro: kalmomin sirri da damfara"
+    },
+    {
+     p:"Tsaro na farawa da kalmomin sirri daban-daban ga kowane muhimmin asusu, masu wahalar hasashe kuma ba a raba su ba, ko da mutumin da ya ce shi wakilin kamfani ne. Babu banki, mai aikin sadarwa ko hukuma mai tsanani da za ta nemi lambar sirrinka ta waya ko saƙo. Ka yi hattara da saƙonnin da ke alkawarin riba mai sauƙi ko ke matsa maka ka yi gaggawa: ka ɗauki lokaci ka bincika, misali ta kiran lambar hukuma da ka riga ka sani kai tsaye. Ka kuma kulle wayarka da kwamfutarka, musamman idan suna ɗauke da bayani game da kasuwancinka ko abokan cinikinka."
+    },
+    {
+     h:"Ka yi atisaye kaɗan, amma akai-akai"
+    },
+    {
+     p:"Ba a koyon ilimin kwamfuta a rana ɗaya, amma ta atisaye akai-akai na ƙananan ayyuka na gaske: rubuta wasiƙa, shirya tebur don bin diddigin sayarwarka, aika takarda ta imel, tsara hotunanka. Kowane aiki da ya yi nasara na ba da kwarin gwiwa ga na gaba. Ka rubuta matakan da ke ba ka wahala ka nemi taimako a waɗannan wurare daidai maimakon sake farawa daga farko."
+    },
+    {
+     p:"Kana son gina waɗannan tushe da ƙarfi, a hankalinka, a zahiri a Yantala ko ta intanet? Digi Academia na ba da horon ilimin kwamfuta da ya dace da masu farawa. Ka aiko mana saƙo a WhatsApp don mu tattauna a sauƙaƙe. — Digi Academia"
+    }
+   ]
+  }
+ },
+ {
+  slug:"marketing-digital-whatsapp",
+  img:"assets/formation-marketing-digital.webp",
+  fr:{
+   title:"Marketing digital : vendre avec WhatsApp et les réseaux sociaux",
+   excerpt:"Pour les petits commerces et artisans : connaître son client, utiliser WhatsApp comme vitrine, publier du contenu qui inspire confiance et transformer l'intérêt en commande.",
+   cat:"Marketing digital",
+   body:[
+    {
+     p:"Aujourd'hui, beaucoup de clients découvrent un commerce, posent leurs questions et passent commande depuis leur téléphone. Pour un petit commerce, un artisan ou un prestataire au Niger, WhatsApp et les réseaux sociaux sont devenus une véritable vitrine, accessible sans boutique coûteuse. Encore faut-il les utiliser avec méthode, plutôt que de publier au hasard en espérant des résultats."
+    },
+    {
+     h:"D'abord, connaître son client"
+    },
+    {
+     p:"Tout commence par une question simple : à qui vendez-vous ? Une vendeuse de tissus, un réparateur de téléphones et un traiteur ne s'adressent pas aux mêmes personnes, ni avec les mêmes mots. Définissez clairement ce que vous proposez, à qui, et ce qui vous distingue : la qualité, la rapidité, la proximité, le soin du service. Ce positionnement clair guidera tous vos messages et évitera de parler à tout le monde sans convaincre personne."
+    },
+    {
+     h:"WhatsApp : votre vitrine et votre comptoir"
+    },
+    {
+     p:"Sur WhatsApp, soignez d'abord votre profil professionnel : nom clair de l'activité, photo reconnaissable, description courte de ce que vous proposez et horaires ou zone de livraison. Le catalogue permet de présenter vos produits ou services avec photos et descriptions, comme une petite boutique dans le téléphone du client. Les statuts, eux, servent à montrer l'activité du moment : nouveautés, arrivages, travaux terminés, témoignages de clients satisfaits avec leur accord. Enfin, répondez avec politesse et régularité : un message sans réponse pendant longtemps fait fuir un client qui ira voir ailleurs."
+    },
+    {
+     h:"Les réseaux sociaux : publier avec régularité"
+    },
+    {
+     p:"Facebook, TikTok ou Instagram servent surtout à vous faire découvrir par de nouvelles personnes. La régularité compte plus que la perfection : mieux vaut publier souvent des contenus simples et utiles que rarement des contenus compliqués. Montrez vos produits en situation réelle, expliquez comment choisir, répondez aux questions fréquentes, racontez les coulisses de votre travail. Chaque publication doit avoir un objectif : faire connaître, donner confiance ou inviter à vous écrire sur WhatsApp, où la conversation et la commande se font plus facilement."
+    },
+    {
+     li:[
+      "Écrivez en une phrase ce que vous proposez, à qui, et ce qui vous distingue.",
+      "Complétez votre profil WhatsApp professionnel et remplissez votre catalogue avec des photos nettes.",
+      "Préparez à l'avance vos réponses aux questions fréquentes pour répondre vite et bien.",
+      "Publiez régulièrement : nouveautés, conseils utiles, travaux réalisés, coulisses.",
+      "Terminez vos publications par une invitation claire à vous écrire sur WhatsApp."
+     ]
+    },
+    {
+     h:"Des photos et des messages qui donnent confiance"
+    },
+    {
+     p:"La confiance fait vendre. Photographiez vos produits en pleine lumière, sur un fond propre, sous plusieurs angles, sans filtres qui déforment les couleurs. Écrivez des descriptions honnêtes : ce que c'est, pour qui, comment l'obtenir et comment se passe la livraison. Ne promettez jamais ce que vous ne pouvez pas tenir, et montrez de vraies réalisations plutôt que des images prises ailleurs. Un client qui voit un travail réel, bien présenté, et qui reçoit des réponses claires et courtoises, revient et recommande votre commerce autour de lui."
+    },
+    {
+     h:"Transformer l'intérêt en commande"
+    },
+    {
+     p:"Quand un client vous écrit, guidez-le simplement : saluez, confirmez ce qu'il souhaite, précisez les conditions de livraison et le délai, puis confirmez la commande par écrit avant de la préparer. Gardez une trace de vos échanges et de vos commandes, même dans un cahier, pour ne rien oublier. Après la livraison, un petit message de remerciement et une demande d'avis entretiennent la relation : un client satisfait est votre meilleure publicité, car il parlera de vous à sa famille et à ses voisins."
+    },
+    {
+     p:"Vous voulez apprendre à vendre avec WhatsApp et les réseaux sociaux, de façon organisée et adaptée à votre activité ? Digi Academia vous forme à Niamey, en présentiel à Yantala ou en ligne. Écrivez-nous sur WhatsApp pour en discuter simplement. — Digi Academia"
+    }
+   ]
+  },
+  en:{
+   title:"Digital marketing: selling with WhatsApp and social media",
+   excerpt:"For small businesses and craftspeople: know your customer, use WhatsApp as a shop window, publish content that builds trust and turn interest into orders.",
+   cat:"Digital marketing",
+   body:[
+    {
+     p:"Today, many customers discover a business, ask their questions and place orders from their phone. For a small business, a craftsperson or a service provider in Niger, WhatsApp and social media have become a real shop window, accessible without an expensive shop. But they must be used methodically, rather than posting at random and hoping for results."
+    },
+    {
+     h:"First, know your customer"
+    },
+    {
+     p:"Everything starts with a simple question: who are you selling to? A fabric seller, a phone repairer and a caterer do not speak to the same people, nor with the same words. Define clearly what you offer, to whom, and what sets you apart: quality, speed, closeness, careful service. This clear positioning will guide all your messages and prevent you from speaking to everyone while convincing no one."
+    },
+    {
+     h:"WhatsApp: your shop window and your counter"
+    },
+    {
+     p:"On WhatsApp, first take care of your business profile: a clear business name, a recognisable photo, a short description of what you offer and your hours or delivery area. The catalogue lets you present your products or services with photos and descriptions, like a small shop inside the customer's phone. Statuses, meanwhile, show the activity of the moment: new arrivals, finished work, testimonials from satisfied customers with their permission. Finally, reply politely and consistently: a message left unanswered for a long time drives away a customer who will look elsewhere."
+    },
+    {
+     h:"Social media: post regularly"
+    },
+    {
+     p:"Facebook, TikTok or Instagram mainly help new people discover you. Regularity matters more than perfection: it is better to post simple, useful content often than complicated content rarely. Show your products in real situations, explain how to choose, answer frequent questions, share behind the scenes of your work. Each post should have a goal: to make you known, to build trust or to invite people to message you on WhatsApp, where conversation and ordering are easier."
+    },
+    {
+     li:[
+      "Write in one sentence what you offer, to whom, and what sets you apart.",
+      "Complete your WhatsApp business profile and fill your catalogue with clear photos.",
+      "Prepare your answers to frequent questions in advance so you can reply quickly and well.",
+      "Post regularly: new arrivals, useful tips, completed work, behind the scenes.",
+      "End your posts with a clear invitation to message you on WhatsApp."
+     ]
+    },
+    {
+     h:"Photos and messages that build trust"
+    },
+    {
+     p:"Trust is what sells. Photograph your products in full light, on a clean background, from several angles, without filters that distort colours. Write honest descriptions: what it is, who it is for, how to get it and how delivery works. Never promise what you cannot deliver, and show real work rather than images taken from elsewhere. A customer who sees real, well-presented work and receives clear, courteous replies comes back and recommends your business to others."
+    },
+    {
+     h:"Turn interest into an order"
+    },
+    {
+     p:"When a customer messages you, guide them simply: greet them, confirm what they want, specify the delivery conditions and timing, then confirm the order in writing before preparing it. Keep a record of your conversations and orders, even in a notebook, so nothing is forgotten. After delivery, a short thank-you message and a request for feedback maintain the relationship: a satisfied customer is your best advertising, because they will talk about you to family and neighbours."
+    },
+    {
+     p:"Would you like to learn how to sell with WhatsApp and social media, in an organised way suited to your activity? Digi Academia trains you in Niamey, in person in Yantala or online. Message us on WhatsApp to talk about it simply. — Digi Academia"
+    }
+   ]
+  },
+  ha:{
+   title:"Tallan dijital: sayarwa da WhatsApp da shafukan sada zumunta",
+   excerpt:"Ga ƙananan kasuwanci da masu sana'a: ka san abokin cinikinka, ka yi amfani da WhatsApp a matsayin tagar shago, ka wallafa abin da ke haifar da amincewa ka mai da sha'awa zuwa oda.",
+   cat:"Tallan dijital",
+   body:[
+    {
+     p:"A yau, abokan ciniki da yawa na gano kasuwanci, su yi tambayoyinsu su yi oda daga wayarsu. Ga ƙaramin kasuwanci, mai sana'a ko mai ba da sabis a Nijar, WhatsApp da shafukan sada zumunta sun zama tagar shago ta gaske, wadda ake samu ba tare da shago mai tsada ba. Sai dai dole ne a yi amfani da su cikin tsari, maimakon wallafawa barkatai ana fatan sakamako."
+    },
+    {
+     h:"Da farko, ka san abokin cinikinka"
+    },
+    {
+     p:"Komai na farawa da tambaya mai sauƙi: wa kake sayarwa? Mai sayar da yaduka, mai gyaran waya da mai dafa abinci ba mutane iri ɗaya suke magana da su ba, ba kuma da kalmomi iri ɗaya ba. Ka bayyana a sarari abin da kake bayarwa, ga wa, da abin da ya bambanta ka: inganci, sauri, kusanci, kulawa da sabis. Wannan matsayi bayyananne zai jagoranci duk saƙonninka kuma ya hana ka magana da kowa ba tare da gamsar da kowa ba."
+    },
+    {
+     h:"WhatsApp: tagar shagonka da teburinka"
+    },
+    {
+     p:"A WhatsApp, da farko ka kula da bayanin kasuwancinka: suna bayyananne na aikin, hoto abin ganewa, gajeren bayani na abin da kake bayarwa da lokutan aiki ko yankin isarwa. Katalog yana ba ka damar gabatar da kayanka ko sabis ɗinka da hotuna da bayanai, kamar ƙaramin shago a cikin wayar abokin ciniki. Matsayoyi kuma suna nuna aikin lokaci: sabbin kayayyaki, isowar kaya, ayyukan da aka gama, shaidun abokan ciniki da suka gamsu da izininsu. A ƙarshe, ka amsa cikin ladabi da daidaito: saƙon da ba a amsa ba na dogon lokaci na korar abokin ciniki zuwa wani wuri."
+    },
+    {
+     h:"Shafukan sada zumunta: ka wallafa akai-akai"
+    },
+    {
+     p:"Facebook, TikTok ko Instagram suna taimakawa musamman sabbin mutane su gano ka. Daidaito ya fi kamala muhimmanci: ya fi kyau ka wallafa abubuwa masu sauƙi masu amfani akai-akai da wallafa masu rikitarwa da wuya. Ka nuna kayanka a yanayi na gaske, ka bayyana yadda ake zaɓe, ka amsa tambayoyin da ake yawan yi, ka ba da labarin bayan fage na aikinka. Kowace wallafawa dole ne ta kasance da buri: sanar da kai, haifar da amincewa ko gayyatar mutane su rubuta maka a WhatsApp, inda tattaunawa da oda suka fi sauƙi."
+    },
+    {
+     li:[
+      "Ka rubuta a jimla ɗaya abin da kake bayarwa, ga wa, da abin da ya bambanta ka.",
+      "Ka cika bayanin kasuwancinka na WhatsApp ka cika katalog ɗinka da hotuna bayyanannu.",
+      "Ka shirya amsoshin tambayoyin da ake yawan yi tun da wuri don ka amsa da sauri da kyau.",
+      "Ka wallafa akai-akai: sabbin kayayyaki, shawarwari masu amfani, ayyukan da aka gama, bayan fage.",
+      "Ka ƙare wallafawarka da gayyata bayyananne ta rubuta maka a WhatsApp."
+     ]
+    },
+    {
+     h:"Hotuna da saƙonni da ke haifar da amincewa"
+    },
+    {
+     p:"Amincewa ce ke sayarwa. Ka ɗauki hoton kayanka a haske cikakke, a kan bango mai tsabta, daga kusurwoyi da yawa, ba tare da tacewa da ke karkatar da launuka ba. Ka rubuta bayanai na gaskiya: menene, na wa ne, yadda ake samunsa da yadda isarwa ke gudana. Kada ka yi alkawarin abin da ba za ka iya cika ba, kuma ka nuna aiki na gaske maimakon hotunan da aka ɗauka daga wani wuri. Abokin cinikin da ya ga aiki na gaske, da aka gabatar da kyau, kuma ya karɓi amsoshi bayyanannu cikin ladabi, na dawowa kuma ya ba da shawarar kasuwancinka ga wasu."
+    },
+    {
+     h:"Ka mai da sha'awa zuwa oda"
+    },
+    {
+     p:"Idan abokin ciniki ya rubuta maka, ka jagorance shi a sauƙaƙe: ka gaishe shi, ka tabbatar da abin da yake so, ka bayyana sharuɗɗan isarwa da lokaci, sannan ka tabbatar da odar a rubuce kafin ka shirya ta. Ka ajiye tarihin tattaunawarka da ododinka, ko da a littafi, don kada a manta da komai. Bayan isarwa, gajeren saƙon godiya da neman ra'ayi na kiyaye alaƙa: abokin ciniki da ya gamsu shi ne tallanka mafi kyau, domin zai yi maganarka ga iyalinsa da maƙwabtansa."
+    },
+    {
+     p:"Kana son koyon sayarwa da WhatsApp da shafukan sada zumunta, cikin tsari da ya dace da aikinka? Digi Academia na horar da kai a Yamai, a zahiri a Yantala ko ta intanet. Ka aiko mana saƙo a WhatsApp don mu tattauna a sauƙaƙe. — Digi Academia"
+    }
+   ]
+  }
+ },
+ {
+  slug:"montage-video-etapes",
+  img:"assets/formation-montage-video.webp",
+  fr:{
+   title:"Montage vidéo : les étapes pour une vidéo qui attire",
+   excerpt:"De l'idée à la publication : préparer, filmer proprement avec un smartphone, monter avec rythme, soigner le son et les textes, puis exporter au bon format.",
+   cat:"Montage vidéo",
+   body:[
+    {
+     p:"Une vidéo qui attire l'attention ne doit rien au hasard : derrière quelques dizaines de secondes réussies, il y a une préparation, un tournage soigné et un montage réfléchi. La bonne nouvelle, c'est qu'un smartphone suffit pour commencer, à condition de respecter quelques étapes simples, dans le bon ordre."
+    },
+    {
+     h:"Préparer avant de filmer"
+    },
+    {
+     p:"Avant d'appuyer sur le bouton d'enregistrement, posez-vous trois questions : quel est le message, à qui s'adresse la vidéo, et que doit faire la personne après l'avoir vue ? Écrivez ensuite le déroulé en quelques lignes : l'accroche des premières secondes, le développement, puis la conclusion avec l'invitation à agir, par exemple écrire sur WhatsApp. Préparez aussi le lieu, les produits ou les personnes à montrer, et vérifiez que la batterie et l'espace de stockage de votre téléphone sont suffisants. Cette préparation évite les hésitations et les oublis pendant le tournage."
+    },
+    {
+     h:"Filmer proprement avec un smartphone"
+    },
+    {
+     p:"La qualité d'image dépend d'abord de la lumière : filmez de jour, face à la lumière, jamais avec une fenêtre éclatante derrière le sujet. Nettoyez l'objectif avec un tissu propre, tenez le téléphone à deux mains ou posez-le sur un support stable, et déplacez-vous lentement plutôt que de zoomer, ce qui dégrade l'image. Choisissez le format selon la destination : vertical pour les statuts WhatsApp et les vidéos courtes des réseaux sociaux, horizontal pour YouTube ou une présentation. Filmez chaque plan quelques secondes de plus que nécessaire, cela facilitera le montage, et pensez au son : éloignez-vous des bruits de circulation et rapprochez-vous de la personne qui parle."
+    },
+    {
+     h:"Monter : couper, ordonner, rythmer"
+    },
+    {
+     p:"Le montage consiste d'abord à sélectionner les meilleurs moments et à retirer tout ce qui est inutile : silences, hésitations, répétitions. Ordonnez ensuite les plans pour raconter quelque chose de clair, en commençant par le plan le plus fort pour accrocher dès le début. Le rythme compte énormément : des plans courts et variés maintiennent l'attention, tandis qu'un long plan fixe endort le spectateur. Regardez votre montage en entier, comme un spectateur qui découvre, et coupez encore tout passage où vous-même commencez à vous ennuyer."
+    },
+    {
+     li:[
+      "Écrivez le message, le public visé et le déroulé de la vidéo avant de filmer.",
+      "Filmez en pleine lumière, téléphone stable, objectif propre, dans le format adapté à la destination.",
+      "Sélectionnez les meilleurs plans et coupez silences, hésitations et répétitions.",
+      "Ajoutez titres et textes courts qui renforcent le message sans le répéter entièrement.",
+      "Vérifiez le son au casque, exportez, puis regardez la vidéo finale avant de publier."
+     ]
+    },
+    {
+     h:"Texte, son et musique : les finitions qui comptent"
+    },
+    {
+     p:"Beaucoup de personnes regardent les vidéos sans le son, notamment sur WhatsApp et les réseaux sociaux : des titres et des textes courts à l'écran aident à comprendre le message, à condition de rester lisibles, avec de grosses lettres contrastées. Côté son, une voix claire et régulière vaut mieux qu'une musique forte qui couvre les paroles. Si vous ajoutez de la musique, choisissez-la discrète et vérifiez que vous avez le droit de l'utiliser, surtout pour une vidéo commerciale. Enfin, soignez la fin : rappelez l'essentiel et dites clairement comment vous contacter."
+    },
+    {
+     h:"Exporter et publier au bon format"
+    },
+    {
+     p:"L'exportation transforme votre montage en fichier vidéo prêt à partager. Choisissez une qualité suffisante pour rester net sans produire un fichier trop lourd, car vos spectateurs n'ont pas toujours une connexion rapide ni beaucoup de données. Avant de publier, regardez la vidéo exportée en entier sur votre téléphone : image, son, textes, orthographe. Accompagnez la publication d'un texte court qui présente la vidéo et invite à réagir ou à vous écrire. Puis observez les réactions : les questions et commentaires de vos spectateurs sont vos meilleures idées pour la prochaine vidéo."
+    },
+    {
+     p:"Vous voulez apprendre le montage vidéo pas à pas, avec des exercices pratiques adaptés à votre téléphone et à vos projets ? Digi Academia vous forme à Niamey, en présentiel à Yantala ou en ligne. Écrivez-nous sur WhatsApp pour en discuter simplement. — Digi Academia"
+    }
+   ]
+  },
+  en:{
+   title:"Video editing: the steps for a video that attracts",
+   excerpt:"From idea to publication: prepare, film cleanly with a smartphone, edit with rhythm, take care of sound and text, then export in the right format.",
+   cat:"Video editing",
+   body:[
+    {
+     p:"A video that attracts attention owes nothing to chance: behind a few successful dozen seconds, there is preparation, careful filming and thoughtful editing. The good news is that a smartphone is enough to start, as long as you follow a few simple steps, in the right order."
+    },
+    {
+     h:"Prepare before filming"
+    },
+    {
+     p:"Before pressing the record button, ask yourself three questions: what is the message, who is the video for, and what should the person do after watching it? Then write the flow in a few lines: the hook of the first seconds, the development, then the conclusion with the invitation to act, for example to message on WhatsApp. Also prepare the place, the products or the people to show, and check that your phone's battery and storage space are sufficient. This preparation prevents hesitation and forgetting during filming."
+    },
+    {
+     h:"Film cleanly with a smartphone"
+    },
+    {
+     p:"Image quality depends first on light: film during the day, facing the light, never with a bright window behind the subject. Clean the lens with a clean cloth, hold the phone with both hands or place it on a stable support, and move slowly rather than zooming, which degrades the image. Choose the format according to the destination: vertical for WhatsApp statuses and short social media videos, horizontal for YouTube or a presentation. Film each shot a few seconds longer than needed, which will make editing easier, and think about sound: move away from traffic noise and closer to the person speaking."
+    },
+    {
+     h:"Edit: cut, order, pace"
+    },
+    {
+     p:"Editing first means selecting the best moments and removing everything unnecessary: silences, hesitations, repetitions. Then order the shots to tell something clear, starting with the strongest shot to hook viewers from the beginning. Rhythm matters enormously: short, varied shots hold attention, while a long fixed shot puts the viewer to sleep. Watch your edit in full, like a viewer discovering it, and cut again any passage where you yourself start to get bored."
+    },
+    {
+     li:[
+      "Write the message, the target audience and the flow of the video before filming.",
+      "Film in full light, phone stable, lens clean, in the format suited to the destination.",
+      "Select the best shots and cut silences, hesitations and repetitions.",
+      "Add titles and short texts that reinforce the message without repeating it entirely.",
+      "Check the sound with headphones, export, then watch the final video before publishing."
+     ]
+    },
+    {
+     h:"Text, sound and music: the finishing touches that matter"
+    },
+    {
+     p:"Many people watch videos without sound, especially on WhatsApp and social media: titles and short on-screen texts help understanding, as long as they stay readable, with large, contrasting letters. For sound, a clear, steady voice is better than loud music covering the words. If you add music, keep it discreet and check that you have the right to use it, especially for a commercial video. Finally, take care of the ending: recall the essentials and clearly say how to contact you."
+    },
+    {
+     h:"Export and publish in the right format"
+    },
+    {
+     p:"Exporting turns your edit into a video file ready to share. Choose a quality high enough to stay sharp without producing a file that is too heavy, because your viewers do not always have a fast connection or much data. Before publishing, watch the exported video in full on your phone: image, sound, texts, spelling. Accompany the post with a short text presenting the video and inviting people to react or message you. Then observe the reactions: your viewers' questions and comments are your best ideas for the next video."
+    },
+    {
+     p:"Would you like to learn video editing step by step, with practical exercises suited to your phone and your projects? Digi Academia trains you in Niamey, in person in Yantala or online. Message us on WhatsApp to talk about it simply. — Digi Academia"
+    }
+   ]
+  },
+  ha:{
+   title:"Gyaran bidiyo: matakan bidiyo mai jawo hankali",
+   excerpt:"Daga dabara zuwa wallafawa: ka shirya, ka ɗauki bidiyo da tsabta da wayar hannu, ka gyara cikin salo, ka kula da sauti da rubutu, sannan ka fitar da shi a siffar da ta dace.",
+   cat:"Gyaran bidiyo",
+   body:[
+    {
+     p:"Bidiyo mai jawo hankali ba sa'a ba ce: bayan ƴan daƙiƙu da suka yi nasara, akwai shiri, ɗaukar bidiyo cikin kulawa da gyara cikin tunani. Labari mai daɗi shi ne wayar hannu ta isa ka fara, muddin ka bi ƴan matakai masu sauƙi, a tsari mai kyau."
+    },
+    {
+     h:"Ka shirya kafin ka ɗauki bidiyo"
+    },
+    {
+     p:"Kafin ka danna maɓallin rikodi, ka tambayi kanka tambayoyi uku: menene saƙon, wa bidiyon yake nufi, kuma me mutum zai yi bayan ya kalla? Sannan ka rubuta tsarin a ƴan layuka: jan hankali na daƙiƙun farko, ci gaba, sannan ƙarshe tare da gayyatar ɗaukar mataki, misali rubutawa a WhatsApp. Ka kuma shirya wuri, kayayyaki ko mutanen da za a nuna, ka bincika batir da wurin ajiya na wayarka sun isa. Wannan shiri na hana jinkiri da mantuwa yayin ɗaukar bidiyo."
+    },
+    {
+     h:"Ka ɗauki bidiyo da tsabta da wayar hannu"
+    },
+    {
+     p:"Ingancin hoto ya dogara da farko da haske: ka ɗauki bidiyo da rana, kana fuskantar haske, kada ka sa taga mai haske a bayan abin da kake ɗauka. Ka tsaftace ruwan tabarau da zane mai tsabta, ka riƙe waya da hannaye biyu ko ka ɗora ta a kan abin tallafi mai ƙarfi, kuma ka motsa a hankali maimakon zuƙowa, wadda ke lalata hoto. Ka zaɓi siffa bisa inda za a kai: a tsaye don matsayoyin WhatsApp da gajerun bidiyoyin shafukan sada zumunta, a kwance don YouTube ko gabatarwa. Ka ɗauki kowane yanki ƴan daƙiƙu fiye da buƙata, hakan zai sauƙaƙa gyara, kuma ka yi tunanin sauti: ka nisanta daga hayaniyar ababen hawa ka kusanci mai magana."
+    },
+    {
+     h:"Gyara: yanke, tsara, ba da salo"
+    },
+    {
+     p:"Gyara na nufin da farko zaɓen lokuta mafi kyau da cire duk abin da ba a buƙata: shiru, jinkiri, maimaitawa. Sannan ka tsara yankuna don ba da labari bayyananne, kana farawa da yanki mafi ƙarfi don jan hankali tun daga farko. Salo yana da muhimmanci ƙwarai: gajerun yankuna masu bambanci suna riƙe hankali, yayin da dogon yanki a tsaye ke sa mai kallo barci. Ka kalli gyaranka gaba ɗaya, kamar mai kallo da ke gano shi, ka sake yanke duk wani wuri da kai kanka ka fara gajiya."
+    },
+    {
+     li:[
+      "Ka rubuta saƙo, mutanen da ake nufi da tsarin bidiyo kafin ɗaukar bidiyo.",
+      "Ka ɗauki bidiyo a haske cikakke, waya a tsaye, ruwan tabarau mai tsabta, a siffar da ta dace da inda za a kai.",
+      "Ka zaɓi yankuna mafi kyau ka yanke shiru, jinkiri da maimaitawa.",
+      "Ka ƙara take da gajerun rubutu da ke ƙarfafa saƙo ba tare da maimaita shi gaba ɗaya ba.",
+      "Ka bincika sauti da belun kunne, ka fitar, sannan ka kalli bidiyon ƙarshe kafin wallafawa."
+     ]
+    },
+    {
+     h:"Rubutu, sauti da kiɗa: ƙarshen da ke da muhimmanci"
+    },
+    {
+     p:"Mutane da yawa na kallon bidiyo ba tare da sauti ba, musamman a WhatsApp da shafukan sada zumunta: take da gajerun rubutu a allo na taimakawa fahimta, muddin sun kasance abin karantawa, da manyan haruffa masu bambanci. Game da sauti, murya bayyananne mai daidaito ta fi kiɗa mai ƙarfi da ke rufe kalmomi. Idan ka ƙara kiɗa, ka sa ta a hankali ka bincika kana da haƙƙin amfani da ita, musamman ga bidiyon kasuwanci. A ƙarshe, ka kula da ƙarshe: ka tuna muhimman abubuwa ka faɗa a sarari yadda za a tuntuɓe ka."
+    },
+    {
+     h:"Ka fitar ka wallafa a siffar da ta dace"
+    },
+    {
+     p:"Fitarwa na mai da gyaranka zuwa fayil ɗin bidiyo a shirye don rabawa. Ka zaɓi inganci da ya isa ya kasance bayyananne ba tare da samar da fayil mai nauyi ƙwarai ba, domin masu kallanka ba kullum suke da haɗi mai sauri ko data mai yawa ba. Kafin wallafawa, ka kalli bidiyon da aka fitar gaba ɗaya a wayarka: hoto, sauti, rubutu, haruffa. Ka haɗa wallafawar da gajeren rubutu da ke gabatar da bidiyo kuma ke gayyatar mutane su yi martani ko su rubuta maka. Sannan ka lura da martani: tambayoyi da sharhin masu kallanka su ne dabarunka mafi kyau don bidiyo na gaba."
+    },
+    {
+     p:"Kana son koyon gyaran bidiyo mataki-mataki, da atisaye na aikace da ya dace da wayarka da ayyukanka? Digi Academia na horar da kai a Yamai, a zahiri a Yantala ko ta intanet. Ka aiko mana saƙo a WhatsApp don mu tattauna a sauƙaƙe. — Digi Academia"
+    }
+   ]
+  }
+ }
 ];
 var LANGS=["fr","en","ha"];
 var PAGES=["accueil","formations","services","portfolio","apropos","temoignages","blog","faq","contact"];
@@ -553,6 +1297,10 @@ function commProducts(){
  COMM_IDS=DATA.products.filter(function(p){return p.cat==="affiches"&&keys.some(function(k){return p.name.indexOf(k)>=0;});});
  return COMM_IDS;
 }
+var FORM_IMGS=["assets/formation-informatique.webp","assets/formation-marketing-digital.webp","assets/formation-bureautique.webp","assets/formation-intelligence-artificielle.webp","assets/formation-montage-video.webp",null];
+var SVC_IMGS=["assets/service-sites-web.webp","assets/service-maintenance-informatique.webp","assets/service-installation-systeme.webp","assets/service-activation-windows-office.webp"];
+function pillarImgs(){return [byName("AJDS — bon début").img,byName("Digi Academia").img,DATA.videos[18].poster,"assets/formation-intelligence-artificielle.webp"];}
+function whyImgs(){return ["assets/fondateur.jpg","assets/formation-intelligence-artificielle.webp",byName("AJDS — bon début").img,prod("retouche")[3].img];}
 function svcImg(kind){
  if(kind==="ajds")return byName("AJDS — bon début").img;
  if(kind==="logo")return byName("Digi Academia").img;
@@ -580,15 +1328,16 @@ function ctaBlock(){
 }
 function svcCards(limit){
  var L=t(),list=limit?L.services.slice(0,limit):L.services;
- return '<div class="cards">'+list.map(function(s){
-  var im=svcImg(s.img);
-  return '<article class="scard reveal"><div class="im">'+(im?'<img loading="lazy" src="'+im+'" alt="'+esc(s.t)+' — Digi Academia">':s.icon)+'</div><div class="bd"><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><div class="sp"></div><a class="more" href="'+href("services")+'">'+esc(L.homeSvc.more)+' →</a></div></article>';
+ return '<div class="cards">'+list.map(function(s,idx){
+  var im=svcImg(s.img)||SVC_IMGS[idx-4]||SVC_IMGS[0];
+  return '<article class="scard reveal"><div class="im"><img loading="lazy" src="'+im+'" alt="'+esc(s.t)+' — Digi Academia"></div><div class="bd"><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p><div class="sp"></div><a class="more" href="'+href("services")+'">'+esc(L.homeSvc.more)+' →</a></div></article>';
  }).join("")+'</div>';
 }
 function formCards(){
  var L=t();
- return '<div class="cards">'+L.formations.map(function(f){
-  return '<article class="scard reveal"><div class="im">'+f.icon+'</div><div class="bd"><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><p><b>'+esc(L.formationsPage.online)+'</b><br>'+esc(L.formationsPage.cert)+'</p><div class="sp"></div><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(f.wa)+'">'+esc(L.formationsPage.enroll)+'</a></div></article>';
+ return '<div class="cards">'+L.formations.map(function(f,idx){
+  var im=FORM_IMGS[idx]||byName("AJDS — bon début").img;
+  return '<article class="scard reveal"><div class="im"><img loading="lazy" src="'+im+'" alt="'+esc(f.t)+' — Digi Academia"></div><div class="bd"><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><p><b>'+esc(L.formationsPage.online)+'</b><br>'+esc(L.formationsPage.cert)+'</p><div class="sp"></div><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(f.wa)+'">'+esc(L.formationsPage.enroll)+'</a></div></article>';
  }).join("")+'</div>';
 }
 function pageAccueil(){
@@ -607,8 +1356,10 @@ function pageAccueil(){
  +'<div class="hero-badge"><b>'+esc(L.hero.badgeT)+'</b><span>'+esc(L.hero.badgeS)+'</span></div></div>'
  +'</div></div>'
  +'<div class="marquee" aria-hidden="true"><div class="marquee-track">'+mq+'</div></div>'
+ +founderBlock()
+ +collectionsBlock()
  +'<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.pillars.eyebrow)+'</span><h2>'+L.pillars.title+'</h2><p>'+esc(L.pillars.sub)+'</p></div>'
- +'<div class="pillars">'+L.pillars.items.map(function(i){return '<article class="pillar reveal"><div class="ic">'+i[0]+'</div><h3>'+esc(i[1])+'</h3><p>'+esc(i[2])+'</p></article>';}).join("")+'</div></div></section>'
+ +'<div class="pillars">'+L.pillars.items.map(function(i,idx){return '<article class="pillar reveal"><div class="pim"><img loading="lazy" src="'+pillarImgs()[idx]+'" alt="'+esc(i[0])+' — Digi Academia"></div><div class="pbd"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div></article>';}).join("")+'</div></div></section>'
  +'<section class="alt"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.homeSvc.eyebrow)+'</span><h2>'+L.homeSvc.title+'</h2><p>'+esc(L.homeSvc.sub)+'</p></div>'
  +svcCards(4)+'<p class="center mt"><a class="btn btn-ghost" href="'+href("services")+'">'+esc(L.homeSvc.more)+'</a></p></div></section>'
  +'<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.homeWork.eyebrow)+'</span><h2>'+esc(L.homeWork.title)+'</h2><p>'+esc(L.homeWork.sub)+'</p></div>'
@@ -620,10 +1371,36 @@ function pageAccueil(){
  +'<div class="tgrid">'+TESTIMONIALS.slice(0,3).map(function(tm){return temCard(tm,false);}).join("")+'</div>'
  +'<p class="center mt"><a class="btn btn-ghost" href="'+href("temoignages")+'">'+esc(L.homeTem.more)+'</a></p></div></section>'
  +'<section class="alt"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.why.eyebrow)+'</span><h2>'+L.why.title+'</h2></div>'
- +'<div class="pillars">'+L.why.items.map(function(i){return '<article class="pillar reveal"><div class="ic">'+i[0]+'</div><h3>'+esc(i[1])+'</h3><p>'+esc(i[2])+'</p></article>';}).join("")+'</div>'
+ +'<div class="pillars">'+L.why.items.map(function(i,idx){return '<article class="pillar reveal"><div class="pim"><img loading="lazy" src="'+whyImgs()[idx]+'" alt="'+esc(i[0])+' — Digi Academia"></div><div class="pbd"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div></article>';}).join("")+'</div>'
  +'<div class="sec-head reveal" style="margin-top:70px"><span class="eyebrow">'+esc(L.process.eyebrow)+'</span><h2>'+L.process.title+'</h2></div>'
  +'<div class="steps">'+L.process.items.map(function(i){return '<article class="step reveal"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></article>';}).join("")+'</div></div></section>'
  +ctaBlock()+'</div>';
+}
+
+function founderBlock(){
+ var L=t(),F=L.founderHome;
+ return '<section class="founder-home"><div class="wrap fh-grid">'
+ +'<div class="fh-photo reveal"><div class="ring"><img src="assets/fondateur.jpg" alt="'+esc(F.alt)+'"></div>'
+ +'<div class="fh-name"><b>Mahamadou Salifou Zoulkifli</b><span>'+esc(F.role)+'</span></div></div>'
+ +'<div class="fh-txt reveal"><span class="eyebrow">'+esc(F.eyebrow)+'</span><h2>'+F.title+'</h2><p>'+esc(F.text)+'</p>'
+ +'<div class="fh-btns"><a class="btn btn-primary" href="'+href("apropos")+'">'+esc(F.btnAbout)+' →</a>'
+ +'<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(L.waHello)+'">'+esc(F.btnWa)+'</a></div></div>'
+ +'</div></section>';
+}
+function collectionsBlock(){
+ var L=t();
+ var cols=[["affiches",byName("AJDS — bon début").img],["logos",byName("GK Couture").img],["communication",commProducts()[0]?commProducts()[0].img:prod("affiches")[1].img],["videos",DATA.videos[18].poster],["retouche",prod("retouche")[1].img]];
+ return '<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.collections.eyebrow)+'</span><h2>'+L.collections.title+'</h2><p>'+esc(L.collections.sub)+'</p></div>'
+ +'<div class="collections">'+cols.map(function(c){return '<button type="button" class="col-card reveal" data-col="'+c[0]+'" aria-label="'+esc(L.portfolio.filters[c[0]])+'"><img loading="lazy" src="'+c[1]+'" alt="'+esc(L.portfolio.filters[c[0]])+' — Digi Academia"><span class="col-shade"><h3>'+esc(L.portfolio.filters[c[0]])+'</h3><span class="col-go">'+esc(L.collections.go)+' →</span></span></button>';}).join("")+'</div></div></section>';
+}
+function svcExamples(idx){
+ var L=t(),items=[];
+ if(idx===0)items=[byName("AJDS — bon début"),byName("Nexature Couture — tenue"),byName("Le Big Food")].map(function(p){return workCard(p,"affiches");});
+ else if(idx===1)items=[byName("GK Couture"),byName("Ikhlass Collection"),byName("Chocolait by Mina")].map(function(p){return workCard(p,"logos");});
+ else if(idx===2)items=[0,18,6].map(function(i){return videoCard(DATA.videos[i],i);});
+ else if(idx===3)items=[2,4,17].map(function(i){return videoCard(DATA.videos[i],i);});
+ if(!items.length)return "";
+ return '<span class="ex-label">'+esc(L.servicesPage.examples)+'</span><div class="examples">'+items.join("")+'</div>';
 }
 function pageHead(eyebrow,title,sub){
  return '<div class="page-hero"><div class="wrap"><span class="eyebrow">'+esc(eyebrow)+'</span><h1>'+title+'</h1><p>'+esc(sub)+'</p></div></div>';
@@ -631,9 +1408,9 @@ function pageHead(eyebrow,title,sub){
 function pageServices(){
  var L=t();
  return '<div class="page">'+pageHead(L.servicesPage.eyebrow,L.servicesPage.title,L.servicesPage.sub)
- +'<section style="padding-top:30px"><div class="wrap">'+L.services.map(function(s){
-   var im=svcImg(s.img);
-   return '<article class="svc reveal"><div class="im">'+(im?'<img loading="lazy" src="'+im+'" alt="'+esc(L.servicesPage.example)+' : '+esc(s.t)+'">':s.icon)+'</div><div><h2>'+esc(s.t)+'</h2><p>'+esc(s.d)+'</p><h3 style="color:var(--royal);margin-bottom:12px">'+esc(L.servicesPage.benefits)+'</h3><ul>'+s.b.map(function(b){return "<li>"+esc(b)+"</li>";}).join("")+'</ul><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(s.wa)+'">'+esc(L.servicesPage.ask)+'</a></div></article>';
+ +'<section style="padding-top:30px"><div class="wrap">'+L.services.map(function(s,idx){
+   var im=svcImg(s.img)||SVC_IMGS[idx-4]||SVC_IMGS[0];
+   return '<article class="svc reveal"><div class="svc-media"><div class="im"><img loading="lazy" src="'+im+'" alt="'+esc(L.servicesPage.example)+' : '+esc(s.t)+'"></div>'+svcExamples(idx)+'</div><div><h2>'+esc(s.t)+'</h2><p>'+esc(s.d)+'</p><h3 style="color:var(--royal);margin-bottom:12px">'+esc(L.servicesPage.benefits)+'</h3><ul>'+s.b.map(function(b){return "<li>"+esc(b)+"</li>";}).join("")+'</ul><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(s.wa)+'">'+esc(L.servicesPage.ask)+'</a></div></article>';
  }).join("")+'</div></section>'+ctaBlock()+'</div>';
 }
 function pageFormations(){
@@ -675,8 +1452,8 @@ function pageApropos(){
  +'<div class="photo reveal"><img src="assets/fondateur.jpg" alt="'+esc(L.apropos.founderAlt)+'"><b>Mahamadou Salifou Zoulkifli</b><span>'+esc(L.apropos.founderRole)+'</span></div>'
  +'<div class="reveal"><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p1)+'</p><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p2)+'</p><p style="color:#2A3550">'+esc(L.apropos.p3)+'</p></div></div>'
  +'<div class="sec-head reveal" style="margin-top:76px"><span class="eyebrow">'+esc(L.sigTitle)+'</span><h2>'+esc(L.apropos.valuesTitle)+'</h2></div>'
- +'<div class="pillars">'+L.apropos.values.map(function(v){return '<article class="pillar reveal"><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p></article>';}).join("")+'</div>'
- +'<div class="pillars" style="margin-top:26px">'+L.pillars.items.map(function(i){return '<article class="pillar reveal"><div class="ic">'+i[0]+'</div><h3>'+esc(i[1])+'</h3><p>'+esc(i[2])+'</p></article>';}).join("")+'</div>'
+ +'<div class="pillars">'+L.apropos.values.map(function(v){return '<article class="pillar reveal"><div class="pbd"><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p></div></article>';}).join("")+'</div>'
+ +'<div class="pillars" style="margin-top:26px">'+L.pillars.items.map(function(i,idx){return '<article class="pillar reveal"><div class="pim"><img loading="lazy" src="'+pillarImgs()[idx]+'" alt="'+esc(i[0])+' — Digi Academia"></div><div class="pbd"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div></article>';}).join("")+'</div>'
  +'</div></section>'+ctaBlock()+'</div>';
 }
 function pageBlog(){
@@ -686,13 +1463,13 @@ function pageBlog(){
   if(a){var c=a[lang];
    return '<div class="page">'+pageHead(L.blog.eyebrow,esc(c.title),c.excerpt)
    +'<section style="padding-top:36px"><div class="wrap"><article class="article"><p class="lead">'+esc(c.excerpt)+'</p>'
-   +c.body.map(function(b){return b.h?"<h2>"+esc(b.h)+"</h2>":"<p>"+esc(b.p)+"</p>";}).join("")
+   +'<p class="byline">'+esc(L.blog.by)+'</p>'+c.body.map(function(b){if(b.h)return "<h2>"+esc(b.h)+"</h2>";if(b.li)return "<ul>"+b.li.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";return "<p>"+esc(b.p)+"</p>";}).join("")
    +'<p class="mt"><a class="btn btn-ghost" href="'+href("blog")+'">← '+esc(L.blog.back)+'</a></p></article></div></section>'+ctaBlock()+'</div>';
   }
  }
  return '<div class="page">'+pageHead(L.blog.eyebrow,L.blog.title,L.blog.sub)
  +'<section style="padding-top:40px"><div class="wrap"><div class="cards">'
- +ARTICLES.map(function(a){var c=a[lang];return '<article class="scard reveal"><div class="im">✍️</div><div class="bd"><small style="color:var(--royal);font-weight:700;letter-spacing:.11em;text-transform:uppercase">'+esc(c.cat)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.excerpt)+'</p><div class="sp"></div><a class="more" href="#/'+lang+'/blog/'+a.slug+'">'+esc(L.blog.read)+' →</a></div></article>';}).join("")
+ +ARTICLES.map(function(a){var c=a[lang];return '<article class="scard reveal"><div class="im"><img loading="lazy" src="'+(a.img||'assets/formation-intelligence-artificielle.webp')+'" alt="'+esc(c.title)+' — Digi Academia"></div><div class="bd"><small style="color:var(--royal);font-weight:700;letter-spacing:.11em;text-transform:uppercase">'+esc(c.cat)+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.excerpt)+'</p><div class="sp"></div><a class="more" href="#/'+lang+'/blog/'+a.slug+'">'+esc(L.blog.read)+' →</a></div></article>';}).join("")
  +'</div></div></section>'+ctaBlock()+'</div>';
 }
 function pageFaq(){
@@ -745,7 +1522,8 @@ function render(){
  document.getElementById("app").innerHTML=RENDER[curPage]();
  bindPage();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.08});
- document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+ document.querySelectorAll(".reveal").forEach(function(el,i){el.style.setProperty("--d",i%4);io.observe(el);});
+ aiRefresh();
 }
 function openModal(html){
  var m=document.getElementById("modal");
@@ -759,6 +1537,9 @@ function closeModal(){
  m.classList.remove("on");document.getElementById("modalBox").innerHTML="";
 }
 function bindPage(){
+ document.querySelectorAll("[data-col]").forEach(function(b){
+  b.addEventListener("click",function(){curFilter=b.dataset.col;location.hash="#/"+lang+"/portfolio";if(curPage==="portfolio")render();});
+ });
  document.querySelectorAll("[data-filter]").forEach(function(b){
   b.addEventListener("click",function(){curFilter=b.dataset.filter;render();});
  });
@@ -827,6 +1608,49 @@ document.getElementById("burger").addEventListener("click",function(){
 });
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+/* Tête IA qui suit le curseur / doigt et parle en bulle */
+var aiEl=document.getElementById("aiHead"),aiBubble=document.getElementById("aiBubble");
+var aiX=innerWidth-150,aiY=innerHeight-220,aiTX=aiX,aiTY=aiY,aiMsg=0,aiTimer=null;
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function aiRefresh(){
+ var L=t();
+ document.getElementById("aiClose").setAttribute("aria-label",L.ai.close);
+ aiBubble.textContent=L.ai.msgs[aiMsg%L.ai.msgs.length];
+}
+function aiTalk(){
+ if(sessionStorage.getItem("da-ai-off"))return;
+ aiRefresh();aiEl.classList.add("talk");
+ clearTimeout(aiTimer);
+ aiTimer=setTimeout(function(){aiEl.classList.remove("talk");aiMsg++;},5200);
+}
+function aiPlace(){
+ var w=aiEl.offsetWidth||74;
+ aiX=Math.max(8,Math.min(innerWidth-w-8,aiX));
+ aiY=Math.max(92,Math.min(innerHeight-110,aiY));
+ aiEl.style.transform="translate("+aiX+"px,"+aiY+"px)";
+}
+if(sessionStorage.getItem("da-ai-off"))aiEl.style.display="none";
+aiPlace();aiRefresh();
+setTimeout(aiTalk,1600);
+setInterval(function(){if(!aiEl.classList.contains("talk"))aiTalk();},14000);
+document.getElementById("aiClose").addEventListener("click",function(e){
+ e.stopPropagation();aiEl.style.display="none";sessionStorage.setItem("da-ai-off","1");
+});
+function aiGo(){window.open(waLink(t().waHello),"_blank");}
+document.getElementById("aiFace").addEventListener("click",aiGo);
+document.getElementById("aiFace").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();aiGo();}});
+if(matchMedia("(pointer:fine)").matches&&!reduced){
+ addEventListener("pointermove",function(e){aiTX=e.clientX+34;aiTY=e.clientY+30;});
+ (function loop(){
+  aiX+=(aiTX-aiX)*.055;aiY+=(aiTY-aiY)*.055;aiPlace();
+  var art=document.querySelector(".hero-art");
+  if(art){var r=art.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)art.style.transform="translateY("+((r.top-innerHeight/2)*-.03)+"px)";}
+  requestAnimationFrame(loop);
+ })();
+}else{
+ aiX=14;aiY=innerHeight-170;aiPlace();
+ addEventListener("resize",function(){aiY=innerHeight-170;aiPlace();});
+}
 window.addEventListener("hashchange",route);
 route();
 </script>
