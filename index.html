@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="assets/42a9ae40a8b07cb9.png">
-<title>Digi Academia — Affiches, retouche photo &amp; logos</title>
-<meta name="description" content="Digi Academia : 83 créations réelles en trois pages dédiées — 37 affiches, 31 retouches photo, 15 logos, dès 2 000 FCFA. Apprendre, innover, réussir.">
+<title>Digi Academia — Affiches, retouche photo, logos &amp; vidéos publicitaires</title>
+<meta name="description" content="Digi Academia : 83 créations réelles et 19 vidéos publicitaires, chaque collection sur sa page — 37 affiches, 31 retouches photo, 15 logos, dès 2 000 FCFA. Apprendre, innover, réussir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -514,11 +514,51 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){footer{padding-bottom:150px}.footer-grid{grid-template-columns:1fr;gap:30px}}
 .load-more{display:flex;justify-content:center;margin-top:44px}.gal-count{font-weight:800;color:var(--muted);margin-top:18px}
+
+/* ---------- page vidéos publicitaires ---------- */
+.collections{grid-template-columns:repeat(4,1fr)}
+.collection .col-play{position:absolute;top:18px;right:18px;z-index:2;width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 14px 32px rgba(255,106,0,.45);transition:transform .35s var(--ease)}
+.collection:hover .col-play{transform:scale(1.12)}
+.collection .col-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.video-grid{columns:3;column-gap:24px;margin-top:42px}
+.video-card{min-width:0;break-inside:avoid;margin-bottom:38px}
+.video-frame{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy),var(--blue));box-shadow:0 22px 48px rgba(10,27,77,.16);isolation:isolate}
+.video-frame .v-poster-bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(26px) brightness(.72);transform:scale(1.08)}
+.video-frame .v-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .45s ease}
+.video-card.is-vertical .video-frame{aspect-ratio:9/16;max-width:320px;margin-inline:auto}
+.video-card.is-vertical .v-poster{object-fit:cover}
+.video-card.is-vertical .v-poster-bg{display:none}
+.video-card:hover .v-poster{transform:scale(1.05)}
+.video-card.is-vertical:hover .v-poster{transform:scale(1.04)}
+.video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#061640;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.video-card.is-playing .v-poster,.video-card.is-playing .v-poster-bg{opacity:0}
+.video-card.is-playing video{opacity:1;pointer-events:auto}
+.v-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:74px;height:74px;min-height:74px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--accent-deep),var(--accent) 65%,#ff8a2a);color:#fff;display:grid;place-items:center;box-shadow:0 18px 42px rgba(255,106,0,.5),0 0 0 0 rgba(255,106,0,.45);animation:playPulse 2.6s ease-out infinite;transition:transform .3s var(--ease)}
+.v-play:hover{transform:translate(-50%,-50%) scale(1.1)}
+.v-play svg{width:28px;height:28px;fill:#fff;margin-left:4px}
+@keyframes playPulse{70%{box-shadow:0 18px 42px rgba(255,106,0,.5),0 0 0 20px rgba(255,106,0,0)}100%{box-shadow:0 18px 42px rgba(255,106,0,.5),0 0 0 0 rgba(255,106,0,0)}}
+.video-card.is-playing .v-play,.video-card.is-playing .v-duration,.video-card.is-playing .v-format{display:none}
+.v-duration{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(6,22,64,.86);color:#fff;border-radius:999px;padding:6px 13px;font-family:var(--display);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+.v-format{position:absolute;left:14px;top:14px;z-index:3;background:rgba(255,255,255,.94);color:var(--navy);border-radius:999px;padding:6px 13px;font-family:var(--display);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.v-error{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;background:rgba(255,255,255,.96);color:var(--navy);border-radius:14px;padding:12px 16px;font-weight:700;font-size:.88rem;line-height:1.45;display:none}
+.video-card.has-error .v-error{display:block}
+.v-body{padding:18px 4px 0}
+.v-body small{font-family:var(--display);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:.62rem;color:var(--blue)}
+.v-body h3{font-family:var(--serif);font-weight:700;font-size:1.32rem;line-height:1.22;margin:8px 0 8px;color:var(--navy)}
+.v-body p{margin:0;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.55}
+.v-order{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--accent-deep);font-weight:900;font-size:.92rem;text-decoration:none}
+.v-order:hover{text-decoration:underline;text-underline-offset:4px}
+.page-cover .cover-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent-deep),var(--accent) 65%,#ff8a2a);display:grid;place-items:center;box-shadow:0 22px 50px rgba(255,106,0,.5)}
+.page-cover .cover-play svg{width:34px;height:34px;fill:#fff;margin-left:5px}
+.video-cta{margin-top:84px}
+@media(max-width:1080px){.collections{grid-template-columns:repeat(2,1fr)}.video-grid{columns:2}}
+@media(max-width:620px){.video-grid{columns:1}.video-card{margin-bottom:34px}.v-play{width:66px;height:66px;min-height:66px}}
+
 </style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
-<div class="topbar">Apprendre · Innover · <b>Réussir</b> — affiches, retouche photo &amp; logos</div>
+<div class="topbar">Apprendre · Innover · <b>Réussir</b> — affiches, retouche photo, logos &amp; vidéos publicitaires</div>
 
 <header id="siteHeader">
   <div class="wrap nav">
@@ -538,7 +578,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
       <a href="#/affiches" data-nav="affiches" data-ai-msg="La page Affiches : les 37 créations, rien que pour vous !">Affiches</a>
       <a href="#/retouche" data-nav="retouche" data-ai-msg="La page Retouche photo, avec l'avant-après !">Retouche</a>
       <a href="#/logos" data-nav="logos" data-ai-msg="La page Logos ! GK Couture, Ikhlass, Chocolait by Mina…">Logos</a>
-      <a href="#/videos" data-nav="videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt, promis !">Vidéos<span class="soon-badge">Bientôt</span></a>
+      <a href="#/videos" data-nav="videos" data-ai-msg="La page Vidéos publicitaires : 19 vraies vidéos à regarder !">Vidéos</a>
       <a href="#/formations" data-nav="formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
       <a class="btn btn-action magnetic" href="#commander" data-ai-msg="Oui ! C'est le bouton orange, celui qui attire l'œil !">Commander</a>
     </nav>
@@ -551,9 +591,9 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
   <section class="hero" id="hero" data-ai-section="Bonjour ! Bougez votre curseur, je vous suis partout. Cliquez, je vous encourage !">
     <div class="hero-copy">
       <span class="hero-ghost" aria-hidden="true">DIGI</span>
-      <span class="badge"><i></i> 83 créations réelles · Affiches · Retouche · Logos</span>
+      <span class="badge"><i></i> 83 créations + 19 vidéos · Affiches · Retouche · Logos · Vidéos</span>
       <h1 id="heroTitle" data-page-title tabindex="-1">Des <span id="rotWord">affiches</span><br>qui <em>vendent</em><br>pour vous.</h1>
-      <p class="sub"><b>Digi Academia</b> présente ses vraies créations, triées en trois collections : <b>37 affiches</b>, <b>31 retouches photo</b> et <b>15 logos</b>. Cliquez une collection pour ouvrir sa page avec toutes ses créations, voyez chacune en grand, puis commandez la vôtre — affiches <b>dès 2 000 FCFA</b>.</p>
+      <p class="sub"><b>Digi Academia</b> présente ses vraies réalisations, triées en quatre collections : <b>37 affiches</b>, <b>31 retouches photo</b>, <b>15 logos</b> et <b>19 vidéos publicitaires</b>. Cliquez une collection pour ouvrir sa page, voyez chaque création en grand, regardez les vidéos, puis commandez la vôtre — affiches <b>dès 2 000 FCFA</b>.</p>
       <div class="hero-cta">
         <a class="btn btn-action magnetic" href="#collections" data-ai-msg="Oui ! Choisissez une collection, je vous ouvre sa page !">Voir les collections <span class="arr">→</span></a>
         <a class="btn btn-ghost magnetic" href="#commander" data-ai-msg="Commander dès 2 000 FCFA, très bon choix !">Commander dès 2 000 FCFA</a>
@@ -562,6 +602,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
         <div><b>37 affiches</b><span>commerces &amp; événements</span></div>
         <div><b>31 retouches</b><span>portraits transformés</span></div>
         <div><b>15 logos</b><span>marques &amp; boutiques</span></div>
+        <div><b>19 vidéos</b><span>publicitaires, à regarder</span></div>
         <div><b>dès 2 000 FCFA</b><span>vos affiches, flyers, logos</span></div>
       </div>
     </div>
@@ -576,6 +617,9 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
         </div>
         <div class="slide" data-title="Logos de marques" data-desc="GK Couture, Ikhlass Collection, Chocolait by Mina, Dogaro… 15 logos créés.">
           <img src="assets/cfee43c15e69d9d0.webp" alt="Logo réel GK Couture, monogramme doré sur velours vert">
+        </div>
+        <div class="slide" data-title="Vidéos publicitaires" data-desc="19 vraies vidéos : marques, sport, santé, foire… cliquez la collection pour les regarder.">
+          <img src="videos/marche-227-marche-en-ligne.webp" onerror="this.onerror=null;this.src='videos/marche-227-marche-en-ligne.webp'" alt="Affiche de la vidéo publicitaire MARCHÉ +227, votre marché en ligne">
         </div>
         <div class="slide" data-title="Commander dès 2 000 FCFA" data-desc="Vos affiches, flyers, logos et cartes de visite. WhatsApp +227 85 06 70 62.">
           <img src="assets/f85f56cf6ef5ade2.webp" alt="Affiche réelle Commander vos affiches dès 2 000 FCFA, WhatsApp +227 85 06 70 62">
@@ -607,9 +651,9 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
       <div class="sec-head reveal">
         <div>
           <span class="eyebrow">Les collections</span>
-          <h2>Trois collections,<br>83 <em>créations réelles</em></h2>
+          <h2>Quatre collections,<br>83 créations + 19 <em>vidéos réelles</em></h2>
         </div>
-        <p class="lead">Chaque image ci-dessous est une vraie création Digi Academia, triée à sa place. Cliquez une collection : sa page s'ouvre avec toutes ses créations.</p>
+        <p class="lead">Chaque image ci-dessous est une vraie réalisation Digi Academia, triée à sa place. Cliquez une collection : sa page s'ouvre avec toutes ses créations — et les 19 vidéos se regardent sur leur page.</p>
       </div>
       <div class="collections">
         <a class="collection reveal" href="#/affiches" data-ai-msg="Ouvrons la page Affiches : les 37 créations vous attendent !">
@@ -624,6 +668,11 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
           <img src="assets/20cdb0500889b277.webp" alt="Logo réel Ikhlass Collection, doré sur fond noir" loading="lazy">
           <div class="col-body"><small>15 créations</small><h3>Logos</h3><p>Identités de marques, boutiques et packaging.</p><span class="col-go">Ouvrir la page →</span></div>
         </a>
+        <a class="collection reveal" href="#/videos" data-ai-msg="Ouvrons la page Vidéos : 19 vidéos publicitaires à regarder !">
+          <img src="videos/ayah-lait-de-souchet.webp" onerror="this.onerror=null;this.src='videos/ayah-lait-de-souchet.webp'" alt="Affiche de la vidéo publicitaire AYAH, le lait de souchet du Niger" loading="lazy">
+          <span class="col-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <div class="col-body"><small>19 vidéos</small><h3>Vidéos publicitaires</h3><p>Marques, sport, santé, événements : à regarder en un clic.</p><span class="col-go">Regarder les vidéos →</span></div>
+        </a>
       </div>
     </div>
   </section>
@@ -637,16 +686,16 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
           <span class="eyebrow">Commander</span>
           <h2>Simple comme<br>un <em>message WhatsApp</em></h2>
         </div>
-        <p class="lead">Affiches, flyers, logos et cartes de visite dès <b>2 000 FCFA</b>. Pour la retouche photo, le tarif se définit ensemble selon votre projet.</p>
+        <p class="lead">Affiches, flyers, logos et cartes de visite dès <b>2 000 FCFA</b>. Pour la retouche photo et les vidéos publicitaires, le tarif se définit ensemble selon votre projet.</p>
       </div>
       <div class="steps three">
-        <article class="step reveal"><span class="mark">D'abord</span><h3>Choisissez une collection</h3><p>Affiches, retouche photo ou logos : chaque page présente toutes les créations, cliquez celle qui vous plaît pour ouvrir sa fiche.</p></article>
+        <article class="step reveal"><span class="mark">D'abord</span><h3>Choisissez une collection</h3><p>Affiches, retouche photo, logos ou vidéos publicitaires : chaque page présente toutes les réalisations, cliquez celle qui vous plaît.</p></article>
         <article class="step reveal"><span class="mark">Ensuite</span><h3>Préparez votre commande</h3><p>Le bouton orange de la fiche prépare votre message, prêt à envoyer sur WhatsApp au +227 85 06 70 62.</p></article>
-        <article class="step reveal"><span class="mark">Enfin</span><h3>Recevez votre création</h3><p>Digi Academia réalise votre visuel aux couleurs de votre marque, prêt pour Facebook, Instagram, TikTok et WhatsApp.</p></article>
+        <article class="step reveal"><span class="mark">Enfin</span><h3>Recevez votre création</h3><p>Digi Academia réalise votre visuel ou votre vidéo aux couleurs de votre marque, prêt pour Facebook, Instagram, TikTok et WhatsApp.</p></article>
       </div>
       <div class="soon-strip reveal">
-        <p><b>Bientôt chez Digi Academia :</b> les vidéos publicitaires et les formations auront chacune leur page, comme les collections. En attendant, écrivez sur WhatsApp pour en parler.</p>
-        <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+        <p><b>Nouveau chez Digi Academia :</b> les 19 vidéos publicitaires ont leur page, à regarder en un clic. Les formations auront bientôt la leur aussi.</p>
+        <a class="soon-link" href="#/videos" data-ai-msg="Les 19 vidéos publicitaires sont là, cliquez pour les regarder !">Vidéos publicitaires · 19</a>
         <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
       </div>
     </div>
@@ -657,7 +706,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
     <div class="final reveal">
       <div class="logo-plate"><img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia"></div>
       <h2>Prêt à faire <em>briller</em> votre marque ?</h2>
-      <p>Choisissez une collection, ouvrez la fiche d'une création et préparez votre commande, ou écrivez directement sur WhatsApp au +227 85 06 70 62. Affiches, flyers, logos et cartes de visite dès 2 000 FCFA.</p>
+      <p>Choisissez une collection, ouvrez la fiche d'une création ou regardez les vidéos, puis préparez votre commande — ou écrivez directement sur WhatsApp au +227 85 06 70 62. Affiches, flyers, logos et cartes de visite dès 2 000 FCFA ; tarif vidéo à définir selon votre projet.</p>
       <div class="cta-row">
         <a class="btn btn-action magnetic" href="#collections" data-ai-msg="Allez, on choisit une collection ! Je saute de joie !">Choisir une collection <span class="arr">→</span></a>
         <a class="btn btn-ghost magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">WhatsApp +227 85 06 70 62</a>
@@ -718,7 +767,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
           </a>
         </div>
         <div class="soon-links">
-          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/videos" data-ai-msg="Direction la page Vidéos publicitaires : 19 vidéos à regarder !">Vidéos publicitaires · 19</a>
           <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
           <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
         </div>
@@ -806,7 +855,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
           </a>
         </div>
         <div class="soon-links">
-          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/videos" data-ai-msg="Direction la page Vidéos publicitaires : 19 vidéos à regarder !">Vidéos publicitaires · 19</a>
           <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
           <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
         </div>
@@ -867,7 +916,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
           </a>
         </div>
         <div class="soon-links">
-          <a class="soon-link" href="#/videos" data-ai-msg="Les vidéos publicitaires arrivent bientôt !">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/videos" data-ai-msg="Direction la page Vidéos publicitaires : 19 vidéos à regarder !">Vidéos publicitaires · 19</a>
           <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
           <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
         </div>
@@ -877,28 +926,372 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
  </div>
 
  <div class="page" data-page="videos" id="page-videos" hidden>
-  <section class="soon-page" data-ai-section="Les vidéos publicitaires arrivent bientôt sur cette page !">
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="Fil d'Ariane" style="justify-content:center">
-        <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
-        <span class="sep" aria-hidden="true">›</span>
-        <span aria-current="page">Vidéos publicitaires</span>
-      </nav>
-      <div class="soon-panel">
-        <img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia">
-        <div><span class="soon-badge" style="font-size:.66rem;padding:5px 14px">Bientôt</span></div>
-        <h2 data-page-title tabindex="-1">Les <em>vidéos publicitaires</em> arrivent</h2>
-        <p class="lead">Cette page est prête : les vidéos publicitaires de Digi Academia y seront présentées dès leur arrivée, comme les affiches, les retouches et les logos. En attendant, écrivez sur WhatsApp au +227 85 06 70 62 pour en parler.</p>
-        <div class="cta-row">
-          <a class="btn btn-action magnetic" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">En parler sur WhatsApp</a>
+  <section class="page-hero" id="videos-hero" data-ai-section="La page Vidéos publicitaires ! Cliquez un bouton orange, la vidéo démarre.">
+    <div class="wrap page-hero-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="#/accueil" data-ai-msg="Retour à l'accueil !">Accueil</a>
+          <span class="sep" aria-hidden="true">›</span>
+          <span aria-current="page">Vidéos publicitaires</span>
+        </nav>
+        <span class="eyebrow">Collection · 19 vidéos</span>
+        <h2 data-page-title tabindex="-1">Toutes les <em>vidéos publicitaires</em></h2>
+        <p class="lead">Marques, parfums, couture, sport, santé, foire, marché en ligne : les 19 vidéos publicitaires réelles de Digi Academia sont ici. Cliquez le bouton orange d'une vidéo pour la regarder, puis commandez la vôtre.</p>
+        <div class="page-chips">
+          <span class="chip"><i></i>19 vidéos réelles</span>
+          <span class="chip price">Tarif vidéo à définir selon votre projet</span>
+          <span class="chip">WhatsApp +227 85 06 70 62</span>
+        </div>
+        <div class="back-row">
           <a class="btn btn-ghost" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+          <a class="btn btn-action magnetic" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Oui ! Commandez votre vidéo publicitaire sur WhatsApp !">Commander une vidéo sur WhatsApp</a>
         </div>
       </div>
-      <div class="soon-links" style="justify-content:center;margin-top:34px">
-        <a class="soon-link" href="#/affiches" data-ai-msg="Direction la page Affiches !">Affiches · 37</a>
-        <a class="soon-link" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">Retouche photo · 31</a>
-        <a class="soon-link" href="#/logos" data-ai-msg="Direction la page Logos !">Logos · 15</a>
+      <div class="page-cover">
+        <img src="videos/marche-227-marche-en-ligne.webp" onerror="this.onerror=null;this.src='videos/marche-227-marche-en-ligne.webp'" alt="Affiche de la vidéo publicitaire MARCHÉ +227, votre marché en ligne">
+        <span class="cover-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        <span class="cover-count">19 vidéos à regarder</span>
       </div>
+    </div>
+  </section>
+  <section class="section gallery-section" id="videos-grille" aria-label="Toutes les vidéos publicitaires">
+    <div class="wrap">
+      <div class="shop-note">
+        <span aria-hidden="true">✦</span>
+        <span><b>Vidéos réelles.</b> Touchez le bouton orange : la lecture démarre seulement à votre clic, une vidéo à la fois. Pour commander la vôtre, le tarif est à définir ensemble selon votre projet — WhatsApp <b>+227 85 06 70 62</b>.</span>
+      </div>
+      <p class="gal-count">19 vidéos affichées — cliquez le bouton orange d'une affiche pour regarder la vidéo.</p>
+      <div class="video-grid">
+        <article class="video-card reveal" data-ai-msg="AJDS — Chaque goutte compte ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/ajds-chaque-goutte-compte.webp" onerror="this.onerror=null;this.src='videos/ajds-chaque-goutte-compte.webp'" alt="Affiche de la vidéo : AJDS — Chaque goutte compte" loading="lazy">
+            <video preload="none" playsinline poster="videos/ajds-chaque-goutte-compte.webp" data-src="videos/ajds-chaque-goutte-compte.mp4" aria-label="Vidéo publicitaire : AJDS — Chaque goutte compte"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : AJDS — Chaque goutte compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:08</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>AJDS — Chaque goutte compte</h3>
+            <p>Durée 1 min 08 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20AJDS%20%E2%80%94%20Chaque%20goutte%20compte%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="AJDS — Présentation et objectifs ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/ajds-presentation-objectifs.webp" onerror="this.onerror=null;this.src='videos/ajds-presentation-objectifs.webp'" alt="Affiche de la vidéo : AJDS — Présentation et objectifs" loading="lazy">
+            <video preload="none" playsinline poster="videos/ajds-presentation-objectifs.webp" data-src="videos/ajds-presentation-objectifs.mp4" aria-label="Vidéo publicitaire : AJDS — Présentation et objectifs"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : AJDS — Présentation et objectifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:30</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>AJDS — Présentation et objectifs</h3>
+            <p>Durée 1 min 30 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20AJDS%20%E2%80%94%20Pr%C3%A9sentation%20et%20objectifs%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card is-vertical reveal" data-ai-msg="Le grand rendez-vous basket — Blue Zone, Niamey ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+          <img class="v-poster-bg" src="videos/grand-rendez-vous-basket-blue-zone-niamey.webp" onerror="this.onerror=null;this.src='videos/grand-rendez-vous-basket-blue-zone-niamey.webp'" alt="" aria-hidden="true" loading="lazy">
+            <img class="v-poster" src="videos/grand-rendez-vous-basket-blue-zone-niamey.webp" onerror="this.onerror=null;this.src='videos/grand-rendez-vous-basket-blue-zone-niamey.webp'" alt="Affiche de la vidéo : Le grand rendez-vous basket — Blue Zone, Niamey" loading="lazy">
+            <video preload="none" playsinline poster="videos/grand-rendez-vous-basket-blue-zone-niamey.webp" data-src="videos/grand-rendez-vous-basket-blue-zone-niamey.mp4" aria-label="Vidéo publicitaire : Le grand rendez-vous basket — Blue Zone, Niamey"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Le grand rendez-vous basket — Blue Zone, Niamey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <span class="v-format">Vertical</span>
+            <span class="v-duration">0:50</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Le grand rendez-vous basket — Blue Zone, Niamey</h3>
+            <p>Durée 50 secondes · Format vertical</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Le%20grand%20rendez-vous%20basket%20%E2%80%94%20Blue%20Zone%2C%20Niamey%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS) ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/don-de-sang-ihesp-ajds-cnts.webp" onerror="this.onerror=null;this.src='videos/don-de-sang-ihesp-ajds-cnts.webp'" alt="Affiche de la vidéo : Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)" loading="lazy">
+            <video preload="none" playsinline poster="videos/don-de-sang-ihesp-ajds-cnts.webp" data-src="videos/don-de-sang-ihesp-ajds-cnts.mp4" aria-label="Vidéo publicitaire : Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:30</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)</h3>
+            <p>Durée 1 min 30 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Don%20de%20sang%20%E2%80%94%20Un%20geste%20simple%20peut%20sauver%20une%20vie%20%28I.H.E.S.P%2C%20AJDS%2C%20CNTS%29%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="HM Event — La Grande Foire ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/hm-event-grande-foire.webp" onerror="this.onerror=null;this.src='videos/hm-event-grande-foire.webp'" alt="Affiche de la vidéo : HM Event — La Grande Foire" loading="lazy">
+            <video preload="none" playsinline poster="videos/hm-event-grande-foire.webp" data-src="videos/hm-event-grande-foire.mp4" aria-label="Vidéo publicitaire : HM Event — La Grande Foire"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : HM Event — La Grande Foire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:56</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>HM Event — La Grande Foire</h3>
+            <p>Durée 56 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20HM%20Event%20%E2%80%94%20La%20Grande%20Foire%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Complexe Farwey — Henné, tisanes et infusions ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/complexe-farwey-henne-tisanes.webp" onerror="this.onerror=null;this.src='videos/complexe-farwey-henne-tisanes.webp'" alt="Affiche de la vidéo : Complexe Farwey — Henné, tisanes et infusions" loading="lazy">
+            <video preload="none" playsinline poster="videos/complexe-farwey-henne-tisanes.webp" data-src="videos/complexe-farwey-henne-tisanes.mp4" aria-label="Vidéo publicitaire : Complexe Farwey — Henné, tisanes et infusions"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Complexe Farwey — Henné, tisanes et infusions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:52</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Complexe Farwey — Henné, tisanes et infusions</h3>
+            <p>Durée 52 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Complexe%20Farwey%20%E2%80%94%20Henn%C3%A9%2C%20tisanes%20et%20infusions%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Diva&#x27;s Perfume — Parfums à Niamey / Koubia ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/divas-perfume-niamey-koubia.webp" onerror="this.onerror=null;this.src='videos/divas-perfume-niamey-koubia.webp'" alt="Affiche de la vidéo : Diva&#x27;s Perfume — Parfums à Niamey / Koubia" loading="lazy">
+            <video preload="none" playsinline poster="videos/divas-perfume-niamey-koubia.webp" data-src="videos/divas-perfume-niamey-koubia.mp4" aria-label="Vidéo publicitaire : Diva&#x27;s Perfume — Parfums à Niamey / Koubia"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Diva&#x27;s Perfume — Parfums à Niamey / Koubia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:58</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Diva&#x27;s Perfume — Parfums à Niamey / Koubia</h3>
+            <p>Durée 58 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Diva%27s%20Perfume%20%E2%80%94%20Parfums%20%C3%A0%20Niamey%20/%20Koubia%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Le sport rapproche les communautés — Refondation du Niger ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/sport-communautes-refondation-niger.webp" onerror="this.onerror=null;this.src='videos/sport-communautes-refondation-niger.webp'" alt="Affiche de la vidéo : Le sport rapproche les communautés — Refondation du Niger" loading="lazy">
+            <video preload="none" playsinline poster="videos/sport-communautes-refondation-niger.webp" data-src="videos/sport-communautes-refondation-niger.mp4" aria-label="Vidéo publicitaire : Le sport rapproche les communautés — Refondation du Niger"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Le sport rapproche les communautés — Refondation du Niger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">3:07</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Le sport rapproche les communautés — Refondation du Niger</h3>
+            <p>Durée 3 min 07 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Le%20sport%20rapproche%20les%20communaut%C3%A9s%20%E2%80%94%20Refondation%20du%20Niger%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="GK Couture — Nana Firdaouss ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/gk-couture-nana-firdaouss.webp" onerror="this.onerror=null;this.src='videos/gk-couture-nana-firdaouss.webp'" alt="Affiche de la vidéo : GK Couture — Nana Firdaouss" loading="lazy">
+            <video preload="none" playsinline poster="videos/gk-couture-nana-firdaouss.webp" data-src="videos/gk-couture-nana-firdaouss.mp4" aria-label="Vidéo publicitaire : GK Couture — Nana Firdaouss"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : GK Couture — Nana Firdaouss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:00</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>GK Couture — Nana Firdaouss</h3>
+            <p>Durée 1 min 00 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20GK%20Couture%20%E2%80%94%20Nana%20Firdaouss%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Mansour Graphic — Communication et image ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/mansour-graphic-communication.webp" onerror="this.onerror=null;this.src='videos/mansour-graphic-communication.webp'" alt="Affiche de la vidéo : Mansour Graphic — Communication et image" loading="lazy">
+            <video preload="none" playsinline poster="videos/mansour-graphic-communication.webp" data-src="videos/mansour-graphic-communication.mp4" aria-label="Vidéo publicitaire : Mansour Graphic — Communication et image"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Mansour Graphic — Communication et image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:00</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Mansour Graphic — Communication et image</h3>
+            <p>Durée 1 min 00 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Mansour%20Graphic%20%E2%80%94%20Communication%20et%20image%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="MARCHÉ +227 — Votre marché en ligne ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/marche-227-marche-en-ligne.webp" onerror="this.onerror=null;this.src='videos/marche-227-marche-en-ligne.webp'" alt="Affiche de la vidéo : MARCHÉ +227 — Votre marché en ligne" loading="lazy">
+            <video preload="none" playsinline poster="videos/marche-227-marche-en-ligne.webp" data-src="videos/marche-227-marche-en-ligne.mp4" aria-label="Vidéo publicitaire : MARCHÉ +227 — Votre marché en ligne"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : MARCHÉ +227 — Votre marché en ligne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:24</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>MARCHÉ +227 — Votre marché en ligne</h3>
+            <p>Durée 1 min 24 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20MARCH%C3%89%20%2B227%20%E2%80%94%20Votre%20march%C3%A9%20en%20ligne%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="MARCHÉ +227 — Rejoignez la plateforme ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/marche-227-rejoignez-plateforme.webp" onerror="this.onerror=null;this.src='videos/marche-227-rejoignez-plateforme.webp'" alt="Affiche de la vidéo : MARCHÉ +227 — Rejoignez la plateforme" loading="lazy">
+            <video preload="none" playsinline poster="videos/marche-227-rejoignez-plateforme.webp" data-src="videos/marche-227-rejoignez-plateforme.mp4" aria-label="Vidéo publicitaire : MARCHÉ +227 — Rejoignez la plateforme"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : MARCHÉ +227 — Rejoignez la plateforme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:55</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>MARCHÉ +227 — Rejoignez la plateforme</h3>
+            <p>Durée 55 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20MARCH%C3%89%20%2B227%20%E2%80%94%20Rejoignez%20la%20plateforme%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="MARCHÉ +227 — Promouvoir et mettre en relation ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/marche-227-promouvoir-mise-en-relation.webp" onerror="this.onerror=null;this.src='videos/marche-227-promouvoir-mise-en-relation.webp'" alt="Affiche de la vidéo : MARCHÉ +227 — Promouvoir et mettre en relation" loading="lazy">
+            <video preload="none" playsinline poster="videos/marche-227-promouvoir-mise-en-relation.webp" data-src="videos/marche-227-promouvoir-mise-en-relation.mp4" aria-label="Vidéo publicitaire : MARCHÉ +227 — Promouvoir et mettre en relation"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : MARCHÉ +227 — Promouvoir et mettre en relation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">2:09</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>MARCHÉ +227 — Promouvoir et mettre en relation</h3>
+            <p>Durée 2 min 09 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20MARCH%C3%89%20%2B227%20%E2%80%94%20Promouvoir%20et%20mettre%20en%20relation%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Mirah Kamshi — Parfums, encens et cosmétiques ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/mirah-kamshi-parfums-cosmetiques.webp" onerror="this.onerror=null;this.src='videos/mirah-kamshi-parfums-cosmetiques.webp'" alt="Affiche de la vidéo : Mirah Kamshi — Parfums, encens et cosmétiques" loading="lazy">
+            <video preload="none" playsinline poster="videos/mirah-kamshi-parfums-cosmetiques.webp" data-src="videos/mirah-kamshi-parfums-cosmetiques.mp4" aria-label="Vidéo publicitaire : Mirah Kamshi — Parfums, encens et cosmétiques"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Mirah Kamshi — Parfums, encens et cosmétiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:54</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Mirah Kamshi — Parfums, encens et cosmétiques</h3>
+            <p>Durée 54 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Mirah%20Kamshi%20%E2%80%94%20Parfums%2C%20encens%20et%20cosm%C3%A9tiques%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Mounio Global Business — Renouvelez votre garde-robe ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/mounio-global-business-mode.webp" onerror="this.onerror=null;this.src='videos/mounio-global-business-mode.webp'" alt="Affiche de la vidéo : Mounio Global Business — Renouvelez votre garde-robe" loading="lazy">
+            <video preload="none" playsinline poster="videos/mounio-global-business-mode.webp" data-src="videos/mounio-global-business-mode.mp4" aria-label="Vidéo publicitaire : Mounio Global Business — Renouvelez votre garde-robe"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Mounio Global Business — Renouvelez votre garde-robe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:02</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Mounio Global Business — Renouvelez votre garde-robe</h3>
+            <p>Durée 1 min 02 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Mounio%20Global%20Business%20%E2%80%94%20Renouvelez%20votre%20garde-robe%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Niamey Fashion Factory 227 — Chaussures et tissus ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/niamey-fashion-factory-227.webp" onerror="this.onerror=null;this.src='videos/niamey-fashion-factory-227.webp'" alt="Affiche de la vidéo : Niamey Fashion Factory 227 — Chaussures et tissus" loading="lazy">
+            <video preload="none" playsinline poster="videos/niamey-fashion-factory-227.webp" data-src="videos/niamey-fashion-factory-227.mp4" aria-label="Vidéo publicitaire : Niamey Fashion Factory 227 — Chaussures et tissus"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Niamey Fashion Factory 227 — Chaussures et tissus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">0:37</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Niamey Fashion Factory 227 — Chaussures et tissus</h3>
+            <p>Durée 37 secondes · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Niamey%20Fashion%20Factory%20227%20%E2%80%94%20Chaussures%20et%20tissus%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Panda Trade Express — Voitures neuves, marques chinoises ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/panda-trade-express-voitures.webp" onerror="this.onerror=null;this.src='videos/panda-trade-express-voitures.webp'" alt="Affiche de la vidéo : Panda Trade Express — Voitures neuves, marques chinoises" loading="lazy">
+            <video preload="none" playsinline poster="videos/panda-trade-express-voitures.webp" data-src="videos/panda-trade-express-voitures.mp4" aria-label="Vidéo publicitaire : Panda Trade Express — Voitures neuves, marques chinoises"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Panda Trade Express — Voitures neuves, marques chinoises"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:23</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Panda Trade Express — Voitures neuves, marques chinoises</h3>
+            <p>Durée 1 min 23 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Panda%20Trade%20Express%20%E2%80%94%20Voitures%20neuves%2C%20marques%20chinoises%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="Coupe de l&#x27;Unité — 2e édition ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/coupe-de-lunite-2e-edition.webp" onerror="this.onerror=null;this.src='videos/coupe-de-lunite-2e-edition.webp'" alt="Affiche de la vidéo : Coupe de l&#x27;Unité — 2e édition" loading="lazy">
+            <video preload="none" playsinline poster="videos/coupe-de-lunite-2e-edition.webp" data-src="videos/coupe-de-lunite-2e-edition.mp4" aria-label="Vidéo publicitaire : Coupe de l&#x27;Unité — 2e édition"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : Coupe de l&#x27;Unité — 2e édition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:38</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>Coupe de l&#x27;Unité — 2e édition</h3>
+            <p>Durée 1 min 38 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20Coupe%20de%20l%27Unit%C3%A9%20%E2%80%94%202e%20%C3%A9dition%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+        <article class="video-card reveal" data-ai-msg="AYAH — Le lait de souchet du Niger ! Cliquez le bouton orange pour regarder la vidéo.">
+          <div class="video-frame">
+            <img class="v-poster" src="videos/ayah-lait-de-souchet.webp" onerror="this.onerror=null;this.src='videos/ayah-lait-de-souchet.webp'" alt="Affiche de la vidéo : AYAH — Le lait de souchet du Niger" loading="lazy">
+            <video preload="none" playsinline poster="videos/ayah-lait-de-souchet.webp" data-src="videos/ayah-lait-de-souchet.mp4" aria-label="Vidéo publicitaire : AYAH — Le lait de souchet du Niger"></video>
+            <button type="button" class="v-play" aria-label="Lire la vidéo : AYAH — Le lait de souchet du Niger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <span class="v-duration">1:08</span>
+            <p class="v-error">La lecture n'a pas démarré. Vérifiez votre connexion, puis touchez à nouveau le bouton orange.</p>
+          </div>
+          <div class="v-body">
+            <small>Vidéo publicitaire</small>
+            <h3>AYAH — Le lait de souchet du Niger</h3>
+            <p>Durée 1 min 08 · Format horizontal</p>
+            <a class="v-order" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire%20comme%20%C2%AB%20AYAH%20%E2%80%94%20Le%20lait%20de%20souchet%20du%20Niger%20%C2%BB.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Une vidéo comme celle-ci pour votre marque ? Cliquez, WhatsApp s'ouvre !">Commander une vidéo comme celle-ci →</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="wrap video-cta" id="videos-commander" data-ai-section="Votre marque mérite sa vidéo ! Cliquez le bouton orange pour commander.">
+        <div class="final reveal">
+          <div class="logo-plate"><img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia"></div>
+          <h2>Votre marque mérite<br>sa <em>vidéo publicitaire</em></h2>
+          <p>Comme AYAH, MARCHÉ +227, GK Couture ou Mirah Kamshi, présentez vos produits en vidéo sur Facebook, Instagram, TikTok et WhatsApp. Le tarif se définit ensemble selon votre projet : écrivez sur WhatsApp au +227 85 06 70 62.</p>
+          <div class="cta-row">
+            <a class="btn btn-action magnetic" href="https://wa.me/22785067062?text=Bonjour%20Digi%20Academia%2C%20je%20veux%20commander%20une%20vid%C3%A9o%20publicitaire.%20Voici%20mon%20projet%20%3A" target="_blank" rel="noopener" data-ai-msg="Oui ! C'est le bouton orange, commandez votre vidéo !">Commander ma vidéo sur WhatsApp <span class="arr">→</span></a>
+            <a class="btn btn-ghost magnetic" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="other-nav" aria-label="Continuer la visite">
+        <h3>Continuer la visite</h3>
+        <div class="other-grid">
+          <a class="other-card" href="#/affiches" data-ai-msg="Direction la page Affiches !">
+            <img src="assets/e9e8dafb5b897c65.webp" alt="" loading="lazy">
+            <span><small>37 créations</small><strong>Affiches</strong><span>Commerces, restaurants, événements, campagnes.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">
+            <img src="assets/fd6bff1e1d41a7ee.webp" alt="" loading="lazy">
+            <span><small>31 créations</small><strong>Retouche photo</strong><span>Portraits transformés, montages spectaculaires.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/logos" data-ai-msg="Direction la page Logos !">
+            <img src="assets/20cdb0500889b277.webp" alt="" loading="lazy">
+            <span><small>15 créations</small><strong>Logos</strong><span>Identités de marques, boutiques et packaging.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="other-card" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">
+            <img src="assets/42a9ae40a8b07cb9.png" alt="" loading="lazy">
+            <span><small>Bientôt</small><strong>Formations</strong><span>Les formations Digi Academia arrivent sur leur page.</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="soon-links">
+          <a class="soon-link" href="#/formations" data-ai-msg="Les formations arrivent bientôt aussi !">Formations<span class="soon-badge">Bientôt</span></a>
+          <a class="soon-link" href="#/accueil" data-ai-msg="Retour à l'accueil, on repart !">← Retour à l'accueil</a>
+        </div>
+      </nav>
     </div>
   </section>
  </div>
@@ -925,6 +1318,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
         <a class="soon-link" href="#/affiches" data-ai-msg="Direction la page Affiches !">Affiches · 37</a>
         <a class="soon-link" href="#/retouche" data-ai-msg="Direction la page Retouche photo !">Retouche photo · 31</a>
         <a class="soon-link" href="#/logos" data-ai-msg="Direction la page Logos !">Logos · 15</a>
+        <a class="soon-link" href="#/videos" data-ai-msg="Direction la page Vidéos publicitaires : 19 vidéos à regarder !">Vidéos publicitaires · 19</a>
       </div>
     </div>
   </section>
@@ -936,7 +1330,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
     <div class="footer-brand">
       <img src="assets/af23b9bd667dbc39.png" alt="Logo Digi Academia">
       <p class="slogan">Apprendre · Innover · Réussir</p>
-      <p>Affiches, retouche photo et logos : 83 créations réelles, chaque collection sur sa page.</p>
+      <p>Affiches, retouche photo, logos et vidéos publicitaires : 83 créations + 19 vidéos réelles, chaque collection sur sa page.</p>
       <span class="footer-price">Affiches dès 2 000 FCFA</span>
     </div>
     <div class="footer-col">
@@ -946,18 +1340,18 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
         <a href="#/affiches">Affiches · 37</a>
         <a href="#/retouche">Retouche photo · 31</a>
         <a href="#/logos">Logos · 15</a>
-        <a href="#/videos">Vidéos publicitaires<span class="soon-badge">Bientôt</span></a>
+        <a href="#/videos">Vidéos publicitaires · 19</a>
         <a href="#/formations">Formations<span class="soon-badge">Bientôt</span></a>
       </nav>
     </div>
     <div class="footer-col footer-contact">
       <h3>Contact</h3>
-      <p>Une affiche, une retouche ou un logo à commander ? Écrivez directement sur WhatsApp.</p>
+      <p>Une affiche, une retouche, un logo ou une vidéo publicitaire à commander ? Écrivez directement sur WhatsApp.</p>
       <a class="wa" href="https://wa.me/22785067062" target="_blank" rel="noopener" data-ai-msg="WhatsApp direct ! +227 85 06 70 62, écrivez-lui !">WhatsApp +227 85 06 70 62</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <b>DIGI ACADEMIA</b> — affiches, retouche photo &amp; logos</span>
+    <span>© <b>DIGI ACADEMIA</b> — affiches, retouche photo, logos &amp; vidéos publicitaires</span>
     <span>Apprendre · Innover · Réussir</span>
   </div>
 </footer>
@@ -1042,7 +1436,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
   }
 
   /* ---------- mot rotatif scramble ---------- */
-  var WORDS = ["affiches","retouches","logos","créations"];
+  var WORDS = ["affiches","retouches","logos","vidéos","créations"];
   var rotWord = document.getElementById("rotWord");
   var miniScramble = document.getElementById("miniScramble");
   var wordIdx = 0, scrambleTimer = null;
@@ -1065,7 +1459,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
   }
 
   /* ---------- bandeau ---------- */
-  var words = ["37 AFFICHES","31 RETOUCHES PHOTO","15 LOGOS","DÈS 2 000 FCFA","DIGI ACADEMIA","APPRENDRE · INNOVER · RÉUSSIR"];
+  var words = ["37 AFFICHES","31 RETOUCHES PHOTO","15 LOGOS","19 VIDÉOS PUBLICITAIRES","DÈS 2 000 FCFA","DIGI ACADEMIA","APPRENDRE · INNOVER · RÉUSSIR"];
   var track = document.getElementById("marqueeTrack");
   var mhtml = "";
   for(var r=0;r<2;r++){
@@ -1701,18 +2095,63 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }
+
+  /* ============================================================
+     VIDÉOS PUBLICITAIRES — lecture au clic seulement :
+     affiche + bouton orange, preload="none", le fichier
+     videos/<slug>.mp4 n'est chargé qu'au premier clic,
+     une seule vidéo en lecture à la fois.
+     ============================================================ */
+  var videoCards = Array.prototype.slice.call(document.querySelectorAll(".video-card"));
+  function pauseAllVideos(except){
+    videoCards.forEach(function(card){
+      var v = card.querySelector("video");
+      if(v && v !== except && !v.paused) v.pause();
+    });
+  }
+  videoCards.forEach(function(card){
+    var frame = card.querySelector(".video-frame");
+    var video = card.querySelector("video");
+    var playBtn = card.querySelector(".v-play");
+    if(!frame || !video || !playBtn) return;
+    function start(){
+      card.classList.remove("has-error");
+      pauseAllVideos(video);
+      if(!video.getAttribute("src")){
+        video.setAttribute("src", video.getAttribute("data-src"));
+      }
+      video.controls = true;
+      card.classList.add("is-playing");
+      var promise = video.play();
+      if(promise && promise.catch) promise.catch(function(){ /* l'erreur est signalée par l'événement error */ });
+    }
+    playBtn.addEventListener("click", start);
+    frame.addEventListener("click", function(e){
+      if(!card.classList.contains("is-playing") && e.target !== playBtn) start();
+    });
+    video.addEventListener("play", function(){ pauseAllVideos(video); });
+    video.addEventListener("error", function(){
+      if(!video.getAttribute("src")) return;
+      card.classList.remove("is-playing");
+      card.classList.add("has-error");
+      video.controls = false;
+      video.removeAttribute("src");
+      video.load();
+    }, true);
+  });
+
   /* ============================================================
      ROUTEUR DE PAGES — accueil léger, une page par collection,
-     emplacements prêts pour Vidéos et Formations.
+     page Vidéos remplie (19 vidéos), Formations bientôt.
      Routage par hash (#/affiches…) : fonctionne en fichier
      statique unique, comme sur Vercel.
      ============================================================ */
   var PAGE_TITLES = {
-    accueil: "Digi Academia — Affiches, retouche photo & logos",
+    accueil: "Digi Academia — Affiches, retouche photo, logos & vidéos publicitaires",
     affiches: "Affiches (37) — Digi Academia",
     retouche: "Retouche photo (31) — Digi Academia",
     logos: "Logos (15) — Digi Academia",
-    videos: "Vidéos publicitaires — bientôt chez Digi Academia",
+    videos: "Vidéos publicitaires (19) — Digi Academia",
     formations: "Formations — bientôt chez Digi Academia"
   };
   var pageEls = document.querySelectorAll(".page[data-page]");
@@ -1763,6 +2202,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,v
       } else {
         window.scrollTo(0, 0);
       }
+      if(name !== "videos") pauseAllVideos();
       if(name === "retouche") syncBA();
       if(name === "accueil") initParticles();
       if(moveFocus){
