@@ -302,6 +302,50 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
  .reveal{opacity:1!important;transform:none!important}
 }
+
+/* Portfolio : présentation fondateur + sections ; À propos : mosaïque agence */
+.pf-head{padding:150px 0 10px}
+.agency-mosaic{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(520px 340px at 50% -12%,rgba(8,174,234,.55),transparent 62%),linear-gradient(155deg,var(--night),var(--deep) 58%,var(--royal));padding:34px 26px 28px;text-align:center;box-shadow:var(--shadow)}
+.agency-mosaic .am-logo{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:32px;padding:14px;box-shadow:0 24px 55px rgba(0,0,0,.35);animation:floaty 5s ease-in-out infinite}
+.agency-mosaic .am-cap{color:#fff;font-family:Sora;font-weight:700;font-size:1.25rem;margin-top:20px}
+.agency-mosaic .am-sub{color:#CFE4FF;font-weight:600;margin-top:6px}
+.am-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.am-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.85);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.am-grid img:hover{transform:scale(1.06) rotate(-1deg)}
+@media(max-width:900px){.pf-head{padding-top:118px}}
+
+/* Tête IA animée + chatbot */
+#aiHead .ai-face{background:radial-gradient(120% 120% at 30% 20%,#3EC6F5,var(--royal) 55%,var(--deep));display:flex;align-items:center;justify-content:center}
+#aiHead .ai-face svg{width:88%;height:88%}
+.ai-eye{transform-box:fill-box;transform-origin:center;animation:aiblink 4.6s infinite}
+@keyframes aiblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.ai-pupil{transition:transform .12s linear}
+.ai-mouth{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+#aiHead.talk .ai-mouth{animation:aitalk .32s ease-in-out infinite alternate}
+@keyframes aitalk{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
+.ai-antenna{animation:aipulse 1.8s ease-in-out infinite}
+@keyframes aipulse{0%,100%{opacity:.55}50%{opacity:1}}
+#chatPanel{position:fixed;right:16px;bottom:16px;z-index:90;width:min(92vw,384px);height:min(72vh,548px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 34px 80px rgba(16,43,104,.35);display:none;flex-direction:column;overflow:hidden}
+#chatPanel.open{display:flex;animation:chatin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes chatin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.chat-head{background:linear-gradient(135deg,var(--night),var(--royal));color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.chat-head .ch-face{width:46px;height:46px;border-radius:50%;background:radial-gradient(120% 120% at 30% 20%,#3EC6F5,var(--royal) 60%,var(--deep));border:2px solid #fff;display:flex;align-items:center;justify-content:center;flex:none}
+.chat-head .ch-face svg{width:88%;height:88%}
+.chat-head b{font-family:Sora;display:block;line-height:1.25}
+.chat-head span{font-size:.82rem;color:#CFE4FF}
+.chat-head button{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;flex:none}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F5F9FF}
+.chat-msg{max-width:86%;padding:11px 14px;border-radius:16px;line-height:1.5;font-size:.95rem;white-space:pre-wrap}
+.chat-msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:#1B2745}
+.chat-msg.me{background:var(--royal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-msg .btn{margin-top:10px;padding:10px 16px;font-size:.9rem}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 4px;background:#F5F9FF}
+.chat-chips button{border:1.5px solid var(--royal);color:var(--royal);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:.25s}
+.chat-chips button:hover{background:var(--royal);color:#fff}
+.chat-form{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;min-width:0}
+.chat-form input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(8,174,234,.18)}
+.chat-form button{background:var(--royal);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -317,7 +361,8 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
 <main id="app"></main>
 <footer id="footer"></footer>
 <a class="wa-float" id="waFloat" target="_blank" rel="noopener"><span>WhatsApp</span></a>
-<div id="aiHead" aria-hidden="false"><button type="button" class="ai-close" id="aiClose">✕</button><div class="ai-face" id="aiFace" role="button" tabindex="0"><img src="assets/formation-intelligence-artificielle.webp" alt="Digi Academia"></div><div class="ai-bubble" id="aiBubble"></div></div>
+<div id="aiHead" aria-hidden="false"><button type="button" class="ai-close" id="aiClose">✕</button><div class="ai-face" id="aiFace" role="button" tabindex="0"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="22" stroke="#BFE9FF" stroke-width="4" stroke-linecap="round"/><circle class="ai-antenna" cx="50" cy="8" r="6" fill="#3EC6F5"/><rect x="16" y="22" width="68" height="60" rx="26" fill="#EAF6FF"/><rect x="8" y="44" width="9" height="20" rx="4.5" fill="#8FD8F8"/><rect x="83" y="44" width="9" height="20" rx="4.5" fill="#8FD8F8"/><g class="ai-eye"><circle cx="36" cy="48" r="9" fill="#fff"/><circle class="ai-pupil" cx="36" cy="48" r="4.6" fill="#102B68"/><circle cx="37.6" cy="46.4" r="1.5" fill="#fff"/></g><g class="ai-eye"><circle cx="64" cy="48" r="9" fill="#fff"/><circle class="ai-pupil" cx="64" cy="48" r="4.6" fill="#102B68"/><circle cx="65.6" cy="46.4" r="1.5" fill="#fff"/></g><circle cx="27" cy="62" r="4.5" fill="#F6B8C8" opacity=".8"/><circle cx="73" cy="62" r="4.5" fill="#F6B8C8" opacity=".8"/><ellipse class="ai-mouth" cx="50" cy="66" rx="9" ry="5.5" fill="#0756C8"/></svg></div><div class="ai-bubble" id="aiBubble"></div></div>
+<div id="chatPanel" role="dialog" aria-modal="false"><div class="chat-head"><div class="ch-face"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="22" stroke="#BFE9FF" stroke-width="4" stroke-linecap="round"/><circle class="ai-antenna" cx="50" cy="8" r="6" fill="#3EC6F5"/><rect x="16" y="22" width="68" height="60" rx="26" fill="#EAF6FF"/><rect x="8" y="44" width="9" height="20" rx="4.5" fill="#8FD8F8"/><rect x="83" y="44" width="9" height="20" rx="4.5" fill="#8FD8F8"/><g class="ai-eye"><circle cx="36" cy="48" r="9" fill="#fff"/><circle class="ai-pupil" cx="36" cy="48" r="4.6" fill="#102B68"/><circle cx="37.6" cy="46.4" r="1.5" fill="#fff"/></g><g class="ai-eye"><circle cx="64" cy="48" r="9" fill="#fff"/><circle class="ai-pupil" cx="64" cy="48" r="4.6" fill="#102B68"/><circle cx="65.6" cy="46.4" r="1.5" fill="#fff"/></g><circle cx="27" cy="62" r="4.5" fill="#F6B8C8" opacity=".8"/><circle cx="73" cy="62" r="4.5" fill="#F6B8C8" opacity=".8"/><ellipse class="ai-mouth" cx="50" cy="66" rx="9" ry="5.5" fill="#0756C8"/></svg></div><div><b id="chatTitle"></b><span id="chatSub"></span></div><button type="button" id="chatClose">✕</button></div><div class="chat-msgs" id="chatMsgs"></div><div class="chat-chips" id="chatChips"></div><form class="chat-form" id="chatForm"><input id="chatInput" autocomplete="off"><button type="submit" id="chatSend"></button></form></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
 <script>
 var DATA = {"products": [{"id": "c33", "cat": "affiches", "name": "Le Hall des Enfants", "img": "assets/9b222c9d2c957129.webp"}, {"id": "c49", "cat": "retouche", "name": "Assis sur une feuille géante", "img": "assets/33b1f817411cb68f.webp"}, {"id": "c43", "cat": "logos", "name": "GK Couture", "img": "assets/cfee43c15e69d9d0.webp"}, {"id": "c4", "cat": "affiches", "name": "Commander vos affiches, flyers et logos", "img": "assets/f85f56cf6ef5ade2.webp"}, {"id": "c1", "cat": "affiches", "name": "Nexature Couture — tenue dorée", "img": "assets/e9e8dafb5b897c65.webp"}, {"id": "c82", "cat": "logos", "name": "Ikhlass Collection", "img": "assets/20cdb0500889b277.webp"}, {"id": "c0", "cat": "retouche", "name": "His Excellency — costume et drapeau du Niger", "img": "assets/fd6bff1e1d41a7ee.webp"}, {"id": "c27", "cat": "affiches", "name": "BBALL Niger — 10K followers", "img": "assets/872fecf1d80e2a95.webp"}, {"id": "c15", "cat": "logos", "name": "O'Meill Niger — packaging personnalisé", "img": "assets/fd4e0562f6092536.webp"}, {"id": "c38", "cat": "retouche", "name": "Lion et panthère", "img": "assets/4ed4c357b3fca1a5.webp"}, {"id": "c31", "cat": "affiches", "name": "Le Big Food", "img": "assets/0252534461beda5a.webp"}, {"id": "c47", "cat": "logos", "name": "Rada Henné", "img": "assets/60fc6b14e69e30d4.webp"}, {"id": "c2", "cat": "affiches", "name": "Nexature Couture Élégance", "img": "assets/6aea276170893909.webp"}, {"id": "c3", "cat": "retouche", "name": "Garder le sourire, c'est gratuit", "img": "assets/4565c360536f5a59.webp"}, {"id": "c5", "cat": "affiches", "name": "CSP Étoiles du Savoir — journée culturelle", "img": "assets/bf3f7d363889ae47.webp"}, {"id": "c6", "cat": "affiches", "name": "CSP Étoiles du Savoir — billet VIP", "img": "assets/16c67f51a84ae4a4.webp"}, {"id": "c7", "cat": "retouche", "name": "Salon de coiffure Morla", "img": "assets/eb5b54c6b6d91695.webp"}, {"id": "c8", "cat": "retouche", "name": "Vendredi créatif", "img": "assets/7e99aa41d1ebaa11.webp"}, {"id": "c9", "cat": "retouche", "name": "Zoulkifle Digit Créative — la foule", "img": "assets/a9645c00abf15724.webp"}, {"id": "c10", "cat": "retouche", "name": "Pull orange et lunettes de soleil", "img": "assets/51bf346abb45ebcf.webp"}, {"id": "c11", "cat": "affiches", "name": "Mirah Kamshi — parfums", "img": "assets/158563db457b5452.webp"}, {"id": "c12", "cat": "retouche", "name": "Sweat bleu et casquette", "img": "assets/d92c86a4685f11b9.webp"}, {"id": "c13", "cat": "retouche", "name": "Aéroport de Tokyo-Narita", "img": "assets/8fb0121d87be33b1.webp"}, {"id": "c14", "cat": "retouche", "name": "Bonne fête du travail — 1er mai", "img": "assets/3b213d40dc419310.webp"}, {"id": "c16", "cat": "affiches", "name": "Fast Food Goût Authentique — menu", "img": "assets/22c2f800fd962e1c.webp"}, {"id": "c17", "cat": "retouche", "name": "Boubou rayé et bonnet brodé", "img": "assets/7253787df284e5d9.webp"}, {"id": "c18", "cat": "affiches", "name": "Malayka — infusions naturelles", "img": "assets/ae1182dffb4f6880.webp"}, {"id": "c19", "cat": "affiches", "name": "AJDS — une goutte peut changer une vie", "img": "assets/b31f24110bf3a734.webp"}, {"id": "c20", "cat": "affiches", "name": "AJDS — bon début de semaine", "img": "assets/0433ea31dc246343.webp"}, {"id": "c21", "cat": "affiches", "name": "Temple des Douceurs — plats africains", "img": "assets/f95f3451740d3855.webp"}, {"id": "c22", "cat": "logos", "name": "Chocolait by Mina", "img": "assets/c69fb47b57062d3d.webp"}, {"id": "c23", "cat": "retouche", "name": "Question — et si vous pouviez faire mieux ?", "img": "assets/1d85d8123748c394.webp"}, {"id": "c24", "cat": "retouche", "name": "Tenue traditionnelle bleue à la foire", "img": "assets/1e1ebc83569d6d02.webp"}, {"id": "c25", "cat": "affiches", "name": "BIN Énergie — Bonne Année 2027", "img": "assets/7e025d3928af2e18.webp"}, {"id": "c26", "cat": "retouche", "name": "Zoulkifle Entrepreneur", "img": "assets/3f4909704471c709.webp"}, {"id": "c28", "cat": "affiches", "name": "Derrière l'écran", "img": "assets/40a61a414d2c6254.webp"}, {"id": "c29", "cat": "logos", "name": "Mila-House — couture et décoration", "img": "assets/cff3caace4197599.webp"}, {"id": "c30", "cat": "affiches", "name": "Fast Food Goût Authentique — menu clair", "img": "assets/14c9a53260cf2689.webp"}, {"id": "c32", "cat": "logos", "name": "Digi Academia", "img": "assets/2059e757a3082d42.webp"}, {"id": "c34", "cat": "retouche", "name": "La Casa de Papel — panneau géant", "img": "assets/12caf0158aca6034.webp"}, {"id": "c35", "cat": "affiches", "name": "Carnet de ventes et achats quotidiens", "img": "assets/2da416e1ac214093.webp"}, {"id": "c36", "cat": "affiches", "name": "Le Rêveur devient réalité", "img": "assets/0555cfcc495cbaec.webp"}, {"id": "c37", "cat": "affiches", "name": "Pousse de Reine — sachet", "img": "assets/89f00f5a1a3240a0.webp"}, {"id": "c39", "cat": "affiches", "name": "Rada Henné — la beauté au naturel", "img": "assets/d7ed2cd760d5b5f3.webp"}, {"id": "c40", "cat": "logos", "name": "Grenier Sahélien", "img": "assets/4052f3004bd91036.webp"}, {"id": "c41", "cat": "logos", "name": "H.M Collection", "img": "assets/e7af004b3938db75.webp"}, {"id": "c42", "cat": "affiches", "name": "Hadjara henné", "img": "assets/c607028441d8622a.webp"}, {"id": "c44", "cat": "retouche", "name": "Chemise blanche brodée au repas", "img": "assets/c3b9f0956b2a4a73.webp"}, {"id": "c45", "cat": "retouche", "name": "Portrait noir et blanc", "img": "assets/79b8c62bcf2b0899.webp"}, {"id": "c46", "cat": "logos", "name": "Dogaro Da Kaï Dan Sadaou", "img": "assets/040140b0030b10d0.webp"}, {"id": "c48", "cat": "affiches", "name": "Senteur de Amrah — parfums et encens", "img": "assets/a46524f6cf568abf.webp"}, {"id": "c50", "cat": "logos", "name": "Boulette GM Beauty", "img": "assets/998a1c5e64c9ca81.webp"}, {"id": "c51", "cat": "retouche", "name": "Portrait blanc brodé au bureau", "img": "assets/6065685ade50c464.webp"}, {"id": "c52", "cat": "retouche", "name": "Sois confiant — sans limites", "img": "assets/4a70e2731d30e2fd.webp"}, {"id": "c53", "cat": "retouche", "name": "Bon weekend", "img": "assets/d3ae4ff26b4e442a.webp"}, {"id": "c54", "cat": "retouche", "name": "Portrait encadré Zoulkifle", "img": "assets/8bfea4c0fbbafb17.webp"}, {"id": "c55", "cat": "affiches", "name": "UTLS — Bonne Année 2027", "img": "assets/8f02c8d2ff155abb.webp"}, {"id": "c56", "cat": "logos", "name": "Grenier Sahélien — version ronde", "img": "assets/cd850b945d3218e7.webp"}, {"id": "c57", "cat": "retouche", "name": "Collage de portraits en hidjab", "img": "assets/0405edb3cdfaf0ec.webp"}, {"id": "c58", "cat": "affiches", "name": "Fast Food Goût Authentique — bâche", "img": "assets/e8524de85f4ca420.webp"}, {"id": "c59", "cat": "affiches", "name": "AEMN — bonne chance aux candidats au BAC", "img": "assets/ce7a1fef6bd8957e.webp"}, {"id": "c60", "cat": "retouche", "name": "Croissants volants et café", "img": "assets/753b7a2056cea6f3.webp"}, {"id": "c61", "cat": "affiches", "name": "L'IA au service de vos idées", "img": "assets/b330a23c705172c0.webp"}, {"id": "c62", "cat": "logos", "name": "Nexacom 360", "img": "assets/830daffc102ee1e9.webp"}, {"id": "c63", "cat": "affiches", "name": "Nexacom — domaines d'intervention", "img": "assets/a69c4b31430137f2.webp"}, {"id": "c64", "cat": "logos", "name": "La vapeur — tout pour un thé parfait", "img": "assets/4874330d05b5a3cf.webp"}, {"id": "c65", "cat": "affiches", "name": "Tontine Draps", "img": "assets/fec7a0b86f46ef66.webp"}, {"id": "c66", "cat": "affiches", "name": "Karité Beurre", "img": "assets/265c1eaaf6024a15.webp"}, {"id": "c67", "cat": "affiches", "name": "Rose Kamtchi — parfums de luxe", "img": "assets/2716a75b96443b70.webp"}, {"id": "c68", "cat": "retouche", "name": "Portrait noir et blanc face au miroir", "img": "assets/c71f5f9a4e257cdd.webp"}, {"id": "c69", "cat": "logos", "name": "Diva's Perfume", "img": "assets/a315c2f5981376af.webp"}, {"id": "c70", "cat": "affiches", "name": "Visuel produit — huiles de beauté", "img": "assets/81b8f8c60c8e4564.webp"}, {"id": "c71", "cat": "affiches", "name": "Pousse de Reine — collage", "img": "assets/47358908ae1fcd41.webp"}, {"id": "c72", "cat": "affiches", "name": "Senteur de Amrah — variante", "img": "assets/3c0c900d86fbea0d.webp"}, {"id": "c73", "cat": "retouche", "name": "Assis sur un téléphone-rivière", "img": "assets/b996a7dcb4c89aa1.webp"}, {"id": "c74", "cat": "retouche", "name": "Digi Academia — sweat et micro", "img": "assets/6a1fd20cf8087591.webp"}, {"id": "c75", "cat": "retouche", "name": "Chemise blanche en studio", "img": "assets/d1328e8a454ba1ec.webp"}, {"id": "c76", "cat": "affiches", "name": "BBALL Niger — 10K followers, variante", "img": "assets/441b082444cf158e.webp"}, {"id": "c77", "cat": "affiches", "name": "Transformez vos idées en applications", "img": "assets/e77dd852b3052424.webp"}, {"id": "c78", "cat": "affiches", "name": "AJDS — la prochaine vie à sauver", "img": "assets/42d0928afb81f101.webp"}, {"id": "c79", "cat": "retouche", "name": "La Casa de Papel — affiche portrait", "img": "assets/bfcf9d64ce24b7f2.webp"}, {"id": "c80", "cat": "retouche", "name": "La Casa de Papel — combinaison rouge", "img": "assets/f53c9964823efc2c.webp"}, {"id": "c81", "cat": "retouche", "name": "Collage chemise rouge", "img": "assets/76d8498cda879cb1.webp"}], "videos": [{"titre": "AJDS — Chaque goutte compte", "fichier": "videos/ajds-chaque-goutte-compte.mp4", "poster": "videos/ajds-chaque-goutte-compte.webp", "duree": 68, "format": "horizontal"}, {"titre": "AJDS — Présentation et objectifs", "fichier": "videos/ajds-presentation-objectifs.mp4", "poster": "videos/ajds-presentation-objectifs.webp", "duree": 90, "format": "horizontal"}, {"titre": "Le grand rendez-vous basket — Blue Zone, Niamey", "fichier": "videos/grand-rendez-vous-basket-blue-zone-niamey.mp4", "poster": "videos/grand-rendez-vous-basket-blue-zone-niamey.webp", "duree": 50, "format": "vertical"}, {"titre": "Don de sang — Un geste simple peut sauver une vie (I.H.E.S.P, AJDS, CNTS)", "fichier": "videos/don-de-sang-ihesp-ajds-cnts.mp4", "poster": "videos/don-de-sang-ihesp-ajds-cnts.webp", "duree": 90, "format": "horizontal"}, {"titre": "HM Event — La Grande Foire", "fichier": "videos/hm-event-grande-foire.mp4", "poster": "videos/hm-event-grande-foire.webp", "duree": 56, "format": "horizontal"}, {"titre": "Complexe Farwey — Henné, tisanes et infusions", "fichier": "videos/complexe-farwey-henne-tisanes.mp4", "poster": "videos/complexe-farwey-henne-tisanes.webp", "duree": 52, "format": "horizontal"}, {"titre": "Diva's Perfume — Parfums à Niamey / Koubia", "fichier": "videos/divas-perfume-niamey-koubia.mp4", "poster": "videos/divas-perfume-niamey-koubia.webp", "duree": 58, "format": "horizontal"}, {"titre": "Le sport rapproche les communautés — Refondation du Niger", "fichier": "videos/sport-communautes-refondation-niger.mp4", "poster": "videos/sport-communautes-refondation-niger.webp", "duree": 187, "format": "horizontal"}, {"titre": "GK Couture — Nana Firdaouss", "fichier": "videos/gk-couture-nana-firdaouss.mp4", "poster": "videos/gk-couture-nana-firdaouss.webp", "duree": 60, "format": "horizontal"}, {"titre": "Mansour Graphic — Communication et image", "fichier": "videos/mansour-graphic-communication.mp4", "poster": "videos/mansour-graphic-communication.webp", "duree": 60, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Votre marché en ligne", "fichier": "videos/marche-227-marche-en-ligne.mp4", "poster": "videos/marche-227-marche-en-ligne.webp", "duree": 84, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Rejoignez la plateforme", "fichier": "videos/marche-227-rejoignez-plateforme.mp4", "poster": "videos/marche-227-rejoignez-plateforme.webp", "duree": 55, "format": "horizontal"}, {"titre": "MARCHÉ +227 — Promouvoir et mettre en relation", "fichier": "videos/marche-227-promouvoir-mise-en-relation.mp4", "poster": "videos/marche-227-promouvoir-mise-en-relation.webp", "duree": 129, "format": "horizontal"}, {"titre": "Mirah Kamshi — Parfums, encens et cosmétiques", "fichier": "videos/mirah-kamshi-parfums-cosmetiques.mp4", "poster": "videos/mirah-kamshi-parfums-cosmetiques.webp", "duree": 54, "format": "horizontal"}, {"titre": "Mounio Global Business — Renouvelez votre garde-robe", "fichier": "videos/mounio-global-business-mode.mp4", "poster": "videos/mounio-global-business-mode.webp", "duree": 62, "format": "horizontal"}, {"titre": "Niamey Fashion Factory 227 — Chaussures et tissus", "fichier": "videos/niamey-fashion-factory-227.mp4", "poster": "videos/niamey-fashion-factory-227.webp", "duree": 37, "format": "horizontal"}, {"titre": "Panda Trade Express — Voitures neuves, marques chinoises", "fichier": "videos/panda-trade-express-voitures.mp4", "poster": "videos/panda-trade-express-voitures.webp", "duree": 83, "format": "horizontal"}, {"titre": "Coupe de l'Unité — 2e édition", "fichier": "videos/coupe-de-lunite-2e-edition.mp4", "poster": "videos/coupe-de-lunite-2e-edition.webp", "duree": 98, "format": "horizontal"}, {"titre": "AYAH — Le lait de souchet du Niger", "fichier": "videos/ayah-lait-de-souchet.mp4", "poster": "videos/ayah-lait-de-souchet.webp", "duree": 68, "format": "horizontal"}]};
@@ -350,7 +395,8 @@ fr:{
  founderHome:{"alt": "Portrait de Mahamadou Salifou Zoulkifli, fondateur et directeur de Digi Academia", "btnAbout": "Découvrir Digi Academia", "btnWa": "Discuter sur WhatsApp", "eyebrow": "Le fondateur", "role": "Fondateur et directeur de Digi Academia — Coach en intelligence artificielle", "text": "Basé à Yantala, à Niamey, je mets la créativité et l'intelligence artificielle au service de vos projets. Digi Academia réalise vos affiches, logos, vidéos publicitaires et événementielles, sites web, et vous accompagne aussi en assistance informatique et en formation, de l'idée à la réalisation, avec un échange direct et un travail soigné.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Témoignages",title:"Ce que disent <em>nos apprenants</em>",more:"Lire tous les témoignages"},
  collections:{eyebrow:"Nos collections",title:"Explorez nos <em>collections</em>",sub:"Affiches, logos, communication, vidéos et retouche : cliquez une collection pour découvrir les créations.",go:"Découvrir"},
- ai:{close:"Fermer l'assistant",msgs:["Bienvenue chez Digi Academia ! Cliquez une collection pour découvrir nos créations.","Un projet d'affiche, de logo ou de vidéo ? Parlons-en sur WhatsApp !","Nos formations sont en ligne et en présentiel à Niamey, Yantala.","Regardez nos vidéos publicitaires dans le portfolio !","Apprendre, innover, réussir : c'est notre signature."]},
+ ai:{close:"Fermer l'assistant",open:"Discuter avec l'assistant IA",msgs:["Bienvenue chez Digi Academia ! Cliquez une collection pour découvrir nos créations.","Cliquez sur Services pour voir tout ce que nous créons pour vous !","Envie d'apprendre ? Cliquez sur Formations et choisissez votre domaine.","Regardez nos vidéos publicitaires : cliquez sur Portfolio !","Une question ? Cliquez sur moi, je vous réponds tout de suite.","Apprendre, innover, réussir : cliquez et explorez le site !"]},
+ chat:{title:"Assistant Digi Academia",sub:"Posez vos questions sur nos services et formations",placeholder:"Écrivez votre question…",send:"Envoyer",close:"Fermer la discussion",hello:"Bonjour et bienvenue chez Digi Academia ! Je peux vous renseigner sur nos services, nos formations, notre portfolio et nos contacts. Que souhaitez-vous savoir ?",fallback:"Je n'ai pas la réponse exacte à cette question. Écrivez-nous directement sur WhatsApp au +227 85 06 70 62 : nous vous répondrons personnellement.",waBtn:"Écrire sur WhatsApp",suggest:["Quels services proposez-vous ?","Quelles formations proposez-vous ?","Où êtes-vous situés ?","Comment commander ?","Quels sont les prix ?","Voir le portfolio"]},
  why:{eyebrow:"Pourquoi nous",title:"Pourquoi choisir <em>Digi Academia</em> ?",
  items:[["Un interlocuteur unique","Vous échangez directement avec le fondateur, du premier message à la livraison."],["Créativité et IA","Le savoir-faire graphique allié aux outils d'intelligence artificielle les plus récents."],["Proximité à Niamey","Une agence locale qui comprend votre marché, vos clients et votre culture."],["Confiance et suivi","Écoute, conseils honnêtes et accompagnement après la livraison."]]},
  process:{eyebrow:"Notre processus",title:"Simple, clair, <em>efficace</em>",
@@ -381,10 +427,17 @@ fr:{
  desc:function(n,c){return n+" — création authentique de Digi Academia ("+c+"), présentée telle qu'elle a été livrée. Vous souhaitez une création du même type pour votre activité ? Écrivez-nous sur WhatsApp.";},
  want:"Je veux une création comme celle-ci",waWant:function(n){return "Bonjour Digi Academia, j'ai vu « "+n+" » dans votre portfolio et je souhaite une création du même type.";},
  play:"Lire la vidéo",formatH:"Format horizontal",formatV:"Format vertical",close:"Fermer"},
+ portfolioPage:{eyebrow:"Portfolio de Mahamadou Salifou Zoulkifli",title:"Mahamadou Salifou <em>Zoulkifli</em>",role:"Fondateur et directeur de Digi Academia — Coach en intelligence artificielle",
+ bio:"Basé à Yantala, à Niamey, je mets la créativité et l'intelligence artificielle au service de vos projets. Digi Academia réalise vos affiches, logos, vidéos publicitaires et événementielles, sites web, et vous accompagne aussi en assistance informatique et en formation, de l'idée à la réalisation, avec un échange direct et un travail soigné. Cette page présente toutes nos activités, nos formations et nos réalisations authentiques : c'est notre portfolio complet, à partager.",
+ share:"Copier le lien du portfolio",copied:"Lien copié !",wa:"Discuter sur WhatsApp",
+ svcEyebrow:"Nos activités",svcTitle:"Tous nos <em>services</em>",svcSub:"Affiches, logos, vidéos, sites web et assistance informatique : découvrez chaque service, puis demandez le vôtre sur WhatsApp.",svcMore:"Découvrir tous les services",
+ formEyebrow:"Nos formations",formTitle:"Apprenez avec <em>Digi Academia</em>",formSub:"Des formations pratiques, en ligne et en présentiel à Niamey (Yantala), avec attestation à la fin.",formMore:"Découvrir les formations",
+ workEyebrow:"Nos réalisations",workTitle:"Toutes nos <em>réalisations</em>",workSub:"Des créations authentiques, présentées telles qu'elles ont été livrées. Filtrez par catégorie et cliquez pour découvrir chaque projet en détail."},
  temoignages:{eyebrow:"Témoignages",title:"Ils ont appris <em>avec nous</em>",sub:"Des messages authentiques de nos apprenants, publiés tels qu'ils nous ont été adressés.",role:"Apprenant",roleF:"Apprenante",readMore:"Lire la suite",readLess:"Réduire"},
  apropos:{eyebrow:"À propos",title:"Une agence créative <em>à taille humaine</em>, à Niamey",
  founderRole:"Fondateur et directeur — coach en intelligence artificielle",
  founderAlt:"Portrait de Mahamadou Salifou Zoulkifli, fondateur de Digi Academia",
+ agencyAlt:"Logo officiel et réalisations authentiques de Digi Academia, agence créative à Niamey",agencyCaption:"Digi Academia — Apprendre • Innover • Réussir",
  p1:"Digi Academia est une agence créative basée à Niamey, quartier Yantala, au Niger. Elle a été fondée et est dirigée par Mahamadou Salifou Zoulkifli, coach en intelligence artificielle, qui accompagne personnellement chaque client et chaque apprenant.",
  p2:"Notre mission : aider les entreprises, entrepreneurs, commerçants, associations et particuliers à valoriser leur image grâce au design graphique, à l'identité visuelle, à la production audiovisuelle et à la création digitale assistée par l'intelligence artificielle.",
  p3:"Nous formons aussi celles et ceux qui veulent apprendre ces métiers : en ligne et en présentiel, avec une pédagogie simple, pratique et accessible à tous les niveaux.",
@@ -438,7 +491,8 @@ en:{
  founderHome:{"alt": "Portrait of Mahamadou Salifou Zoulkifli, founder and director of Digi Academia", "btnAbout": "Discover Digi Academia", "btnWa": "Chat on WhatsApp", "eyebrow": "The founder", "role": "Founder and director of Digi Academia — Artificial intelligence coach", "text": "Based in Yantala, Niamey, I put creativity and artificial intelligence at the service of your projects. Digi Academia creates your posters, logos, advertising and event videos and websites, and also supports you with IT assistance and training, from the first idea to the finished result, through direct communication and careful work.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Testimonials",title:"What our <em>learners say</em>",more:"Read all testimonials"},
  collections:{eyebrow:"Our collections",title:"Explore our <em>collections</em>",sub:"Posters, logos, communication, videos and retouching: click a collection to discover the creations.",go:"Discover"},
- ai:{close:"Close the assistant",msgs:["Welcome to Digi Academia! Click a collection to discover our creations.","A poster, logo or video project? Let's talk on WhatsApp!","Our training is online and in person in Niamey, Yantala.","Watch our advertising videos in the portfolio!","Learn, innovate, succeed: that is our signature."]},
+ ai:{close:"Close the assistant",open:"Chat with the AI assistant",msgs:["Welcome to Digi Academia! Click a collection to discover our creations.","Click Services to see everything we create for you!","Want to learn? Click Training and choose your field.","Watch our advertising videos: click Portfolio!","A question? Click on me, I will answer right away.","Learn, innovate, succeed: click and explore the website!"]},
+ chat:{title:"Digi Academia Assistant",sub:"Ask your questions about our services and training",placeholder:"Type your question…",send:"Send",close:"Close the chat",hello:"Hello and welcome to Digi Academia! I can tell you about our services, training courses, portfolio and contacts. What would you like to know?",fallback:"I do not have the exact answer to that question. Write to us directly on WhatsApp at +227 85 06 70 62: we will reply personally.",waBtn:"Write on WhatsApp",suggest:["What services do you offer?","What training do you offer?","Where are you located?","How do I place an order?","What are the prices?","See the portfolio"]},
  why:{eyebrow:"Why us",title:"Why choose <em>Digi Academia</em>?",
  items:[["One single contact","You speak directly with the founder, from the first message to delivery."],["Creativity and AI","Graphic know-how combined with the latest artificial intelligence tools."],["Close to you in Niamey","A local agency that understands your market, your customers and your culture."],["Trust and follow-up","Listening, honest advice and support after delivery."]]},
  process:{eyebrow:"Our process",title:"Simple, clear, <em>effective</em>",
@@ -469,10 +523,17 @@ en:{
  desc:function(n,c){return n+" — an authentic Digi Academia creation ("+c+"), shown as it was delivered. Would you like a similar creation for your business? Write to us on WhatsApp.";},
  want:"I want a creation like this",waWant:function(n){return "Hello Digi Academia, I saw \""+n+"\" in your portfolio and I would like a similar creation.";},
  play:"Play the video",formatH:"Horizontal format",formatV:"Vertical format",close:"Close"},
+ portfolioPage:{eyebrow:"Portfolio of Mahamadou Salifou Zoulkifli",title:"Mahamadou Salifou <em>Zoulkifli</em>",role:"Founder and director of Digi Academia — Artificial intelligence coach",
+ bio:"Based in Yantala, Niamey, I put creativity and artificial intelligence at the service of your projects. Digi Academia creates your posters, logos, advertising and event videos and websites, and also supports you with IT assistance and training, from the first idea to the finished result, through direct communication and careful work. This page presents all our activities, our training courses and our authentic work: it is our complete portfolio, ready to share.",
+ share:"Copy the portfolio link",copied:"Link copied!",wa:"Chat on WhatsApp",
+ svcEyebrow:"Our activities",svcTitle:"All our <em>services</em>",svcSub:"Posters, logos, videos, websites and IT assistance: discover each service, then request yours on WhatsApp.",svcMore:"Discover all services",
+ formEyebrow:"Our training",formTitle:"Learn with <em>Digi Academia</em>",formSub:"Practical training, online and in person in Niamey (Yantala), with a certificate at the end.",formMore:"Discover the training courses",
+ workEyebrow:"Our work",workTitle:"All our <em>creations</em>",workSub:"Authentic creations, shown as they were delivered. Filter by category and click to discover each project in detail."},
  temoignages:{eyebrow:"Testimonials",title:"They learned <em>with us</em>",sub:"Authentic messages from our learners, faithfully translated.",role:"Learner",roleF:"Learner",readMore:"Read more",readLess:"Show less"},
  apropos:{eyebrow:"About",title:"A human-sized <em>creative agency</em> in Niamey",
  founderRole:"Founder and director — artificial intelligence coach",
  founderAlt:"Portrait of Mahamadou Salifou Zoulkifli, founder of Digi Academia",
+ agencyAlt:"Official logo and authentic work of Digi Academia, creative agency in Niamey",agencyCaption:"Digi Academia — Learn • Innovate • Succeed",
  p1:"Digi Academia is a creative agency based in Niamey, in the Yantala district, Niger. It was founded and is led by Mahamadou Salifou Zoulkifli, an artificial intelligence coach who personally supports every client and every learner.",
  p2:"Our mission: to help businesses, entrepreneurs, traders, associations and individuals enhance their image through graphic design, visual identity, audiovisual production and digital creation assisted by artificial intelligence.",
  p3:"We also train those who want to learn these skills: online and in person, with simple, practical teaching accessible at every level.",
@@ -526,7 +587,8 @@ ha:{
  founderHome:{"alt": "Hoton Mahamadou Salifou Zoulkifli, wanda ya kafa kuma darakta na Digi Academia", "btnAbout": "Sanin Digi Academia", "btnWa": "Yi magana a WhatsApp", "eyebrow": "Wanda ya kafa", "role": "Wanda ya kafa kuma darakta na Digi Academia — Kocin hankali na wucin gadi (AI)", "text": "Ina Yantala, a Niamey, ina amfani da ƙirƙira da hankali na wucin gadi don taimaka wa ƴan kasuwa, masu sana'a da sauran masu ayyuka. Digi Academia na yin fastoci, tambura, bidiyo na talla da na biki, da shafukan yanar gizo, kuma tana taimakawa wajen gyaran kwamfuta da horo, tun daga tunani na farko har zuwa kammala aiki, ta hanyar tattaunawa kai tsaye da aiki mai kyau.", "title": "Mahamadou Salifou <em>Zoulkifli</em>"},
  homeTem:{eyebrow:"Shaida",title:"Abin da <em>ɗalibanmu ke cewa</em>",more:"Karanta duk shaidu"},
  collections:{eyebrow:"Tarinmu",title:"Bincika <em>tarinmu</em>",sub:"Fostoci, tambari, sadarwa, bidiyo da gyaran hoto: danna tarin don ganin ƙirƙira.",go:"Gano"},
- ai:{close:"Rufe mataimaki",msgs:["Barka da zuwa Digi Academia! Danna tarin don ganin ƙirƙirarmu.","Aikin fosta, tambari ko bidiyo? Mu tattauna a WhatsApp!","Horaswarmu ta yanar gizo ce da kuma a zahiri a Niamey, Yantala.","Kalli bidiyon tallatawarmu a cikin ayyukanmu!","Koyi, ƙirƙiri, yi nasara: wannan ce alamar mu."]},
+ ai:{close:"Rufe mataimaki",open:"Yi magana da mataimakin AI",msgs:["Barka da zuwa Digi Academia! Danna tarin ayyuka don gano abubuwan da muka ƙirƙira.","Danna Ayyuka don ganin duk abin da muke ƙirƙirawa a gare ka!","Kana son koyo? Danna Horaswa ka zaɓi fanninka.","Kalli bidiyon tallanmu: danna Ayyukanmu!","Kana da tambaya? Danna ni, zan amsa maka nan take.","Koyi, ƙirƙiri, yi nasara: danna ka bincika shafin!"]},
+ chat:{title:"Mataimakin Digi Academia",sub:"Yi tambayoyinka game da ayyukanmu da horaswarmu",placeholder:"Rubuta tambayarka…",send:"Aika",close:"Rufe tattaunawar",hello:"Assalamu alaikum, barka da zuwa Digi Academia! Zan iya ba ka bayani game da ayyukanmu, horaswarmu, ayyukan da muka yi da hanyoyin tuntuɓarmu. Me kake son sani?",fallback:"Ba ni da ainihin amsar wannan tambaya. Rubuta mana kai tsaye a WhatsApp a lamba +227 85 06 70 62: za mu amsa maka da kanmu.",waBtn:"Rubuta a WhatsApp",suggest:["Waɗanne ayyuka kuke bayarwa?","Waɗanne horaswa kuke bayarwa?","Ina kuke?","Ta yaya zan yi oda?","Mene ne farashi?","Duba ayyukanmu"]},
  why:{eyebrow:"Me ya sa mu",title:"Me ya sa za ka zaɓi <em>Digi Academia</em>?",
  items:[["Mutum ɗaya kawai","Kana magana kai tsaye da wanda ya kafa hukumar, daga saƙo na farko zuwa miƙawa."],["Ƙirƙira da AI","Ƙwarewar zane tare da sabbin kayan aikin basirar wucin gadi."],["Kusa da kai a Niamey","Hukuma ta gida da ta fahimci kasuwarka, abokan cinikinka da al'adarka."],["Aminci da bibiya","Sauraro, shawara ta gaskiya da tallafi bayan miƙawa."]]},
  process:{eyebrow:"Tsarinmu",title:"Mai sauƙi, a bayyane, <em>mai amfani</em>",
@@ -557,10 +619,17 @@ ha:{
  desc:function(n,c){return n+" — ƙirƙira ce ta gaskiya ta Digi Academia ("+c+"), an nuna ta kamar yadda aka miƙa ta. Kana son irin wannan ƙirƙira don kasuwancinka? Rubuta mana a WhatsApp.";},
  want:"Ina son irin wannan ƙirƙira",waWant:function(n){return "Assalamu alaikum Digi Academia, na ga « "+n+" » a ayyukanku, ina son irin wannan ƙirƙira.";},
  play:"Kunna bidiyon",formatH:"Tsarin kwance",formatV:"Tsarin tsaye",close:"Rufe"},
+ portfolioPage:{eyebrow:"Ayyukan Mahamadou Salifou Zoulkifli",title:"Mahamadou Salifou <em>Zoulkifli</em>",role:"Wanda ya kafa kuma darakta na Digi Academia — Kocin hankali na wucin gadi (AI)",
+ bio:"Ina Yantala, a Niamey, ina amfani da ƙirƙira da hankali na wucin gadi don taimaka wa ayyukanku. Digi Academia na yin fastoci, tambura, bidiyo na talla da na biki, da shafukan yanar gizo, kuma tana taimakawa wajen gyaran kwamfuta da horo, tun daga tunani na farko har zuwa kammala aiki, ta hanyar tattaunawa kai tsaye da aiki mai kyau. Wannan shafi yana gabatar da duk ayyukanmu, horaswarmu da ainihin abubuwan da muka ƙirƙira: shi ne cikakken ayyukanmu, a shirye don rabawa.",
+ share:"Kwafi hanyar ayyukanmu",copied:"An kwafi hanyar!",wa:"Yi magana a WhatsApp",
+ svcEyebrow:"Ayyukanmu",svcTitle:"Duk <em>ayyukanmu</em>",svcSub:"Fastoci, tambura, bidiyo, shafukan yanar gizo da taimakon kwamfuta: gano kowane aiki, sannan ka nemi naka a WhatsApp.",svcMore:"Gano duk ayyuka",
+ formEyebrow:"Horaswarmu",formTitle:"Ka koyi tare da <em>Digi Academia</em>",formSub:"Horaswa ta aiki, ta yanar gizo da kuma a zahiri a Niamey (Yantala), tare da takardar shaida a ƙarshe.",formMore:"Gano horaswa",
+ workEyebrow:"Abubuwan da muka ƙirƙira",workTitle:"Duk <em>ayyukanmu</em>",workSub:"Ƙirƙira na gaskiya, an nuna su kamar yadda aka miƙa su. Tace ta rukuni, danna don gano kowane aiki dalla-dalla."},
  temoignages:{eyebrow:"Shaida",title:"Sun koya <em>tare da mu</em>",sub:"Saƙonnin ɗalibanmu na gaskiya, an fassara su da aminci.",role:"Ɗalibi",roleF:"Ɗaliba",readMore:"Karanta ƙari",readLess:"Ragewa"},
  apropos:{eyebrow:"Game da mu",title:"Hukumar ƙirƙira <em>mai girman ɗan adam</em> a Niamey",
  founderRole:"Wanda ya kafa kuma darekta — mai horarwa a basirar wucin gadi",
  founderAlt:"Hoton Mahamadou Salifou Zoulkifli, wanda ya kafa Digi Academia",
+ agencyAlt:"Tambarin hukuma da ainihin ayyukan Digi Academia, hukumar ƙirƙira a Niamey",agencyCaption:"Digi Academia — Koyi • Ƙirƙiri • Yi nasara",
  p1:"Digi Academia hukumar ƙirƙira ce da ke Niamey, a unguwar Yantala, a Nijar. Mahamadou Salifou Zoulkifli ne ya kafa ta kuma yake jagoranta, mai horarwa a basirar wucin gadi wanda ke tallafa wa kowane abokin ciniki da kowane ɗalibi da kansa.",
  p2:"Manufarmu: taimaka wa kamfanoni, 'yan kasuwa, masu shago, ƙungiyoyi da mutane wajen ƙara wa surarsu daraja ta hanyar zane-zane, alamar kasuwanci, samar da bidiyo da ƙirƙirar dijital tare da taimakon basirar wucin gadi.",
  p3:"Muna kuma horar da waɗanda ke son koyon waɗannan sana'o'i: ta yanar gizo da kuma a zahiri, da koyarwa mai sauƙi, ta aiki, da ta dace da kowane mataki.",
@@ -1300,7 +1369,7 @@ function commProducts(){
 var FORM_IMGS=["assets/formation-informatique.webp","assets/formation-marketing-digital.webp","assets/formation-bureautique.webp","assets/formation-intelligence-artificielle.webp","assets/formation-montage-video.webp",null];
 var SVC_IMGS=["assets/service-sites-web.webp","assets/service-maintenance-informatique.webp","assets/service-installation-systeme.webp","assets/service-activation-windows-office.webp"];
 function pillarImgs(){return [byName("AJDS — bon début").img,byName("Digi Academia").img,DATA.videos[18].poster,"assets/formation-intelligence-artificielle.webp"];}
-function whyImgs(){return ["assets/fondateur.jpg","assets/formation-intelligence-artificielle.webp",byName("AJDS — bon début").img,prod("retouche")[3].img];}
+function whyImgs(){return [byName("Digi Academia").img,"assets/formation-intelligence-artificielle.webp",byName("AJDS — bon début").img,prod("retouche")[3].img];}
 function svcImg(kind){
  if(kind==="ajds")return byName("AJDS — bon début").img;
  if(kind==="logo")return byName("Digi Academia").img;
@@ -1356,7 +1425,6 @@ function pageAccueil(){
  +'<div class="hero-badge"><b>'+esc(L.hero.badgeT)+'</b><span>'+esc(L.hero.badgeS)+'</span></div></div>'
  +'</div></div>'
  +'<div class="marquee" aria-hidden="true"><div class="marquee-track">'+mq+'</div></div>'
- +founderBlock()
  +collectionsBlock()
  +'<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(L.pillars.eyebrow)+'</span><h2>'+L.pillars.title+'</h2><p>'+esc(L.pillars.sub)+'</p></div>'
  +'<div class="pillars">'+L.pillars.items.map(function(i,idx){return '<article class="pillar reveal"><div class="pim"><img loading="lazy" src="'+pillarImgs()[idx]+'" alt="'+esc(i[0])+' — Digi Academia"></div><div class="pbd"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div></article>';}).join("")+'</div></div></section>'
@@ -1377,16 +1445,6 @@ function pageAccueil(){
  +ctaBlock()+'</div>';
 }
 
-function founderBlock(){
- var L=t(),F=L.founderHome;
- return '<section class="founder-home"><div class="wrap fh-grid">'
- +'<div class="fh-photo reveal"><div class="ring"><img src="assets/fondateur.jpg" alt="'+esc(F.alt)+'"></div>'
- +'<div class="fh-name"><b>Mahamadou Salifou Zoulkifli</b><span>'+esc(F.role)+'</span></div></div>'
- +'<div class="fh-txt reveal"><span class="eyebrow">'+esc(F.eyebrow)+'</span><h2>'+F.title+'</h2><p>'+esc(F.text)+'</p>'
- +'<div class="fh-btns"><a class="btn btn-primary" href="'+href("apropos")+'">'+esc(F.btnAbout)+' →</a>'
- +'<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(L.waHello)+'">'+esc(F.btnWa)+'</a></div></div>'
- +'</div></section>';
-}
 function collectionsBlock(){
  var L=t();
  var cols=[["affiches",byName("AJDS — bon début").img],["logos",byName("GK Couture").img],["communication",commProducts()[0]?commProducts()[0].img:prod("affiches")[1].img],["videos",DATA.videos[18].poster],["retouche",prod("retouche")[1].img]];
@@ -1429,10 +1487,21 @@ function portfolioItems(f){
  return items;
 }
 function pagePortfolio(){
- var L=t(),filters=["all","affiches","logos","communication","videos","retouche"];
+ var L=t(),P=L.portfolioPage,filters=["all","affiches","logos","communication","videos","retouche"];
  var items=portfolioItems(curFilter);
- return '<div class="page">'+pageHead(L.portfolio.eyebrow,L.portfolio.title,L.portfolio.sub)
- +'<section style="padding-top:40px"><div class="wrap"><div class="filters" role="group">'
+ return '<div class="page"><section class="founder-home pf-head"><div class="wrap fh-grid">'
+ +'<div class="fh-photo reveal"><div class="ring"><img src="assets/fondateur.jpg" alt="'+esc(L.founderHome.alt)+'"></div>'
+ +'<div class="fh-name"><b>Mahamadou Salifou Zoulkifli</b><span>'+esc(P.role)+'</span></div></div>'
+ +'<div class="fh-txt reveal"><span class="eyebrow">'+esc(P.eyebrow)+'</span><h2>'+P.title+'</h2><p>'+esc(P.bio)+'</p>'
+ +'<div class="fh-btns"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(L.waHello)+'">'+esc(P.wa)+'</a>'
+ +'<button type="button" class="btn btn-ghost" id="sharePf">'+esc(P.share)+'</button></div></div>'
+ +'</div></section>'
+ +'<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(P.svcEyebrow)+'</span><h2>'+P.svcTitle+'</h2><p>'+esc(P.svcSub)+'</p></div>'
+ +svcCards()+'<p class="center mt"><a class="btn btn-ghost" href="'+href("services")+'">'+esc(P.svcMore)+'</a></p></div></section>'
+ +'<section class="alt"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(P.formEyebrow)+'</span><h2>'+P.formTitle+'</h2><p>'+esc(P.formSub)+'</p></div>'
+ +formCards()+'<p class="center mt"><a class="btn btn-ghost" href="'+href("formations")+'">'+esc(P.formMore)+'</a></p></div></section>'
+ +'<section><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">'+esc(P.workEyebrow)+'</span><h2>'+P.workTitle+'</h2><p>'+esc(P.workSub)+'</p></div>'
+ +'<div class="filters" role="group">'
  +filters.map(function(f){return '<button type="button" data-filter="'+f+'" class="'+(f===curFilter?"on":"")+'">'+esc(L.portfolio.filters[f])+'</button>';}).join("")
  +'</div>'+(items.length?'<div class="grid">'+items.join("")+'</div>'
    :'<p class="center">'+esc(L.portfolio.empty)+'</p><p class="center mt"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(L.waHello)+'">'+esc(L.portfolio.emptyBtn)+'</a></p>')
@@ -1447,10 +1516,14 @@ function pageTemoignages(){
 }
 function pageApropos(){
  var L=t();
+ var mos=[byName("AJDS — bon début").img,byName("GK Couture").img,DATA.videos[18].poster,prod("retouche")[1].img];
  return '<div class="page">'+pageHead(L.apropos.eyebrow,L.apropos.title,L.sigTitle)
  +'<section style="padding-top:40px"><div class="wrap"><div class="founder">'
- +'<div class="photo reveal"><img src="assets/fondateur.jpg" alt="'+esc(L.apropos.founderAlt)+'"><b>Mahamadou Salifou Zoulkifli</b><span>'+esc(L.apropos.founderRole)+'</span></div>'
- +'<div class="reveal"><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p1)+'</p><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p2)+'</p><p style="color:#2A3550">'+esc(L.apropos.p3)+'</p></div></div>'
+ +'<div class="agency-mosaic reveal"><img class="am-logo" src="assets/af23b9bd667dbc39.png" alt="'+esc(L.apropos.agencyAlt)+'">'
+ +'<div class="am-cap">DIGI ACADEMIA</div><div class="am-sub">'+esc(L.apropos.agencyCaption)+'</div>'
+ +'<div class="am-grid">'+mos.map(function(im){return '<img loading="lazy" src="'+im+'" alt="'+esc(L.apropos.agencyAlt)+'">';}).join("")+'</div></div>'
+ +'<div class="reveal"><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p1)+'</p><p style="margin-bottom:16px;color:#2A3550">'+esc(L.apropos.p2)+'</p><p style="color:#2A3550">'+esc(L.apropos.p3)+'</p>'
+ +'<p style="margin-top:20px"><a class="btn btn-primary" href="'+href("portfolio")+'">'+esc(L.nav.portfolio)+' →</a></p></div></div>'
  +'<div class="sec-head reveal" style="margin-top:76px"><span class="eyebrow">'+esc(L.sigTitle)+'</span><h2>'+esc(L.apropos.valuesTitle)+'</h2></div>'
  +'<div class="pillars">'+L.apropos.values.map(function(v){return '<article class="pillar reveal"><div class="pbd"><h3>'+esc(v[0])+'</h3><p>'+esc(v[1])+'</p></div></article>';}).join("")+'</div>'
  +'<div class="pillars" style="margin-top:26px">'+L.pillars.items.map(function(i,idx){return '<article class="pillar reveal"><div class="pim"><img loading="lazy" src="'+pillarImgs()[idx]+'" alt="'+esc(i[0])+' — Digi Academia"></div><div class="pbd"><h3>'+esc(i[0])+'</h3><p>'+esc(i[1])+'</p></div></article>';}).join("")+'</div>'
@@ -1523,7 +1596,7 @@ function render(){
  bindPage();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.08});
  document.querySelectorAll(".reveal").forEach(function(el,i){el.style.setProperty("--d",i%4);io.observe(el);});
- aiRefresh();
+ aiRefresh();if(typeof chatRefresh==="function")chatRefresh();
 }
 function openModal(html){
  var m=document.getElementById("modal");
@@ -1572,6 +1645,14 @@ function bindPage(){
    b.setAttribute("aria-expanded",open);b.querySelector("span").textContent=open?"−":"+";
   });
  });
+ var shareBtn=document.getElementById("sharePf");
+ if(shareBtn)shareBtn.addEventListener("click",function(){
+  var url=location.origin+location.pathname+"#/"+lang+"/portfolio",P=t().portfolioPage;
+  function done(){shareBtn.textContent=P.copied;setTimeout(function(){shareBtn.textContent=P.share;},2400);}
+  if(navigator.share){navigator.share({title:"Digi Academia — Portfolio",url:url}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){window.prompt(P.share,url);});}
+  else window.prompt(P.share,url);
+ });
  var form=document.getElementById("devisForm");
  if(form)form.addEventListener("submit",function(e){
   e.preventDefault();var L=t().contact;
@@ -1615,6 +1696,7 @@ var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function aiRefresh(){
  var L=t();
  document.getElementById("aiClose").setAttribute("aria-label",L.ai.close);
+ document.getElementById("aiFace").setAttribute("aria-label",L.ai.open);
  aiBubble.textContent=L.ai.msgs[aiMsg%L.ai.msgs.length];
 }
 function aiTalk(){
@@ -1636,9 +1718,93 @@ setInterval(function(){if(!aiEl.classList.contains("talk"))aiTalk();},14000);
 document.getElementById("aiClose").addEventListener("click",function(e){
  e.stopPropagation();aiEl.style.display="none";sessionStorage.setItem("da-ai-off","1");
 });
-function aiGo(){window.open(waLink(t().waHello),"_blank");}
+function aiGo(){openChat();}
 document.getElementById("aiFace").addEventListener("click",aiGo);
 document.getElementById("aiFace").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();aiGo();}});
+/* Yeux qui suivent le curseur / doigt */
+var aiPX=innerWidth/2,aiPY=innerHeight/2;
+addEventListener("pointermove",function(e){aiPX=e.clientX;aiPY=e.clientY;});
+(function eyeLoop(){
+ var cx=aiX+37,cy=aiY+37,dx=aiPX-cx,dy=aiPY-cy,d=Math.sqrt(dx*dx+dy*dy)||1,m=Math.min(3.2,d/40);
+ var tx=(dx/d*m).toFixed(2),ty=(dy/d*m).toFixed(2);
+ document.querySelectorAll(".ai-pupil").forEach(function(p){p.style.transform="translate("+tx+"px,"+ty+"px)";});
+ requestAnimationFrame(eyeLoop);
+})();
+/* ---------- Chatbot Digi Academia (base locale + API optionnelle) ---------- */
+var chatPanel=document.getElementById("chatPanel"),chatMsgs=document.getElementById("chatMsgs"),
+    chatChips=document.getElementById("chatChips"),chatInput=document.getElementById("chatInput"),
+    chatStarted=false,chatApiOk=null,chatHistory=[];
+function chatRefresh(){
+ var L=t();
+ document.getElementById("chatTitle").textContent=L.chat.title;
+ document.getElementById("chatSub").textContent=L.chat.sub;
+ document.getElementById("chatSend").textContent=L.chat.send;
+ document.getElementById("chatClose").setAttribute("aria-label",L.chat.close);
+ chatInput.placeholder=L.chat.placeholder;
+ document.getElementById("aiFace").setAttribute("aria-label",L.ai.open);
+ chatChips.innerHTML=L.chat.suggest.map(function(q){return '<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
+ chatChips.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){askChat(b.dataset.q);});});
+}
+function chatAdd(text,me,wa){
+ var d=document.createElement("div");d.className="chat-msg "+(me?"me":"bot");d.textContent=text;
+ if(wa){var a=document.createElement("a");a.className="btn btn-wa";a.target="_blank";a.rel="noopener";
+  a.href=waLink(t().waHello);a.textContent=t().chat.waBtn;d.appendChild(document.createElement("br"));d.appendChild(a);}
+ chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight;return d;
+}
+function openChat(){
+ chatPanel.classList.add("open");aiEl.classList.remove("talk");
+ if(!chatStarted){chatStarted=true;chatAdd(t().chat.hello,false);}
+ setTimeout(function(){chatInput.focus();},80);
+}
+document.getElementById("chatClose").addEventListener("click",function(){chatPanel.classList.remove("open");});
+document.getElementById("chatForm").addEventListener("submit",function(e){
+ e.preventDefault();var q=chatInput.value.trim();if(!q)return;chatInput.value="";askChat(q);
+});
+function normTxt(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ");}
+function localAnswer(q){
+ var L=t(),n=" "+normTxt(q)+" ",words=n.split(" ").filter(function(w){return w.length>2;});
+ function has(list){return list.some(function(k){return n.indexOf(k)>=0;});}
+ var svcNames=L.services.map(function(s){return "• "+s.t;}).join("\n");
+ var formNames=L.formations.map(function(f){return "• "+f.t;}).join("\n");
+ if(has(["portfolio","realisation","exemple","travaux","work","creations","ayyukanmu","misali"]))
+   return {text:L.portfolio.sub+"\n"+location.origin+location.pathname+"#/"+lang+"/portfolio"};
+ if(has(["prix","tarif","cout","combien","price","cost","how much","farashi","nawa"]))
+   return {text:L.faq.items[4][1],wa:true};
+ if(has(["formation","cours","apprendre","training","course","learn","horaswa","koyo","attestation","certificat","certificate","shaida"]))
+   return {text:L.formationsPage.sub+"\n"+formNames,wa:true};
+ if(has(["service","affiche","poster","logo","video","site web","website","maintenance","depannage","installation","activation","windows","office","fosta","tambari","bidiyo","kwamfuta","ayyuka"]))
+   return {text:L.servicesPage.sub+"\n"+svcNames,wa:true};
+ if(has(["ou ","adresse","situe","localisation","where","located","address","ina ","wuri","yantala","niamey"]))
+   return {text:L.faq.items[0][1],wa:true};
+ if(has(["commander","commande","inscrire","inscription","order","enrol","enroll","register","oda","rajista","contact","whatsapp","telephone","phone","lamba","tuntub"]))
+   return {text:L.faq.items[3][1],wa:true};
+ if(has(["bonjour","salut","hello","hi ","assalamu","sannu","barka"]))
+   return {text:L.chat.hello};
+ /* Recherche dans la FAQ + services + formations */
+ var best=null,bestScore=0;
+ function score(text){var tn=normTxt(text),sc=0;words.forEach(function(w){if(tn.indexOf(w)>=0)sc++;});return sc;}
+ L.faq.items.forEach(function(it){var sc=score(it[0])*2+score(it[1]);if(sc>bestScore){bestScore=sc;best=it[1];}});
+ L.services.forEach(function(sv){var sc=score(sv.t)*2+score(sv.d);if(sc>bestScore){bestScore=sc;best=sv.t+" — "+sv.d;}});
+ L.formations.forEach(function(f){var sc=score(f.t)*2+score(f.d);if(sc>bestScore){bestScore=sc;best=f.t+" — "+f.d;}});
+ if(best&&bestScore>=2)return {text:best,wa:true};
+ return {text:L.chat.fallback,wa:true};
+}
+function askChat(q){
+ chatAdd(q,true);chatHistory.push({role:"user",content:q});
+ var typing=chatAdd("…",false);
+ function finish(ans){typing.remove();chatAdd(ans.text,false,ans.wa);chatHistory.push({role:"assistant",content:ans.text});}
+ if(chatApiOk===false){finish(localAnswer(q));return;}
+ var ctrl=("AbortController" in window)?new AbortController():null;
+ var to=setTimeout(function(){if(ctrl)ctrl.abort();},7000);
+ fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q,lang:lang,history:chatHistory.slice(-8)}),
+   signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){clearTimeout(to);if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(j){if(j&&j.reply){chatApiOk=true;finish({text:j.reply,wa:/whatsapp/i.test(j.reply)});}
+   else throw new Error("empty");})
+ .catch(function(){clearTimeout(to);chatApiOk=false;finish(localAnswer(q));});
+}
+chatRefresh();
 if(matchMedia("(pointer:fine)").matches&&!reduced){
  addEventListener("pointermove",function(e){aiTX=e.clientX+34;aiTY=e.clientY+30;});
  (function loop(){
